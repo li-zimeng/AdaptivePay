@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "benchmark",
+  "batch_sizes": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "recipient_states": [
+    "fresh",
+    "existing"
+  ],
+  "repetitions": 3,
+  "amount_base_units": "10000000",
+  "existing_balance_base_units": "1000000",
+  "order_seed": "AdaptivePay/Step5/order/v1",
+  "minimum_remaining_wei": "10000000000000",
+  "execution_reference_multipliers": {
+    "sepolia": 7,
+    "baseSepolia": 2,
+    "hardhat": 1
+  }
+}

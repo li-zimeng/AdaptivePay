@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.scheduler.json",
+  "include": ["./*.ts"]
+}

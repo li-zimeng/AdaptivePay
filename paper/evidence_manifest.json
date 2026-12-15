@@ -1,0 +1,3301 @@
+{
+  "algorithmVersion": "dcab-audit-v1",
+  "claims": [
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "experiments/scheduler-evaluation.config.json",
+      "id": "E1-SCOPE",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-evaluation/full/manifest.json",
+        "results/scheduler-evaluation/full/analysis.json",
+        "frontend/verification/research-data.json",
+        "experiments/scheduler-evaluation.config.json"
+      ],
+      "statisticalBasis": "Seed is the inferential unit; retained records exclude calibration",
+      "units": "run counts and payment evaluations",
+      "values": {
+        "allEvaluations": 2390000,
+        "calibration": 160000,
+        "counts": {
+          "E1": 2160,
+          "E1-tuned": 1080,
+          "E2": 720,
+          "E3": 320,
+          "E4": 180,
+          "calibration": 320
+        },
+        "e1PerStrategy": {
+          "dcab": 540,
+          "fixed_size": 540,
+          "fixed_window": 540,
+          "immediate": 540
+        },
+        "retained": 2230000
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "experiments/scheduler-evaluation.config.json",
+      "id": "E1-PERFORMANCE",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-evaluation/full/analysis.json",
+        "results/scheduler-evaluation/full/scenario_summary.csv",
+        "results/scheduler-evaluation/full/paired_comparison.csv",
+        "frontend/verification/research-data.json"
+      ],
+      "statisticalBasis": "Equal-scenario macro means and paired seed bootstrap; paired keys are baselines and candidate is DCAB. Positive cost reduction is a saving; miss difference is DCAB minus baseline. Latency is mean of run-level P95 values.",
+      "units": "gwei per arrival; miss fraction; milliseconds",
+      "values": {
+        "macro": {
+          "dcab": {
+            "cost": {
+              "hi": 144154.27496962965,
+              "lo": 142144.80790814816,
+              "mean": 143190.11262740742,
+              "median": 143341.08577777777,
+              "n": 20,
+              "p95": 146039.47394074075,
+              "sd": 2427.335423084069
+            },
+            "e2e_p95": {
+              "hi": 10436.922222222222,
+              "lo": 10040.585185185186,
+              "mean": 10229.048148148147,
+              "median": 10214.018518518518,
+              "n": 20,
+              "p95": 11160.185185185184,
+              "sd": 457.020393462294
+            },
+            "miss": {
+              "hi": 0.035644444444444444,
+              "lo": 0.02532962962962963,
+              "mean": 0.02977037037037037,
+              "median": 0.02488888888888889,
+              "n": 20,
+              "p95": 0.049185185185185186,
+              "sd": 0.011769865058090892
+            }
+          },
+          "fixed_size": {
+            "cost": {
+              "hi": 143940.95440222224,
+              "lo": 140593.27477555553,
+              "mean": 142260.93862,
+              "median": 141663.44757777778,
+              "n": 20,
+              "p95": 148053.21875555557,
+              "sd": 3991.2912551576937
+            },
+            "e2e_p95": {
+              "hi": 12015.433333333334,
+              "lo": 11253.516666666666,
+              "mean": 11610.6,
+              "median": 11363.5,
+              "n": 20,
+              "p95": 13682.333333333334,
+              "sd": 900.4144633711486
+            },
+            "miss": {
+              "hi": 0.15756666666666666,
+              "lo": 0.1444111111111111,
+              "mean": 0.1503,
+              "median": 0.1462222222222222,
+              "n": 20,
+              "p95": 0.1731111111111111,
+              "sd": 0.015270959669476265
+            }
+          },
+          "fixed_size_tuned": {
+            "cost": {
+              "hi": 145955.69429555556,
+              "lo": 143141.95473111112,
+              "mean": 144570.54492,
+              "median": 144788.80582222223,
+              "n": 20,
+              "p95": 148064.44648888888,
+              "sd": 3263.1317950469333
+            },
+            "e2e_p95": {
+              "hi": 9223.1,
+              "lo": 8743.283333333333,
+              "mean": 8960.633333333333,
+              "median": 8823.166666666668,
+              "n": 20,
+              "p95": 9993.666666666666,
+              "sd": 546.0527243570696
+            },
+            "miss": {
+              "hi": 0.19706666666666667,
+              "lo": 0.18686666666666668,
+              "mean": 0.19207777777777776,
+              "median": 0.1928888888888889,
+              "n": 20,
+              "p95": 0.20755555555555555,
+              "sd": 0.012322981799947829
+            }
+          },
+          "fixed_window": {
+            "cost": {
+              "hi": 152306.78084666666,
+              "lo": 149105.5783,
+              "mean": 150729.30592444443,
+              "median": 151810.4204888889,
+              "n": 20,
+              "p95": 156224.15422222222,
+              "sd": 3709.4132500723745
+            },
+            "e2e_p95": {
+              "hi": 8832.183333333332,
+              "lo": 8323.233333333334,
+              "mean": 8566.65,
+              "median": 8419.0,
+              "n": 20,
+              "p95": 9766.333333333334,
+              "sd": 599.1826252663311
+            },
+            "miss": {
+              "hi": 0.16356666666666667,
+              "lo": 0.1549111111111111,
+              "mean": 0.1592222222222222,
+              "median": 0.15966666666666668,
+              "n": 20,
+              "p95": 0.17044444444444445,
+              "sd": 0.009591934016695315
+            }
+          },
+          "fixed_window_tuned": {
+            "cost": {
+              "hi": 164502.57339333332,
+              "lo": 162039.97344,
+              "mean": 163362.61516666666,
+              "median": 163919.3112888889,
+              "n": 20,
+              "p95": 166898.08702222223,
+              "sd": 2831.1589900348445
+            },
+            "e2e_p95": {
+              "hi": 6820.716666666665,
+              "lo": 6351.133333333333,
+              "mean": 6573.966666666667,
+              "median": 6442.0,
+              "n": 20,
+              "p95": 7358.666666666667,
+              "sd": 541.3402028342975
+            },
+            "miss": {
+              "hi": 0.05113333333333333,
+              "lo": 0.04262222222222222,
+              "mean": 0.046688888888888884,
+              "median": 0.04644444444444444,
+              "n": 20,
+              "p95": 0.05733333333333333,
+              "sd": 0.009524333597388008
+            }
+          },
+          "immediate": {
+            "cost": {
+              "hi": 207133.22520000002,
+              "lo": 199160.632,
+              "mean": 202989.9318,
+              "median": 200355.082,
+              "n": 20,
+              "p95": 223528.908,
+              "sd": 9602.572877685163
+            },
+            "e2e_p95": {
+              "hi": 54494.6,
+              "lo": 49299.41666666667,
+              "mean": 51753.0,
+              "median": 51580.83333333333,
+              "n": 20,
+              "p95": 59549.666666666664,
+              "sd": 5870.896419792281
+            },
+            "miss": {
+              "hi": 0.25104444444444446,
+              "lo": 0.23145555555555558,
+              "mean": 0.24122222222222223,
+              "median": 0.243,
+              "n": 20,
+              "p95": 0.2668888888888889,
+              "sd": 0.02065874211395733
+            }
+          }
+        },
+        "macroRelativeFeeReduction": 0.2945950010540995,
+        "macroRelativeFeeReductionBaseline": "immediate",
+        "paired": {
+          "fixed_size": {
+            "cost_reduction_fraction": {
+              "hi": -0.021152429317395135,
+              "lo": -0.03886023165207887,
+              "mean": -0.03022351984301655,
+              "median": -0.0305645067298236,
+              "n": 20,
+              "p95": -0.0016977737445454696,
+              "sd": 0.019769802572122113
+            },
+            "miss_difference": {
+              "hi": -0.11793333333333333,
+              "lo": -0.12303703703703703,
+              "mean": -0.12052962962962963,
+              "median": -0.12029629629629629,
+              "n": 20,
+              "p95": -0.11303703703703703,
+              "sd": 0.005972297852249415
+            }
+          },
+          "fixed_size_tuned": {
+            "cost_reduction_fraction": {
+              "hi": -0.015522666358321505,
+              "lo": -0.02933785434247755,
+              "mean": -0.022369401718665048,
+              "median": -0.021036563339464902,
+              "n": 20,
+              "p95": -0.0019939687544375927,
+              "sd": 0.01647732605092744
+            },
+            "miss_difference": {
+              "hi": -0.15898518518518517,
+              "lo": -0.16582222222222223,
+              "mean": -0.1623074074074074,
+              "median": -0.16066666666666668,
+              "n": 20,
+              "p95": -0.1508888888888889,
+              "sd": 0.008159774622065028
+            }
+          },
+          "fixed_window": {
+            "cost_reduction_fraction": {
+              "hi": 0.021132360937803792,
+              "lo": 0.0040423863135552445,
+              "mean": 0.012564864416654966,
+              "median": 0.012355893002607544,
+              "n": 20,
+              "p95": 0.03637058516008228,
+              "sd": 0.019419299470100012
+            },
+            "miss_difference": {
+              "hi": -0.1256962962962963,
+              "lo": -0.13303703703703704,
+              "mean": -0.12945185185185185,
+              "median": -0.1302962962962963,
+              "n": 20,
+              "p95": -0.11718518518518518,
+              "sd": 0.00841612844261552
+            }
+          },
+          "fixed_window_tuned": {
+            "cost_reduction_fraction": {
+              "hi": 0.09596089494332885,
+              "lo": 0.08435712344289653,
+              "mean": 0.0902688118362484,
+              "median": 0.09287761618451207,
+              "n": 20,
+              "p95": 0.10730139025051025,
+              "sd": 0.013932587922572813
+            },
+            "miss_difference": {
+              "hi": -0.014362962962962963,
+              "lo": -0.019307407407407405,
+              "mean": -0.016918518518518517,
+              "median": -0.016703703703703703,
+              "n": 20,
+              "p95": -0.008148148148148153,
+              "sd": 0.00560832122048446
+            }
+          },
+          "immediate": {
+            "cost_reduction_fraction": {
+              "hi": 0.2784082921507508,
+              "lo": 0.2637229556943366,
+              "mean": 0.27127149029152314,
+              "median": 0.27140996127440936,
+              "n": 20,
+              "p95": 0.2974424054957379,
+              "sd": 0.01653987652812166
+            },
+            "miss_difference": {
+              "hi": -0.20433703703703704,
+              "lo": -0.21705185185185183,
+              "mean": -0.21145185185185186,
+              "median": -0.2159259259259259,
+              "n": 20,
+              "p95": -0.18866666666666668,
+              "sd": 0.014241061271890391
+            }
+          }
+        }
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "experiments/scheduler-evaluation.config.json",
+      "id": "CALIBRATION",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-evaluation/full/calibration.json",
+        "experiments/scheduler-evaluation.config.json"
+      ],
+      "statisticalBasis": "Global selection per family; separate calibration seeds 101--105; cost minimization subject to 10% misses, fallback miss then cost",
+      "units": "miss fraction; wei",
+      "values": {
+        "size": {
+          "arrived": 10000,
+          "feasible": false,
+          "fee": "1307096307800000000",
+          "maxWaitMs": 5000,
+          "missed": 2353,
+          "name": "size-20-5000",
+          "runs": 20,
+          "target": 20,
+          "window": null
+        },
+        "window": {
+          "arrived": 10000,
+          "feasible": true,
+          "fee": "1441040899600000000",
+          "maxWaitMs": null,
+          "missed": 935,
+          "name": "window-2000",
+          "runs": 20,
+          "target": null,
+          "window": 2000
+        }
+      }
+    },
+    {
+      "algorithmVersion": null,
+      "evidenceType": "local measurement",
+      "experimentConfiguration": {
+        "amount_per_payment": "10",
+        "batch_sizes": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50,
+          100
+        ],
+        "chain_id": 31337,
+        "existing_recipient_balance": "1",
+        "methods": [
+          "direct",
+          "individual",
+          "atomic_batch"
+        ],
+        "network": "hardhat",
+        "payment_transaction_gas_limit": "10000000",
+        "recipient_states": [
+          "fresh",
+          "existing"
+        ],
+        "repetitions": 3,
+        "schema_version": 1,
+        "token_decimals": 6,
+        "workload_namespace": "AdaptivePay/Step3/local-gas/v1"
+      },
+      "id": "LOCAL-GAS",
+      "measured": true,
+      "pending": "The simulation mixes recipient-state profiles approximately; no public calibration",
+      "simulated": false,
+      "sources": [
+        "results/local-gas/metadata.json",
+        "results/local-gas/summary.csv",
+        "results/local-gas/transactions.csv",
+        "results/local-gas/runs.csv",
+        "data/gas-profiles/local-gas-profile.json",
+        "src/scheduler/cost-model.ts",
+        "hardhat.config.ts",
+        "package-lock.json",
+        "experiments/local-gas.config.json",
+        "scripts/benchmark-local.ts",
+        "contracts/MockUSDC.sol"
+      ],
+      "statisticalBasis": "3 matching clean-snapshot repetitions per cell. Hardhat receipt rows can share hashes; no public-chain inference.",
+      "units": "gas; receipts; successful payments",
+      "values": {
+        "counts": {
+          "actual_payment_transactions": 2298,
+          "actual_runs": 126,
+          "expected_payment_transactions": 2298,
+          "expected_runs": 126,
+          "invalid_runs": 0,
+          "setup_transactions": 105,
+          "successful_payments": 3384,
+          "valid_runs": 126
+        },
+        "environment": {
+          "chainId": 31337,
+          "compiler": {
+            "build_id": "solc-0_8_28-cd4b024f5105ebd20ee211c46423d2bf7130e0f0",
+            "evm_target": "cancun",
+            "optimizer_enabled": false,
+            "optimizer_input": null,
+            "optimizer_runs": null,
+            "solidity_long_version": "0.8.28+commit.7893614a",
+            "solidity_version": "0.8.28"
+          },
+          "edrLocked": "0.25.0",
+          "executionHardfork": "osaka",
+          "hardhat": "3.21.2",
+          "node": "v26.7.0",
+          "openZeppelinLocked": "5.6.1"
+        },
+        "freshExtraGasPerPayment": 17100,
+        "recipientStateEffects": {
+          "existing": {
+            "breakEven": 2,
+            "fit": {
+              "alpha_gas": 38707.15862957772,
+              "beta_gas_per_payment": 37358.893029749765,
+              "held_out": {
+                "alpha_gas": 38707.23802962457,
+                "beta_gas_per_payment": 37358.818119187046,
+                "mae_gas": 13.092318291426636,
+                "max_absolute_error_gas": 19.85601102304645,
+                "max_relative_error_pct": 0.0028065480652816354,
+                "r_squared": 0.9999999996926681,
+                "rmse_gas": 14.736225351554284,
+                "sample_count": 2,
+                "train_batch_sizes": [
+                  1,
+                  2,
+                  10,
+                  20,
+                  100
+                ],
+                "validation_batch_sizes": [
+                  5,
+                  50
+                ]
+              },
+              "in_sample": {
+                "mae_gas": 9.451923224453433,
+                "max_absolute_error_gas": 16.189882934093475,
+                "max_relative_error_pct": 0.011413861916950945,
+                "r_squared": 0.999999999930324,
+                "rmse_gas": 10.529594624215374,
+                "sample_count": 7
+              },
+              "residuals_gas_by_batch_size": {
+                "1": -3.0516593274951447,
+                "10": 3.9110729246167466,
+                "100": -10.461604554206133,
+                "2": -12.944689077252406,
+                "20": 12.980775426956825,
+                "5": -6.623778326553293,
+                "50": 16.189882934093475
+              }
+            },
+            "gas": {
+              "1": {
+                "atomic_batch": 76063,
+                "direct": 35019,
+                "individual": 72990
+              },
+              "10": {
+                "atomic_batch": 412300,
+                "direct": 350190,
+                "individual": 729888
+              },
+              "100": {
+                "atomic_batch": 3774586,
+                "direct": 3501840,
+                "individual": 7298784
+              },
+              "2": {
+                "atomic_batch": 113412,
+                "direct": 70038,
+                "individual": 145968
+              },
+              "20": {
+                "atomic_batch": 785898,
+                "direct": 700380,
+                "individual": 1459776
+              },
+              "5": {
+                "atomic_batch": 225495,
+                "direct": 175095,
+                "individual": 364938
+              },
+              "50": {
+                "atomic_batch": 1906668,
+                "direct": 1750938,
+                "individual": 3649416
+              }
+            },
+            "savingsPct": {
+              "1": -4.210165776133717,
+              "10": 43.511881274935334,
+              "100": 48.28472797660542,
+              "2": 22.303518579414668,
+              "20": 46.16310995659608,
+              "5": 38.210052118442036,
+              "50": 47.7541612137394
+            }
+          },
+          "fresh": {
+            "breakEven": 2,
+            "fit": {
+              "alpha_gas": 38707.15862957807,
+              "beta_gas_per_payment": 54458.89302974976,
+              "held_out": {
+                "alpha_gas": 38707.23802962457,
+                "beta_gas_per_payment": 54458.818119187046,
+                "mae_gas": 13.092318291310221,
+                "max_absolute_error_gas": 19.856011022813618,
+                "max_relative_error_pct": 0.0020349605491428555,
+                "r_squared": 0.9999999998553689,
+                "rmse_gas": 14.736225351397422,
+                "sample_count": 2,
+                "train_batch_sizes": [
+                  1,
+                  2,
+                  10,
+                  20,
+                  100
+                ],
+                "validation_batch_sizes": [
+                  5,
+                  50
+                ]
+              },
+              "in_sample": {
+                "mae_gas": 9.451923224540744,
+                "max_absolute_error_gas": 16.189882934093475,
+                "max_relative_error_pct": 0.008769401591731769,
+                "r_squared": 0.9999999999672106,
+                "rmse_gas": 10.529594624281309,
+                "sample_count": 7
+              },
+              "residuals_gas_by_batch_size": {
+                "1": -3.0516593278298387,
+                "10": 3.911072924383916,
+                "100": -10.461604554206133,
+                "2": -12.9446890775871,
+                "20": 12.98077542684041,
+                "5": -6.623778326844331,
+                "50": 16.189882934093475
+              }
+            },
+            "gas": {
+              "1": {
+                "atomic_batch": 93163,
+                "direct": 52119,
+                "individual": 90090
+              },
+              "10": {
+                "atomic_batch": 583300,
+                "direct": 521190,
+                "individual": 900888
+              },
+              "100": {
+                "atomic_batch": 5484586,
+                "direct": 5211840,
+                "individual": 9008784
+              },
+              "2": {
+                "atomic_batch": 147612,
+                "direct": 104238,
+                "individual": 180168
+              },
+              "20": {
+                "atomic_batch": 1127898,
+                "direct": 1042380,
+                "individual": 1801776
+              },
+              "5": {
+                "atomic_batch": 310995,
+                "direct": 260595,
+                "individual": 450438
+              },
+              "50": {
+                "atomic_batch": 2761668,
+                "direct": 2605938,
+                "individual": 4504416
+              }
+            },
+            "savingsPct": {
+              "1": -3.411033411033411,
+              "10": 35.25277281970678,
+              "100": 39.119574850501465,
+              "2": 18.069801518582658,
+              "20": 37.400764578948774,
+              "5": 30.9572016570538,
+              "50": 38.68976577651798
+            }
+          }
+        }
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "experiments/scheduler-evaluation.config.json",
+      "id": "E2-SENSITIVITY",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-evaluation/full/scenario_summary.csv",
+        "experiments/scheduler-evaluation.config.json"
+      ],
+      "statisticalBasis": "Scenario-wise means across seeds (E3: 20; E2 and E4: 10)",
+      "units": "gwei per arrival; miss fraction; milliseconds",
+      "values": {
+        "arrival-0.1/dcab": {
+          "cost": 136270.62092000002,
+          "e2e_p95": 17306.0,
+          "miss": 0.0
+        },
+        "arrival-0.1/fixed_size": {
+          "cost": 135322.85816,
+          "e2e_p95": 19108.9,
+          "miss": 0.0
+        },
+        "arrival-0.1/fixed_window": {
+          "cost": 167364.21108,
+          "e2e_p95": 8393.7,
+          "miss": 0.0
+        },
+        "arrival-0.1/immediate": {
+          "cost": 180737.4852,
+          "e2e_p95": 5238.3,
+          "miss": 0.0
+        },
+        "arrival-5/dcab": {
+          "cost": 108183.56256,
+          "e2e_p95": 16351.7,
+          "miss": 0.0
+        },
+        "arrival-5/fixed_size": {
+          "cost": 116367.1128,
+          "e2e_p95": 6088.0,
+          "miss": 0.0
+        },
+        "arrival-5/fixed_window": {
+          "cost": 108559.12995999999,
+          "e2e_p95": 8449.9,
+          "miss": 0.0
+        },
+        "arrival-5/immediate": {
+          "cost": 160859.0304,
+          "e2e_p95": 141435.3,
+          "miss": 0.784
+        },
+        "busy-mixed/dcab": {
+          "cost": 107980.83976,
+          "e2e_p95": 8293.8,
+          "miss": 0.0584
+        },
+        "busy-mixed/fixed_size": {
+          "cost": 112886.4636,
+          "e2e_p95": 95662.5,
+          "miss": 0.556
+        },
+        "busy-mixed/fixed_window": {
+          "cost": 108462.16252,
+          "e2e_p95": 8587.8,
+          "miss": 0.1584
+        },
+        "busy-mixed/immediate": {
+          "cost": 125673.1416,
+          "e2e_p95": 852715.7,
+          "miss": 0.9426
+        },
+        "capacity-1/dcab": {
+          "cost": 116454.4178,
+          "e2e_p95": 16388.4,
+          "miss": 0.0
+        },
+        "capacity-1/fixed_size": {
+          "cost": 119512.3536,
+          "e2e_p95": 9225.7,
+          "miss": 0.0
+        },
+        "capacity-1/fixed_window": {
+          "cost": 119843.64808,
+          "e2e_p95": 8365.9,
+          "miss": 0.0
+        },
+        "capacity-1/immediate": {
+          "cost": 177326.6832,
+          "e2e_p95": 479261.3,
+          "miss": 0.9319999999999999
+        },
+        "deadline-5000/dcab": {
+          "cost": 162767.108,
+          "e2e_p95": 5509.5,
+          "miss": 0.0726
+        },
+        "deadline-5000/fixed_size": {
+          "cost": 119649.8754,
+          "e2e_p95": 8758.9,
+          "miss": 0.3438
+        },
+        "deadline-5000/fixed_window": {
+          "cost": 119893.91304,
+          "e2e_p95": 8136.8,
+          "miss": 0.4706
+        },
+        "deadline-5000/immediate": {
+          "cost": 180265.4316,
+          "e2e_p95": 7058.8,
+          "miss": 0.114
+        },
+        "fee-constant/dcab": {
+          "cost": 106973.894,
+          "e2e_p95": 11659.5,
+          "miss": 0.0
+        },
+        "fee-constant/fixed_size": {
+          "cost": 107222.76,
+          "e2e_p95": 8758.9,
+          "miss": 0.0
+        },
+        "fee-constant/fixed_window": {
+          "cost": 106944.3116,
+          "e2e_p95": 8136.8,
+          "miss": 0.0
+        },
+        "fee-constant/immediate": {
+          "cost": 163004.76,
+          "e2e_p95": 7058.8,
+          "miss": 0.0
+        },
+        "fee-spike/dcab": {
+          "cost": 125681.12,
+          "e2e_p95": 11903.5,
+          "miss": 0.0
+        },
+        "fee-spike/fixed_size": {
+          "cost": 177358.896,
+          "e2e_p95": 8758.9,
+          "miss": 0.0
+        },
+        "fee-spike/fixed_window": {
+          "cost": 178404.1004,
+          "e2e_p95": 8136.8,
+          "miss": 0.0
+        },
+        "fee-spike/immediate": {
+          "cost": 271694.952,
+          "e2e_p95": 7058.8,
+          "miss": 0.0
+        },
+        "payers-5/dcab": {
+          "cost": 134885.52576,
+          "e2e_p95": 17256.9,
+          "miss": 0.0
+        },
+        "payers-5/fixed_size": {
+          "cost": 126788.54404000001,
+          "e2e_p95": 18014.6,
+          "miss": 0.0
+        },
+        "payers-5/fixed_window": {
+          "cost": 157337.07824,
+          "e2e_p95": 8307.1,
+          "miss": 0.0
+        },
+        "payers-5/immediate": {
+          "cost": 180265.4316,
+          "e2e_p95": 7058.8,
+          "miss": 0.0
+        },
+        "reference/dcab": {
+          "cost": 116967.11436,
+          "e2e_p95": 16307.6,
+          "miss": 0.0
+        },
+        "reference/fixed_size": {
+          "cost": 119649.8754,
+          "e2e_p95": 8758.9,
+          "miss": 0.0
+        },
+        "reference/fixed_window": {
+          "cost": 119893.91304,
+          "e2e_p95": 8136.8,
+          "miss": 0.0
+        },
+        "reference/immediate": {
+          "cost": 180265.4316,
+          "e2e_p95": 7058.8,
+          "miss": 0.0
+        }
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "experiments/scheduler-evaluation.config.json",
+      "id": "E3-ABLATION",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-evaluation/full/scenario_summary.csv",
+        "experiments/scheduler-evaluation.config.json",
+        "results/scheduler-evaluation/full/ablation_paired.csv"
+      ],
+      "statisticalBasis": "Scenario-wise means across seeds (E3: 20; E2 and E4: 10)",
+      "units": "gwei per arrival; miss fraction; milliseconds",
+      "values": {
+        "busy-mixed/dcab": {
+          "cost": 109574.42496,
+          "e2e_p95": 8909.45,
+          "miss": 0.0701
+        },
+        "busy-mixed/no-arrival": {
+          "cost": 109287.9699,
+          "e2e_p95": 8859.55,
+          "miss": 0.0713
+        },
+        "busy-mixed/no-deadline": {
+          "cost": 109439.1363,
+          "e2e_p95": 16787.95,
+          "miss": 0.2123
+        },
+        "busy-mixed/no-fee": {
+          "cost": 110029.60346,
+          "e2e_p95": 8986.65,
+          "miss": 0.0712
+        },
+        "dense/dcab": {
+          "cost": 99622.728,
+          "e2e_p95": 10758.3,
+          "miss": 0.0
+        },
+        "dense/no-arrival": {
+          "cost": 119993.22320000001,
+          "e2e_p95": 6593.45,
+          "miss": 0.0
+        },
+        "dense/no-deadline": {
+          "cost": 99622.728,
+          "e2e_p95": 10758.3,
+          "miss": 0.0
+        },
+        "dense/no-fee": {
+          "cost": 99622.728,
+          "e2e_p95": 10758.3,
+          "miss": 0.0
+        },
+        "volatile-loose/dcab": {
+          "cost": 126432.3922,
+          "e2e_p95": 12007.75,
+          "miss": 0.0
+        },
+        "volatile-loose/no-arrival": {
+          "cost": 150819.32140000002,
+          "e2e_p95": 9440.95,
+          "miss": 0.0
+        },
+        "volatile-loose/no-deadline": {
+          "cost": 126432.3922,
+          "e2e_p95": 12007.75,
+          "miss": 0.0
+        },
+        "volatile-loose/no-fee": {
+          "cost": 178245.0464,
+          "e2e_p95": 11925.65,
+          "miss": 0.0
+        }
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "experiments/scheduler-evaluation.config.json",
+      "id": "E4-PARAMETERS",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-evaluation/full/scenario_summary.csv",
+        "experiments/scheduler-evaluation.config.json"
+      ],
+      "statisticalBasis": "Scenario-wise means across seeds (E3: 20; E2 and E4: 10)",
+      "units": "gwei per arrival; miss fraction; milliseconds",
+      "values": {
+        "reference/deadlineSafetyMs-0": {
+          "cost": 116967.11436,
+          "e2e_p95": 16307.6,
+          "miss": 0.0
+        },
+        "reference/deadlineSafetyMs-1000": {
+          "cost": 116967.11436,
+          "e2e_p95": 16307.6,
+          "miss": 0.0
+        },
+        "reference/deadlineSafetyMs-2000": {
+          "cost": 116967.11436,
+          "e2e_p95": 16307.6,
+          "miss": 0.0
+        },
+        "reference/deadlineSafetyMs-500": {
+          "cost": 116967.11436,
+          "e2e_p95": 16307.6,
+          "miss": 0.0
+        },
+        "reference/maxWaitMs-15000": {
+          "cost": 116967.11436,
+          "e2e_p95": 16307.6,
+          "miss": 0.0
+        },
+        "reference/maxWaitMs-30000": {
+          "cost": 94763.36104,
+          "e2e_p95": 21752.0,
+          "miss": 0.0004
+        },
+        "reference/maxWaitMs-5000": {
+          "cost": 121441.70504,
+          "e2e_p95": 8194.2,
+          "miss": 0.0
+        },
+        "reference/maxWaitMs-60000": {
+          "cost": 94763.36104,
+          "e2e_p95": 21752.0,
+          "miss": 0.0004
+        }
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": "One-slot deterministic counterexample",
+      "id": "DCAB-AUDIT",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/scheduler-dcab-audited/counterexample.json",
+        "src/scheduler/strategies/dcab.ts"
+      ],
+      "statisticalBasis": "Exact deterministic trajectory",
+      "units": "milliseconds",
+      "values": {
+        "audited_dispatch_order": [
+          [
+            0,
+            3
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "executor_capacity": 1,
+        "max_wait_ms": 8,
+        "measurement_source": "discrete_event_simulation",
+        "modeled_receipt_delay_ms": 8,
+        "pre_fix_dispatch_order": [
+          [
+            0,
+            3
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            16,
+            2
+          ]
+        ],
+        "requests": [
+          {
+            "arrives_ms": 0,
+            "deadline_ms": 0,
+            "id": 3
+          },
+          {
+            "arrives_ms": 0,
+            "deadline_ms": 100,
+            "id": 1
+          },
+          {
+            "arrives_ms": 8,
+            "deadline_ms": 17,
+            "id": 2
+          }
+        ],
+        "source": "scheduler-tests/dcab.test.ts",
+        "urgent_receipt_ms_audited": 16,
+        "urgent_receipt_ms_pre_fix": 24
+      }
+    },
+    {
+      "algorithmVersion": null,
+      "evidenceType": "code and offline tests",
+      "experimentConfiguration": "deterministic reliability cases",
+      "id": "RELIABILITY",
+      "measured": false,
+      "pending": null,
+      "simulated": false,
+      "sources": [
+        "docs/RELIABILITY_VALIDATION.md",
+        "contracts/AtomicBatchPayment.sol",
+        "contracts/PaymentExecution.sol"
+      ],
+      "statisticalBasis": "contract implementation and documented tests",
+      "units": "qualitative",
+      "values": {
+        "atomicFailure": "no partial logical success",
+        "crossExecutorExactlyOnce": false
+      }
+    },
+    {
+      "algorithmVersion": null,
+      "evidenceType": "public measurement",
+      "experimentConfiguration": {
+        "amount_base_units": "10000000",
+        "batch_sizes": [
+          1,
+          2
+        ],
+        "execution_reference_multipliers": {
+          "baseSepolia": 2,
+          "hardhat": 1,
+          "sepolia": 7
+        },
+        "existing_balance_base_units": "1000000",
+        "minimum_remaining_wei": "10000000000000",
+        "name": "pilot",
+        "order_seed": "AdaptivePay/Step5/order/v1",
+        "recipient_states": [
+          "fresh"
+        ],
+        "repetitions": 1,
+        "schema_version": 1
+      },
+      "id": "PILOT-SEPOLIA",
+      "measured": true,
+      "pending": null,
+      "simulated": false,
+      "sources": [
+        "deployments/sepolia.json",
+        "deployments/smoke/sepolia-sepolia-smoke-001.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/metadata.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/journal.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-atomic_batch-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-atomic_batch-1.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-individual-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-individual-1.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-individual-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-individual-1.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-individual-2.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-atomic_batch-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-atomic_batch-1.json"
+      ],
+      "statisticalBasis": "Accepted deployment/Smoke/Pilot counts only; no network comparison from pilot",
+      "units": "verified records, receipt gas units",
+      "values": {
+        "chainId": 11155111,
+        "contracts": 3,
+        "deploymentGas": {
+          "AtomicBatchPayment": 4539152,
+          "IndividualPayment": 3507156,
+          "MockUSDC": 7569700
+        },
+        "deploymentRuntimeHashes": {
+          "AtomicBatchPayment": "0x53195c7697b7bc458599c1e58909f0dfd31c2deac270d42503ae7f9553e73494",
+          "IndividualPayment": "0x35993f25db1693e1e2e8a64bfe9a3d4460943fa5736f7999012adaab48d9078a",
+          "MockUSDC": "0xaa51074a4635cae9c55e07929cc26540d8f1438dcdae470a870a14fae9fe2dab"
+        },
+        "pilotLogicalPayments": 6,
+        "pilotPaymentReceipts": 5,
+        "pilotReceipts": 9,
+        "pilotRuns": 4,
+        "smokeReceipts": 4
+      }
+    },
+    {
+      "algorithmVersion": null,
+      "evidenceType": "public measurement",
+      "experimentConfiguration": {
+        "amount_base_units": "10000000",
+        "batch_sizes": [
+          1,
+          2
+        ],
+        "execution_reference_multipliers": {
+          "baseSepolia": 2,
+          "hardhat": 1,
+          "sepolia": 7
+        },
+        "existing_balance_base_units": "1000000",
+        "minimum_remaining_wei": "10000000000000",
+        "name": "pilot",
+        "order_seed": "AdaptivePay/Step5/order/v1",
+        "recipient_states": [
+          "fresh"
+        ],
+        "repetitions": 1,
+        "schema_version": 1
+      },
+      "id": "PILOT-BASE-SEPOLIA",
+      "measured": true,
+      "pending": null,
+      "simulated": false,
+      "sources": [
+        "deployments/base-sepolia.json",
+        "deployments/smoke/base-sepolia-base-smoke-001.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/metadata.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/journal.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-atomic_batch-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-atomic_batch-1.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-individual-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-individual-1.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-individual-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-individual-1.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-individual-2.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-atomic_batch-0.json",
+        "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-atomic_batch-1.json"
+      ],
+      "statisticalBasis": "Accepted deployment/Smoke/Pilot counts only; no network comparison from pilot",
+      "units": "verified records, receipt gas units",
+      "values": {
+        "chainId": 84532,
+        "contracts": 3,
+        "deploymentGas": {
+          "AtomicBatchPayment": 671366,
+          "IndividualPayment": 527936,
+          "MockUSDC": 1148778
+        },
+        "deploymentRuntimeHashes": {
+          "AtomicBatchPayment": "0x53195c7697b7bc458599c1e58909f0dfd31c2deac270d42503ae7f9553e73494",
+          "IndividualPayment": "0x35993f25db1693e1e2e8a64bfe9a3d4460943fa5736f7999012adaab48d9078a",
+          "MockUSDC": "0xaa51074a4635cae9c55e07929cc26540d8f1438dcdae470a870a14fae9fe2dab"
+        },
+        "pilotLogicalPayments": 6,
+        "pilotPaymentReceipts": 5,
+        "pilotReceipts": 9,
+        "pilotRuns": 4,
+        "smokeReceipts": 4
+      }
+    },
+    {
+      "algorithmVersion": null,
+      "evidenceType": "public measurement",
+      "experimentConfiguration": {
+        "amount_base_units": "10000000",
+        "batch_sizes": [
+          1,
+          2,
+          5,
+          10
+        ],
+        "execution_reference_multipliers": {
+          "baseSepolia": 2,
+          "hardhat": 1,
+          "sepolia": 7
+        },
+        "existing_balance_base_units": "1000000",
+        "minimum_remaining_wei": "10000000000000",
+        "name": "benchmark",
+        "order_seed": "AdaptivePay/Step5/order/v1",
+        "recipient_states": [
+          "fresh",
+          "existing"
+        ],
+        "repetitions": 3,
+        "schema_version": 1
+      },
+      "id": "FULL-MEASURED",
+      "measured": true,
+      "pending": null,
+      "simulated": false,
+      "sources": [
+        "results/testnet-analysis/acceptance.json",
+        "results/testnet-analysis/analysis.json",
+        "experiments/testnet-benchmark.config.json"
+      ],
+      "statisticalBasis": "Payment-only unless labeled setup-inclusive; missing operator fee remains null",
+      "units": "receipts, gas, wei, milliseconds",
+      "values": {
+        "dataset": "b0c8ce24b6c58f48c0b48dddd8764c4537ae803963519b01bc1326090a69ad22",
+        "fees": [
+          {
+            "available": 132,
+            "component": "execution_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "44281550846713",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 0,
+            "component": "l1_data_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 132,
+            "component": "known_fee_subtotal_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "44281550846713",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 132,
+            "component": "total_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "44281550846713",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_historical_estimate_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 156,
+            "component": "execution_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "16396210239777",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 0,
+            "component": "l1_data_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 156,
+            "component": "known_fee_subtotal_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "16396210239777",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 156,
+            "component": "total_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "16396210239777",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_historical_estimate_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 288,
+            "component": "execution_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "60677761086490",
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 0,
+            "component": "l1_data_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 288,
+            "component": "known_fee_subtotal_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "60677761086490",
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 288,
+            "component": "total_fee_wei",
+            "network": "sepolia",
+            "observed_sum_wei": "60677761086490",
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_historical_estimate_wei",
+            "network": "sepolia",
+            "observed_sum_wei": null,
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 132,
+            "component": "execution_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "88158921536471",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 132,
+            "component": "l1_data_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "1163159862",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": null,
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 132,
+            "component": "known_fee_subtotal_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "88160084696333",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 0,
+            "component": "total_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": null,
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 132,
+            "component": "operator_fee_historical_estimate_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "0",
+            "receipts": 132,
+            "scope": "payment"
+          },
+          {
+            "available": 156,
+            "component": "execution_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "43675453493826",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 156,
+            "component": "l1_data_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "922534570",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": null,
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 156,
+            "component": "known_fee_subtotal_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "43676376028396",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 0,
+            "component": "total_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": null,
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 156,
+            "component": "operator_fee_historical_estimate_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "0",
+            "receipts": 156,
+            "scope": "setup"
+          },
+          {
+            "available": 288,
+            "component": "execution_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "131834375030297",
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 288,
+            "component": "l1_data_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "2085694432",
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 0,
+            "component": "operator_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": null,
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 288,
+            "component": "known_fee_subtotal_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "131836460724729",
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 0,
+            "component": "total_fee_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": null,
+            "receipts": 288,
+            "scope": "inclusive"
+          },
+          {
+            "available": 288,
+            "component": "operator_fee_historical_estimate_wei",
+            "network": "baseSepolia",
+            "observed_sum_wei": "0",
+            "receipts": 288,
+            "scope": "inclusive"
+          }
+        ],
+        "groups": [
+          {
+            "exact_per_payment_wei": "250226073206.66666666666666666666666666666666666666666666666666666666666666666667",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "750678219620",
+            "execution_per_payment_wei": "250226073206.66666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "750678219620",
+            "fresh_gas_premium_per_payment": 97940.0,
+            "gas_iqr": 0.0,
+            "gas_max": 274930,
+            "gas_mean": 274930,
+            "gas_median": 274930,
+            "gas_min": 274930,
+            "gas_n": 3,
+            "gas_p95": 274930,
+            "gas_per_payment": 274930.0,
+            "gas_saving": 0.0,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": "279653164269.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_exact_sum_wei": "838959492808",
+            "inclusive_execution_per_payment_wei": "279653164269.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_execution_sum_wei": "838959492808",
+            "inclusive_gas_mean": 305822,
+            "inclusive_known_per_payment_wei": "279653164269.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "838959492808",
+            "known_per_payment_wei": "250226073206.66666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "750678219620",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 30892,
+            "size": 1,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "278861132426.66666666666666666666666666666666666666666666666666666666666666666667",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "1673166794560",
+            "execution_per_payment_wei": "278861132426.66666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "1673166794560",
+            "fresh_gas_premium_per_payment": 97922.0,
+            "gas_iqr": 0.0,
+            "gas_max": 549860,
+            "gas_mean": 549860,
+            "gas_median": 549860,
+            "gas_min": 549860,
+            "gas_n": 3,
+            "gas_p95": 549860,
+            "gas_per_payment": 274930.0,
+            "gas_saving": 0.0,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": "294041635636",
+            "inclusive_exact_sum_wei": "1764249813816",
+            "inclusive_execution_per_payment_wei": "294041635636",
+            "inclusive_execution_sum_wei": "1764249813816",
+            "inclusive_gas_mean": 580764,
+            "inclusive_known_per_payment_wei": "294041635636",
+            "inclusive_known_sum_wei": "1764249813816",
+            "known_per_payment_wei": "278861132426.66666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "1673166794560",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 30904,
+            "size": 2,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "288953556125.33333333333333333333333333333333333333333333333333333333333333333333",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "4334303341880",
+            "execution_per_payment_wei": "288953556125.33333333333333333333333333333333333333333333333333333333333333333333",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "4334303341880",
+            "fresh_gas_premium_per_payment": 97921.6,
+            "gas_iqr": 0.0,
+            "gas_max": 1374650,
+            "gas_mean": 1374650,
+            "gas_median": 1374650,
+            "gas_min": 1374650,
+            "gas_n": 3,
+            "gas_p95": 1374650,
+            "gas_per_payment": 274930.0,
+            "gas_saving": 0.0,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": "294880500368",
+            "inclusive_exact_sum_wei": "4423207505520",
+            "inclusive_execution_per_payment_wei": "294880500368",
+            "inclusive_execution_sum_wei": "4423207505520",
+            "inclusive_gas_mean": 1405554,
+            "inclusive_known_per_payment_wei": "294880500368",
+            "inclusive_known_sum_wei": "4423207505520",
+            "known_per_payment_wei": "288953556125.33333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "4334303341880",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 30904,
+            "size": 5,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "255588837839.8",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "7667665135194",
+            "execution_per_payment_wei": "255588837839.8",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "7667665135194",
+            "fresh_gas_premium_per_payment": 97922.4,
+            "gas_iqr": 18.0,
+            "gas_max": 2749300,
+            "gas_mean": 2749280,
+            "gas_median": 2749276,
+            "gas_min": 2749264,
+            "gas_n": 3,
+            "gas_p95": 2749300,
+            "gas_per_payment": 274928.0,
+            "gas_saving": 0.0,
+            "gas_sd": 18.33030277982336,
+            "inclusive_exact_per_payment_wei": "258566687532.06666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "7757000625962",
+            "inclusive_execution_per_payment_wei": "258566687532.06666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "7757000625962",
+            "inclusive_gas_mean": 2780184,
+            "inclusive_known_per_payment_wei": "258566687532.06666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "7757000625962",
+            "known_per_payment_wei": "255588837839.8",
+            "known_sum_wei": "7667665135194",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 30904,
+            "size": 10,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "261941284007.33333333333333333333333333333333333333333333333333333333333333333333",
+            "exact_saving": -0.04681850556392986,
+            "exact_sum_wei": "785823852022",
+            "execution_per_payment_wei": "261941284007.33333333333333333333333333333333333333333333333333333333333333333333",
+            "execution_saving": -0.04681850556392986,
+            "execution_sum_wei": "785823852022",
+            "fresh_gas_premium_per_payment": 97924.0,
+            "gas_iqr": 0.0,
+            "gas_max": 278003,
+            "gas_mean": 278003,
+            "gas_median": 278003,
+            "gas_min": 278003,
+            "gas_n": 3,
+            "gas_p95": 278003,
+            "gas_per_payment": 278003.0,
+            "gas_saving": -0.011177390608518634,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": "289283557980.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "867850673942",
+            "inclusive_execution_per_payment_wei": "289283557980.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "867850673942",
+            "inclusive_gas_mean": 308883,
+            "inclusive_known_per_payment_wei": "289283557980.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "867850673942",
+            "known_per_payment_wei": "261941284007.33333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "785823852022",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 30880,
+            "size": 1,
+            "state": "fresh",
+            "transaction_reduction": 0.0
+          },
+          {
+            "exact_per_payment_wei": "252951331518.66666666666666666666666666666666666666666666666666666666666666666667",
+            "exact_saving": 0.09291291576754113,
+            "exact_sum_wei": "1517707989112",
+            "execution_per_payment_wei": "252951331518.66666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": 0.09291291576754113,
+            "execution_sum_wei": "1517707989112",
+            "fresh_gas_premium_per_payment": 97922.0,
+            "gas_iqr": 0.0,
+            "gas_max": 508504,
+            "gas_mean": 508504,
+            "gas_median": 508504,
+            "gas_min": 508504,
+            "gas_n": 3,
+            "gas_p95": 508504,
+            "gas_per_payment": 254252.0,
+            "gas_saving": 0.07521187211290148,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": "267436317439.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_exact_sum_wei": "1604617904636",
+            "inclusive_execution_per_payment_wei": "267436317439.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_execution_sum_wei": "1604617904636",
+            "inclusive_gas_mean": 539396,
+            "inclusive_known_per_payment_wei": "267436317439.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "1604617904636",
+            "known_per_payment_wei": "252951331518.66666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "1517707989112",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 30892,
+            "size": 2,
+            "state": "fresh",
+            "transaction_reduction": 0.5
+          },
+          {
+            "exact_per_payment_wei": "244800521983.4",
+            "exact_saving": 0.15280322116119582,
+            "exact_sum_wei": "3672007829751",
+            "execution_per_payment_wei": "244800521983.4",
+            "execution_saving": 0.15280322116119582,
+            "execution_sum_wei": "3672007829751",
+            "fresh_gas_premium_per_payment": 97922.4,
+            "gas_iqr": 6.0,
+            "gas_max": 1200007,
+            "gas_mean": 1199999,
+            "gas_median": 1199995,
+            "gas_min": 1199995,
+            "gas_n": 3,
+            "gas_p95": 1200007,
+            "gas_per_payment": 239999.8,
+            "gas_saving": 0.12705124940894041,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "251127158275.13333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_exact_sum_wei": "3766907374127",
+            "inclusive_execution_per_payment_wei": "251127158275.13333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_execution_sum_wei": "3766907374127",
+            "inclusive_gas_mean": 1230891,
+            "inclusive_known_per_payment_wei": "251127158275.13333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "3766907374127",
+            "known_per_payment_wei": "244800521983.4",
+            "known_sum_wei": "3672007829751",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 30892,
+            "size": 5,
+            "state": "fresh",
+            "transaction_reduction": 0.8
+          },
+          {
+            "exact_per_payment_wei": "225938215236.93333333333333333333333333333333333333333333333333333333333333333333",
+            "exact_saving": 0.1160090669587508,
+            "exact_sum_wei": "6778146457108",
+            "execution_per_payment_wei": "225938215236.93333333333333333333333333333333333333333333333333333333333333333333",
+            "execution_saving": 0.1160090669587508,
+            "execution_sum_wei": "6778146457108",
+            "fresh_gas_premium_per_payment": 97919.6,
+            "gas_iqr": 18.0,
+            "gas_max": 2352512,
+            "gas_mean": 2352492,
+            "gas_median": 2352488,
+            "gas_min": 2352476,
+            "gas_n": 3,
+            "gas_p95": 2352512,
+            "gas_per_payment": 235249.2,
+            "gas_saving": 0.14432433218879126,
+            "gas_sd": 18.33030277982336,
+            "inclusive_exact_per_payment_wei": "228829868105.06666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "6864896043152",
+            "inclusive_execution_per_payment_wei": "228829868105.06666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "6864896043152",
+            "inclusive_gas_mean": 2383384,
+            "inclusive_known_per_payment_wei": "228829868105.06666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "6864896043152",
+            "known_per_payment_wei": "225938215236.93333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "6778146457108",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 30892,
+            "size": 10,
+            "state": "fresh",
+            "transaction_reduction": 0.9
+          },
+          {
+            "exact_per_payment_wei": "158784943938.66666666666666666666666666666666666666666666666666666666666666666667",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "476354831816",
+            "execution_per_payment_wei": "158784943938.66666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "476354831816",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 176998,
+            "gas_mean": 176990,
+            "gas_median": 176986,
+            "gas_min": 176986,
+            "gas_n": 3,
+            "gas_p95": 176998,
+            "gas_per_payment": 176990.0,
+            "gas_saving": 0.0,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "320168752457.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "960506257373",
+            "inclusive_execution_per_payment_wei": "320168752457.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "960506257373",
+            "inclusive_gas_mean": 351249,
+            "inclusive_known_per_payment_wei": "320168752457.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "960506257373",
+            "known_per_payment_wei": "158784943938.66666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "476354831816",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 174259,
+            "size": 1,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "172593983188.33333333333333333333333333333333333333333333333333333333333333333333",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "1035563899130",
+            "execution_per_payment_wei": "172593983188.33333333333333333333333333333333333333333333333333333333333333333333",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "1035563899130",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 354020,
+            "gas_mean": 354016,
+            "gas_median": 354020,
+            "gas_min": 354008,
+            "gas_n": 3,
+            "gas_p95": 354020,
+            "gas_per_payment": 177008.0,
+            "gas_saving": 0.0,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "335528292995.83333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_exact_sum_wei": "2013169757975",
+            "inclusive_execution_per_payment_wei": "335528292995.83333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_execution_sum_wei": "2013169757975",
+            "inclusive_gas_mean": 671678,
+            "inclusive_known_per_payment_wei": "335528292995.83333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "2013169757975",
+            "known_per_payment_wei": "172593983188.33333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "1035563899130",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 317662,
+            "size": 2,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "172772505918.66666666666666666666666666666666666666666666666666666666666666666667",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "2591587588780",
+            "execution_per_payment_wei": "172772505918.66666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "2591587588780",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 885050,
+            "gas_mean": 885042,
+            "gas_median": 885038,
+            "gas_min": 885038,
+            "gas_n": 3,
+            "gas_p95": 885050,
+            "gas_per_payment": 177008.4,
+            "gas_saving": 0.0,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "317770675709.26666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "4766560135639",
+            "inclusive_execution_per_payment_wei": "317770675709.26666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "4766560135639",
+            "inclusive_gas_mean": 1632833,
+            "inclusive_known_per_payment_wei": "317770675709.26666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "4766560135639",
+            "known_per_payment_wei": "172772505918.66666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "2591587588780",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 747791,
+            "size": 5,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "175557013800.26666666666666666666666666666666666666666666666666666666666666666667",
+            "exact_saving": 0.0,
+            "exact_sum_wei": "5266710414008",
+            "execution_per_payment_wei": "175557013800.26666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "5266710414008",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 18.0,
+            "gas_max": 1770076,
+            "gas_mean": 1770056,
+            "gas_median": 1770052,
+            "gas_min": 1770040,
+            "gas_n": 3,
+            "gas_p95": 1770076,
+            "gas_per_payment": 177005.6,
+            "gas_saving": 0.0,
+            "gas_sd": 18.33030277982336,
+            "inclusive_exact_per_payment_wei": "318960077651.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "9568802329550",
+            "inclusive_execution_per_payment_wei": "318960077651.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "9568802329550",
+            "inclusive_gas_mean": 3234734,
+            "inclusive_known_per_payment_wei": "318960077651.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "9568802329550",
+            "known_per_payment_wei": "175557013800.26666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "5266710414008",
+            "method": "individual",
+            "network": "sepolia",
+            "setup_gas_mean": 1464678,
+            "size": 10,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": "176427186843.33333333333333333333333333333333333333333333333333333333333333333333",
+            "exact_saving": -0.11110778180254477,
+            "exact_sum_wei": "529281560530",
+            "execution_per_payment_wei": "176427186843.33333333333333333333333333333333333333333333333333333333333333333333",
+            "execution_saving": -0.11110778180254477,
+            "execution_sum_wei": "529281560530",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 180083,
+            "gas_mean": 180079,
+            "gas_median": 180083,
+            "gas_min": 180071,
+            "gas_n": 3,
+            "gas_p95": 180083,
+            "gas_per_payment": 180079.0,
+            "gas_saving": -0.017452963444262393,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "339766827407.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_exact_sum_wei": "1019300482222",
+            "inclusive_execution_per_payment_wei": "339766827407.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_execution_sum_wei": "1019300482222",
+            "inclusive_gas_mean": 354338,
+            "inclusive_known_per_payment_wei": "339766827407.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "1019300482222",
+            "known_per_payment_wei": "176427186843.33333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "529281560530",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 174259,
+            "size": 1,
+            "state": "existing",
+            "transaction_reduction": 0.0
+          },
+          {
+            "exact_per_payment_wei": "164746170408",
+            "exact_saving": 0.0454697935313878,
+            "exact_sum_wei": "988477022448",
+            "execution_per_payment_wei": "164746170408",
+            "execution_saving": 0.0454697935313878,
+            "execution_sum_wei": "988477022448",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 312664,
+            "gas_mean": 312660,
+            "gas_median": 312664,
+            "gas_min": 312652,
+            "gas_n": 3,
+            "gas_p95": 312664,
+            "gas_per_payment": 156330.0,
+            "gas_saving": 0.1168195787761005,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "324363204564.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "1946179227388",
+            "inclusive_execution_per_payment_wei": "324363204564.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "1946179227388",
+            "inclusive_gas_mean": 630306,
+            "inclusive_known_per_payment_wei": "324363204564.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "1946179227388",
+            "known_per_payment_wei": "164746170408",
+            "known_sum_wei": "988477022448",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 317646,
+            "size": 2,
+            "state": "existing",
+            "transaction_reduction": 0.5
+          },
+          {
+            "exact_per_payment_wei": "138638854559.6",
+            "exact_saving": 0.19756413890955093,
+            "exact_sum_wei": "2079582818394",
+            "execution_per_payment_wei": "138638854559.6",
+            "execution_saving": 0.19756413890955093,
+            "execution_sum_wei": "2079582818394",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 710395,
+            "gas_mean": 710387,
+            "gas_median": 710383,
+            "gas_min": 710383,
+            "gas_n": 3,
+            "gas_p95": 710395,
+            "gas_per_payment": 142077.4,
+            "gas_saving": 0.1973409171542142,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": "284080830220",
+            "inclusive_exact_sum_wei": "4261212453300",
+            "inclusive_execution_per_payment_wei": "284080830220",
+            "inclusive_execution_sum_wei": "4261212453300",
+            "inclusive_gas_mean": 1458158,
+            "inclusive_known_per_payment_wei": "284080830220",
+            "inclusive_known_sum_wei": "4261212453300",
+            "known_per_payment_wei": "138638854559.6",
+            "known_sum_wei": "2079582818394",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 747771,
+            "size": 5,
+            "state": "existing",
+            "transaction_reduction": 0.8
+          },
+          {
+            "exact_per_payment_wei": "137816436412",
+            "exact_saving": 0.2149761867743124,
+            "exact_sum_wei": "4134493092360",
+            "execution_per_payment_wei": "137816436412",
+            "execution_saving": 0.2149761867743124,
+            "execution_sum_wei": "4134493092360",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 12.0,
+            "gas_max": 1373312,
+            "gas_mean": 1373296,
+            "gas_median": 1373288,
+            "gas_min": 1373288,
+            "gas_n": 3,
+            "gas_p95": 1373312,
+            "gas_per_payment": 137329.6,
+            "gas_saving": 0.22415110030417118,
+            "gas_sd": 13.856406460551018,
+            "inclusive_exact_per_payment_wei": "275144700302.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_exact_sum_wei": "8254341009080",
+            "inclusive_execution_per_payment_wei": "275144700302.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "8254341009080",
+            "inclusive_gas_mean": 2837978,
+            "inclusive_known_per_payment_wei": "275144700302.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "8254341009080",
+            "known_per_payment_wei": "137816436412",
+            "known_sum_wei": "4134493092360",
+            "method": "atomic_batch",
+            "network": "sepolia",
+            "setup_gas_mean": 1464682,
+            "size": 10,
+            "state": "existing",
+            "transaction_reduction": 0.9
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "540540000000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "1621620000000",
+            "fresh_gas_premium_per_payment": 17120.0,
+            "gas_iqr": 0.0,
+            "gas_max": 90090,
+            "gas_mean": 90090,
+            "gas_median": 90090,
+            "gas_min": 90090,
+            "gas_n": 3,
+            "gas_p95": 90090,
+            "gas_per_payment": 90090.0,
+            "gas_saving": 0.0,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "719292000000",
+            "inclusive_execution_sum_wei": "2157876000000",
+            "inclusive_gas_mean": 119882,
+            "inclusive_known_per_payment_wei": "719303590036",
+            "inclusive_known_sum_wei": "2157910770108",
+            "known_per_payment_wei": "540546304259",
+            "known_sum_wei": "1621638912777",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29792,
+            "size": 1,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "540606846780",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "3243641080680",
+            "fresh_gas_premium_per_payment": 17102.0,
+            "gas_iqr": 0.0,
+            "gas_max": 180180,
+            "gas_mean": 180180,
+            "gas_median": 180180,
+            "gas_min": 180180,
+            "gas_n": 3,
+            "gas_p95": 180180,
+            "gas_per_payment": 90090.0,
+            "gas_saving": 0.0,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "630018846780",
+            "inclusive_execution_sum_wei": "3780113080680",
+            "inclusive_gas_mean": 209984,
+            "inclusive_known_per_payment_wei": "630029207893.16666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "3780175247359",
+            "known_per_payment_wei": "540614043474.83333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "3243684260849",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29804,
+            "size": 2,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "540540000000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "8108100000000",
+            "fresh_gas_premium_per_payment": 17101.6,
+            "gas_iqr": 0.0,
+            "gas_max": 450450,
+            "gas_mean": 450450,
+            "gas_median": 450450,
+            "gas_min": 450450,
+            "gas_n": 3,
+            "gas_p95": 450450,
+            "gas_per_payment": 90090.0,
+            "gas_saving": 0.0,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "576304800000",
+            "inclusive_execution_sum_wei": "8644572000000",
+            "inclusive_gas_mean": 480254,
+            "inclusive_known_per_payment_wei": "576312263630.86666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "8644683954463",
+            "known_per_payment_wei": "540546336142.66666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "8108195042140",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29804,
+            "size": 5,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "540528000000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "16215840000000",
+            "fresh_gas_premium_per_payment": 17102.4,
+            "gas_iqr": 18.0,
+            "gas_max": 900900,
+            "gas_mean": 900880,
+            "gas_median": 900876,
+            "gas_min": 900864,
+            "gas_n": 3,
+            "gas_p95": 900900,
+            "gas_per_payment": 90088.0,
+            "gas_saving": 0.0,
+            "gas_sd": 18.33030277982336,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "558410400000",
+            "inclusive_execution_sum_wei": "16752312000000",
+            "inclusive_gas_mean": 930684,
+            "inclusive_known_per_payment_wei": "558417196906.13333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "16752515907184",
+            "known_per_payment_wei": "540534251237.23333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "16216027537117",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29804,
+            "size": 10,
+            "state": "fresh",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "558978000000",
+            "execution_saving": -0.03411033411033415,
+            "execution_sum_wei": "1676934000000",
+            "fresh_gas_premium_per_payment": 17104.0,
+            "gas_iqr": 0.0,
+            "gas_max": 93163,
+            "gas_mean": 93163,
+            "gas_median": 93163,
+            "gas_min": 93163,
+            "gas_n": 3,
+            "gas_p95": 93163,
+            "gas_per_payment": 93163.0,
+            "gas_saving": -0.03411033411033415,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "737658000000",
+            "inclusive_execution_sum_wei": "2212974000000",
+            "inclusive_gas_mean": 122943,
+            "inclusive_known_per_payment_wei": "737669990084.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "2213009970253",
+            "known_per_payment_wei": "558984739016",
+            "known_sum_wei": "1676954217048",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29780,
+            "size": 1,
+            "state": "fresh",
+            "transaction_reduction": 0.0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "442872000000",
+            "execution_saving": 0.18078728999111848,
+            "execution_sum_wei": "2657232000000",
+            "fresh_gas_premium_per_payment": 17102.0,
+            "gas_iqr": 0.0,
+            "gas_max": 147624,
+            "gas_mean": 147624,
+            "gas_median": 147624,
+            "gas_min": 147624,
+            "gas_n": 3,
+            "gas_p95": 147624,
+            "gas_per_payment": 73812.0,
+            "gas_saving": 0.18068598068598074,
+            "gas_sd": 0.0,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "532248000000",
+            "inclusive_execution_sum_wei": "3193488000000",
+            "inclusive_gas_mean": 177416,
+            "inclusive_known_per_payment_wei": "532257239446.5",
+            "inclusive_known_sum_wei": "3193543436679",
+            "known_per_payment_wei": "442877922180.33333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "2657267533082",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29792,
+            "size": 2,
+            "state": "fresh",
+            "transaction_reduction": 0.5
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "373198800000",
+            "execution_saving": 0.3095815295815296,
+            "execution_sum_wei": "5597982000000",
+            "fresh_gas_premium_per_payment": 17102.4,
+            "gas_iqr": 6.0,
+            "gas_max": 311007,
+            "gas_mean": 310999,
+            "gas_median": 310995,
+            "gas_min": 310995,
+            "gas_n": 3,
+            "gas_p95": 311007,
+            "gas_per_payment": 62199.8,
+            "gas_saving": 0.3095815295815296,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "408949200000",
+            "inclusive_execution_sum_wei": "6134238000000",
+            "inclusive_gas_mean": 340791,
+            "inclusive_known_per_payment_wei": "408954249057.73333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "6134313735866",
+            "known_per_payment_wei": "373202734157.26666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "5598041012359",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29792,
+            "size": 5,
+            "state": "fresh",
+            "transaction_reduction": 0.8
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "349975200000",
+            "execution_saving": 0.35253085871592216,
+            "execution_sum_wei": "10499256000000",
+            "fresh_gas_premium_per_payment": 17099.6,
+            "gas_iqr": 18.0,
+            "gas_max": 583312,
+            "gas_mean": 583292,
+            "gas_median": 583288,
+            "gas_min": 583276,
+            "gas_n": 3,
+            "gas_p95": 583312,
+            "gas_per_payment": 58329.2,
+            "gas_saving": 0.35253085871592216,
+            "gas_sd": 18.33030277982336,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "367850400000",
+            "inclusive_execution_sum_wei": "11035512000000",
+            "inclusive_gas_mean": 613084,
+            "inclusive_known_per_payment_wei": "367854417113.8",
+            "inclusive_known_sum_wei": "11035632513414",
+            "known_per_payment_wei": "349978664123.43333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "10499359923703",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 29792,
+            "size": 10,
+            "state": "fresh",
+            "transaction_reduction": 0.9
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "437820000000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "1313460000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 72978,
+            "gas_mean": 72970,
+            "gas_median": 72966,
+            "gas_min": 72966,
+            "gas_n": 3,
+            "gas_p95": 72978,
+            "gas_per_payment": 72970.0,
+            "gas_saving": 0.0,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "941502649320",
+            "inclusive_execution_sum_wei": "2824507947960",
+            "inclusive_gas_mean": 156909,
+            "inclusive_known_per_payment_wei": "941521840058.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "2824565520175",
+            "known_per_payment_wei": "437826864193",
+            "known_sum_wei": "1313480592579",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 83939,
+            "size": 1,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "437928000000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "2627568000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 145980,
+            "gas_mean": 145976,
+            "gas_median": 145980,
+            "gas_min": 145968,
+            "gas_n": 3,
+            "gas_p95": 145980,
+            "gas_per_payment": 72988.0,
+            "gas_saving": 0.0,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "852294000000",
+            "inclusive_execution_sum_wei": "5113764000000",
+            "inclusive_gas_mean": 284098,
+            "inclusive_known_per_payment_wei": "852310593287.16666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_known_sum_wei": "5113863559723",
+            "known_per_payment_wei": "437935277996.83333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "2627611667981",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 138122,
+            "size": 2,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "437930400000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "6568956000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 364950,
+            "gas_mean": 364942,
+            "gas_median": 364938,
+            "gas_min": 364938,
+            "gas_n": 3,
+            "gas_p95": 364950,
+            "gas_per_payment": 72988.4,
+            "gas_saving": 0.0,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "798639600000",
+            "inclusive_execution_sum_wei": "11979594000000",
+            "inclusive_gas_mean": 665533,
+            "inclusive_known_per_payment_wei": "798653703314.8",
+            "inclusive_known_sum_wei": "11979805549722",
+            "known_per_payment_wei": "437937370663.8",
+            "known_sum_wei": "6569060559957",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 300591,
+            "size": 5,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "437913600000",
+            "execution_saving": 0.0,
+            "execution_sum_wei": "13137408000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 18.0,
+            "gas_max": 729876,
+            "gas_mean": 729856,
+            "gas_median": 729852,
+            "gas_min": 729840,
+            "gas_n": 3,
+            "gas_p95": 729876,
+            "gas_per_payment": 72985.6,
+            "gas_saving": 0.0,
+            "gas_sd": 18.33030277982336,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "780740400000",
+            "inclusive_execution_sum_wei": "23422212000000",
+            "inclusive_gas_mean": 1301234,
+            "inclusive_known_per_payment_wei": "780753600898.93333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "23422608026968",
+            "known_per_payment_wei": "437920379356.7",
+            "known_sum_wei": "13137611380701",
+            "method": "individual",
+            "network": "baseSepolia",
+            "setup_gas_mean": 571378,
+            "size": 10,
+            "state": "existing",
+            "transaction_reduction": 0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "456423485263.66666666666666666666666666666666666666666666666666666666666666666667",
+            "execution_saving": -0.04249117277343806,
+            "execution_sum_wei": "1369270455791",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 76063,
+            "gas_mean": 76059,
+            "gas_median": 76063,
+            "gas_min": 76051,
+            "gas_n": 3,
+            "gas_p95": 76063,
+            "gas_per_payment": 76059.0,
+            "gas_saving": -0.042332465396738295,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "960057485263.66666666666666666666666666666666666666666666666666666666666666666667",
+            "inclusive_execution_sum_wei": "2880172455791",
+            "inclusive_gas_mean": 159998,
+            "inclusive_known_per_payment_wei": "960076611519",
+            "inclusive_known_sum_wei": "2880229834557",
+            "known_per_payment_wei": "456430931729",
+            "known_sum_wei": "1369292795187",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 83939,
+            "size": 1,
+            "state": "existing",
+            "transaction_reduction": 0.0
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "340260000000",
+            "execution_saving": 0.2230229626787965,
+            "execution_sum_wei": "2041560000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 113424,
+            "gas_mean": 113420,
+            "gas_median": 113424,
+            "gas_min": 113412,
+            "gas_n": 3,
+            "gas_p95": 113424,
+            "gas_per_payment": 56710.0,
+            "gas_saving": 0.2230229626787965,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "754578000000",
+            "inclusive_execution_sum_wei": "4527468000000",
+            "inclusive_gas_mean": 251526,
+            "inclusive_known_per_payment_wei": "754594022299.33333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "4527564133796",
+            "known_per_payment_wei": "340265993593.83333333333333333333333333333333333333333333333333333333333333333333",
+            "known_sum_wei": "2041595961563",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 138106,
+            "size": 2,
+            "state": "existing",
+            "transaction_reduction": 0.5
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "270584400000",
+            "execution_saving": 0.38212921505335096,
+            "execution_sum_wei": "4058766000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 6.0,
+            "gas_max": 225495,
+            "gas_mean": 225487,
+            "gas_median": 225483,
+            "gas_min": 225483,
+            "gas_n": 3,
+            "gas_p95": 225495,
+            "gas_per_payment": 45097.4,
+            "gas_saving": 0.38212921505335096,
+            "gas_sd": 6.928203230275509,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "631291169724.4",
+            "inclusive_execution_sum_wei": "9469367545866",
+            "inclusive_gas_mean": 526058,
+            "inclusive_known_per_payment_wei": "631301974472.4",
+            "inclusive_known_sum_wei": "9469529617086",
+            "known_per_payment_wei": "270588316578.8",
+            "known_sum_wei": "4058824748682",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 300571,
+            "size": 5,
+            "state": "existing",
+            "transaction_reduction": 0.8
+          },
+          {
+            "exact_per_payment_wei": null,
+            "exact_saving": null,
+            "exact_sum_wei": null,
+            "execution_per_payment_wei": "247377600000",
+            "execution_saving": 0.43509952648193617,
+            "execution_sum_wei": "7421328000000",
+            "fresh_gas_premium_per_payment": null,
+            "gas_iqr": 12.0,
+            "gas_max": 412312,
+            "gas_mean": 412296,
+            "gas_median": 412288,
+            "gas_min": 412288,
+            "gas_n": 3,
+            "gas_p95": 412312,
+            "gas_per_payment": 41229.6,
+            "gas_saving": 0.43509952648193617,
+            "gas_sd": 13.856406460551018,
+            "inclusive_exact_per_payment_wei": null,
+            "inclusive_exact_sum_wei": null,
+            "inclusive_execution_per_payment_wei": "590206800000",
+            "inclusive_execution_sum_wei": "17706204000000",
+            "inclusive_gas_mean": 983678,
+            "inclusive_known_per_payment_wei": "590216964912.53333333333333333333333333333333333333333333333333333333333333333333",
+            "inclusive_known_sum_wei": "17706508947376",
+            "known_per_payment_wei": "247381285020.26666666666666666666666666666666666666666666666666666666666666666667",
+            "known_sum_wei": "7421438550608",
+            "method": "atomic_batch",
+            "network": "baseSepolia",
+            "setup_gas_mean": 571382,
+            "size": 10,
+            "state": "existing",
+            "transaction_reduction": 0.9
+          }
+        ],
+        "latency": [
+          {
+            "iqr": 9987.25,
+            "max": 38399,
+            "mean": 14799.87962962963,
+            "median": 15619.5,
+            "method": "individual",
+            "min": 2080,
+            "n": 108,
+            "network": "sepolia",
+            "p95": 29027,
+            "scope": "transaction",
+            "sd": 7148.8719333860645
+          },
+          {
+            "iqr": 105737.5,
+            "max": 265450,
+            "mean": 93112.5,
+            "median": 71295.0,
+            "method": "individual",
+            "min": 5915,
+            "n": 24,
+            "network": "sepolia",
+            "p95": 227699,
+            "scope": "payment_group",
+            "sd": 82212.2916267497
+          },
+          {
+            "iqr": 9058.0,
+            "max": 20921,
+            "mean": 12446.666666666666,
+            "median": 14232.5,
+            "method": "atomic_batch",
+            "min": 6024,
+            "n": 24,
+            "network": "sepolia",
+            "p95": 17398,
+            "scope": "transaction",
+            "sd": 4726.049510004576
+          },
+          {
+            "iqr": 9058.0,
+            "max": 20921,
+            "mean": 12446.666666666666,
+            "median": 14232.5,
+            "method": "atomic_batch",
+            "min": 6024,
+            "n": 24,
+            "network": "sepolia",
+            "p95": 17398,
+            "scope": "payment_group",
+            "sd": 4726.049510004576
+          },
+          {
+            "iqr": 94.0,
+            "max": 2905,
+            "mean": 1891.601851851852,
+            "median": 1786.5,
+            "method": "individual",
+            "min": 1612,
+            "n": 108,
+            "network": "baseSepolia",
+            "p95": 2377,
+            "scope": "transaction",
+            "sd": 265.93049263374525
+          },
+          {
+            "iqr": 40829.25,
+            "max": 83026,
+            "mean": 30922.083333333332,
+            "median": 21272.5,
+            "method": "individual",
+            "min": 1683,
+            "n": 24,
+            "network": "baseSepolia",
+            "p95": 81586,
+            "scope": "payment_group",
+            "sd": 30256.14747871287
+          },
+          {
+            "iqr": 125.25,
+            "max": 2335,
+            "mean": 1846.0416666666667,
+            "median": 1782.0,
+            "method": "atomic_batch",
+            "min": 1628,
+            "n": 24,
+            "network": "baseSepolia",
+            "p95": 2330,
+            "scope": "transaction",
+            "sd": 215.41294603352088
+          },
+          {
+            "iqr": 125.25,
+            "max": 2335,
+            "mean": 1846.0416666666667,
+            "median": 1782.0,
+            "method": "atomic_batch",
+            "min": 1628,
+            "n": 24,
+            "network": "baseSepolia",
+            "p95": 2330,
+            "scope": "payment_group",
+            "sd": 215.41294603352088
+          }
+        ],
+        "networks": {
+          "baseSepolia": {
+            "amount_base_units": "2160000000",
+            "chain_id": 84532,
+            "coverage": {
+              "execution_fee_wei": 288,
+              "known_fee_subtotal_wei": 288,
+              "l1_data_fee_wei": 288,
+              "operator_fee_historical_estimate_wei": 288,
+              "operator_fee_wei": 0,
+              "total_fee_wei": 0
+            },
+            "end": "2026-12-15T15:52:19.746Z",
+            "experiments": 48,
+            "failed": 0,
+            "first_block": 72128819,
+            "last_block": 72140346,
+            "payment_transactions": 132,
+            "receipts": 288,
+            "setup_transactions": 156,
+            "start": "2026-12-15T15:13:52.147Z",
+            "successful": 216
+          },
+          "sepolia": {
+            "amount_base_units": "2160000000",
+            "chain_id": 11155111,
+            "coverage": {
+              "execution_fee_wei": 288,
+              "known_fee_subtotal_wei": 288,
+              "l1_data_fee_wei": 0,
+              "operator_fee_historical_estimate_wei": 0,
+              "operator_fee_wei": 0,
+              "total_fee_wei": 288
+            },
+            "end": "2026-12-15T15:10:38.677Z",
+            "experiments": 48,
+            "failed": 0,
+            "first_block": 12343102,
+            "last_block": 12343582,
+            "payment_transactions": 132,
+            "receipts": 288,
+            "setup_transactions": 156,
+            "start": "2026-12-15T13:30:12.918Z",
+            "successful": 216
+          }
+        },
+        "summary": {
+          "baseSepolia": {
+            "gas_break_even": {
+              "existing": 2,
+              "fresh": 2
+            },
+            "local_mae": 9,
+            "local_mape": 4.262905548821649e-05,
+            "price_wei": {
+              "iqr": 0.0,
+              "max": 6004452,
+              "mean": 6000054.492424242,
+              "median": 6000000.0,
+              "min": 6000000,
+              "n": 132,
+              "p95": 6000000,
+              "sd": 453.4971909860591
+            }
+          },
+          "sepolia": {
+            "gas_break_even": {
+              "existing": 2,
+              "fresh": 2
+            },
+            "local_mae": 634529,
+            "local_mape": 0.6565321412865998,
+            "price_wei": {
+              "iqr": 83286.5,
+              "max": 1235572,
+              "mean": 978785.303030303,
+              "median": 982751.0,
+              "min": 740935,
+              "n": 132,
+              "p95": 1114742,
+              "sd": 77116.75540105964
+            }
+          }
+        }
+      }
+    },
+    {
+      "algorithmVersion": "dcab-audit-v1",
+      "evidenceType": "simulation",
+      "experimentConfiguration": [
+        {
+          "burst": 1,
+          "capacity": 4,
+          "deadlineMs": 30000,
+          "fee": "constant",
+          "fresh": 0.5,
+          "mixed": false,
+          "name": "dense",
+          "payers": 1,
+          "rate": 5
+        },
+        {
+          "burst": 1,
+          "capacity": 4,
+          "deadlineMs": 5000,
+          "fee": "constant",
+          "fresh": 0.5,
+          "mixed": false,
+          "name": "sparse-tight",
+          "payers": 1,
+          "rate": 0.1
+        },
+        {
+          "burst": 1,
+          "capacity": 4,
+          "deadlineMs": 120000,
+          "fee": "spike",
+          "fresh": 0.5,
+          "mixed": false,
+          "name": "volatile-loose",
+          "payers": 1,
+          "rate": 1
+        },
+        {
+          "burst": 1,
+          "capacity": 1,
+          "deadlineMs": 30000,
+          "fee": "periodic",
+          "fresh": 0.5,
+          "mixed": true,
+          "name": "busy-mixed",
+          "payers": 1,
+          "rate": 5
+        }
+      ],
+      "id": "E5-CALIBRATION",
+      "measured": false,
+      "pending": null,
+      "simulated": true,
+      "sources": [
+        "results/testnet-analysis/acceptance.json",
+        "results/testnet-analysis/analysis.json",
+        "results/scheduler-calibration/analysis.json",
+        "data/gas-profiles/sepolia-gas-profile.json",
+        "data/gas-profiles/base-sepolia-gas-profile.json"
+      ],
+      "statisticalBasis": "Common inputs and seeds, shared epoch delay sample, cap 10, synthetic fee trace",
+      "units": "modeled gwei per arrival; miss fraction; milliseconds",
+      "values": {
+        "contrasts": [
+          {
+            "model": "local_control",
+            "pairedFeeSaving": 0.35237332900390933,
+            "pairedMissReduction": 0.8312000000000002,
+            "scenario": "dense"
+          },
+          {
+            "model": "base_calibrated",
+            "pairedFeeSaving": 0.34930277341686267,
+            "pairedMissReduction": 0.7747999999999999,
+            "scenario": "dense"
+          },
+          {
+            "model": "local_control",
+            "pairedFeeSaving": 0,
+            "pairedMissReduction": 0,
+            "scenario": "sparse-tight"
+          },
+          {
+            "model": "base_calibrated",
+            "pairedFeeSaving": 7.981050650116562e-05,
+            "pairedMissReduction": 0,
+            "scenario": "sparse-tight"
+          },
+          {
+            "model": "local_control",
+            "pairedFeeSaving": 0.5437933428284463,
+            "pairedMissReduction": 0,
+            "scenario": "volatile-loose"
+          },
+          {
+            "model": "base_calibrated",
+            "pairedFeeSaving": 0.548199051838383,
+            "pairedMissReduction": 0,
+            "scenario": "volatile-loose"
+          },
+          {
+            "model": "local_control",
+            "pairedFeeSaving": 0.023111611587155724,
+            "pairedMissReduction": 0.8699999999999999,
+            "scenario": "busy-mixed"
+          },
+          {
+            "model": "base_calibrated",
+            "pairedFeeSaving": 0.04303417677987263,
+            "pairedMissReduction": 0.9344000000000001,
+            "scenario": "busy-mixed"
+          }
+        ],
+        "delaySamples": 132,
+        "groups": [
+          {
+            "costGwei": 162970.56,
+            "miss": 0.8312000000000002,
+            "model": "local_control",
+            "p95Ms": 147011.7,
+            "scenario": "dense",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 107188.55999999998,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 6345,
+            "scenario": "dense",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 100874.4624,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 8549.2,
+            "scenario": "dense",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 105544.4308,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 6434.6,
+            "scenario": "dense",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 162963.5152,
+            "miss": 0.7747999999999999,
+            "model": "base_calibrated",
+            "p95Ms": 125242.4,
+            "scenario": "dense",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 107187.9328,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 3193.5,
+            "scenario": "dense",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 100873.5636,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 6638.2,
+            "scenario": "dense",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 106039.75279999999,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 3721.8,
+            "scenario": "dense",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 162970.56,
+            "miss": 0.057800000000000004,
+            "model": "local_control",
+            "p95Ms": 5273.4,
+            "scenario": "sparse-tight",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 122976.2784,
+            "miss": 0.8754,
+            "model": "local_control",
+            "p95Ms": 19117.2,
+            "scenario": "sparse-tight",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 152547.8368,
+            "miss": 0.4686,
+            "model": "local_control",
+            "p95Ms": 8505.2,
+            "scenario": "sparse-tight",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 162970.56,
+            "miss": 0.057800000000000004,
+            "model": "local_control",
+            "p95Ms": 5273.4,
+            "scenario": "sparse-tight",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 162963.5152,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 2372.9,
+            "scenario": "sparse-tight",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 122980.17119999998,
+            "miss": 0.8550000000000001,
+            "model": "base_calibrated",
+            "p95Ms": 17296.3,
+            "scenario": "sparse-tight",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 152548.716,
+            "miss": 0.378,
+            "model": "base_calibrated",
+            "p95Ms": 6626.7,
+            "scenario": "sparse-tight",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 162950.4948,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 2373,
+            "scenario": "sparse-tight",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 269294.4,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 6166.9,
+            "scenario": "volatile-loose",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 178838.0648,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 8986.5,
+            "scenario": "volatile-loose",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 175824.25440000003,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 8520.8,
+            "scenario": "volatile-loose",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 122463.8176,
+            "miss": 0,
+            "model": "local_control",
+            "p95Ms": 11819,
+            "scenario": "volatile-loose",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 270661.904,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 2797.8,
+            "scenario": "volatile-loose",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 178837.02200000003,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 7956.2,
+            "scenario": "volatile-loose",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 175825.38319999998,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 6626.5,
+            "scenario": "volatile-loose",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 121910.73879999998,
+            "miss": 0,
+            "model": "base_calibrated",
+            "p95Ms": 10995.7,
+            "scenario": "volatile-loose",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 119699.10359999999,
+            "miss": 0.9442,
+            "model": "local_control",
+            "p95Ms": 854167.5,
+            "scenario": "busy-mixed",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 110514.15180000002,
+            "miss": 0.5838,
+            "model": "local_control",
+            "p95Ms": 100048.1,
+            "scenario": "busy-mixed",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 115506.22744,
+            "miss": 0.36139999999999994,
+            "model": "local_control",
+            "p95Ms": 26572.8,
+            "scenario": "busy-mixed",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 115351.56156000002,
+            "miss": 0.0742,
+            "model": "local_control",
+            "p95Ms": 48422.3,
+            "scenario": "busy-mixed",
+            "strategy": "dcab"
+          },
+          {
+            "costGwei": 120023.58628,
+            "miss": 0.9366000000000001,
+            "model": "base_calibrated",
+            "p95Ms": 788045.5,
+            "scenario": "busy-mixed",
+            "strategy": "immediate"
+          },
+          {
+            "costGwei": 111744.84932000001,
+            "miss": 0.5432,
+            "model": "base_calibrated",
+            "p95Ms": 81914.7,
+            "scenario": "busy-mixed",
+            "strategy": "fixed_size"
+          },
+          {
+            "costGwei": 115492.437,
+            "miss": 0.3242,
+            "model": "base_calibrated",
+            "p95Ms": 14252,
+            "scenario": "busy-mixed",
+            "strategy": "fixed_window"
+          },
+          {
+            "costGwei": 113836.71235999998,
+            "miss": 0.0021999999999999997,
+            "model": "base_calibrated",
+            "p95Ms": 29719.7,
+            "scenario": "busy-mixed",
+            "strategy": "dcab"
+          }
+        ],
+        "maxBatchSize": 10,
+        "requests": 160000,
+        "runs": 320,
+        "seeds": [
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210
+        ]
+      }
+    }
+  ],
+  "configurationSha256": "1dbbb9f2c15994b4fa0cbba3ee19394b0029fe805c82fe47c2db77596627122a",
+  "evaluationFingerprint": "a04a33df4dd6571de11edebe7036a92765ebb7d85fc0722a3ccdd0b37bf753f7",
+  "figureSources": {
+    "ablation.pdf": [
+      "results/scheduler-evaluation/full/scenario_summary.csv (E3)"
+    ],
+    "architecture.pdf": [
+      "contracts/",
+      "src/scheduler/",
+      "frontend/README.md"
+    ],
+    "base-fee-components.pdf": [
+      "results/testnet-analysis/analysis.json"
+    ],
+    "cost-deadline.pdf": [
+      "results/scheduler-evaluation/full/analysis.json"
+    ],
+    "local-gas.pdf": [
+      "results/local-gas/summary.csv"
+    ],
+    "network-calibration.pdf": [
+      "results/scheduler-calibration/analysis.json"
+    ],
+    "sensitivity.pdf": [
+      "results/scheduler-evaluation/full/scenario_summary.csv (E2)"
+    ],
+    "testnet-full.pdf": [
+      "results/testnet-analysis/analysis.json",
+      "data/gas-profiles/local-gas-profile.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceSha256": {
+    "contracts/AtomicBatchPayment.sol": "c30375581ab55635eb1314ae54e3e7dd686b2600e1a8390076f1811e7a3afe81",
+    "contracts/MockUSDC.sol": "90258a3801485df348e1d8d91b9d68320de7f714d83726805d21695c2bcd8780",
+    "contracts/PaymentExecution.sol": "08748599cb25a11b54e99b34c77a6a5411f10136ff4f883a5233aaf5a110066f",
+    "data/gas-profiles/base-sepolia-gas-profile.json": "883cb37504b7753221b4dbab9d3c7c9ad85e8f95c7627eb5a2aef711f0c90e15",
+    "data/gas-profiles/local-gas-profile.json": "6740586c62254caf50c5f620d6f6f813a42fe1d98fc40f1e017e7f3d83628721",
+    "data/gas-profiles/sepolia-gas-profile.json": "e4dbe3565e535d08ae34f690417db1f37acd1600515c22593abdad9d4745cc29",
+    "deployments/base-sepolia.json": "8eef26f5cf09a9e2279f62a52188f3177751f1a07d1549e4906fedfed5c2737d",
+    "deployments/sepolia.json": "8570e67c10c8560cd29b06614d50be20615ce76328510856dc7205e06a0cda8a",
+    "deployments/smoke/base-sepolia-base-smoke-001.json": "689f3a78b8af6494e7e8d040070bd20dd2ba6e98c2a3681040bb067147cc0502",
+    "deployments/smoke/sepolia-sepolia-smoke-001.json": "c274e37e6b9e25149eeeeb3a363e4fac95defbe2d8c0a22e262cbba83aa49820",
+    "docs/ONCHAIN_CALIBRATION.md": "e71721faae5118918113bc19a46981386fd65b4b3682be775ba7c6960f54abf4",
+    "docs/RELIABILITY_VALIDATION.md": "588eaec32bb85a1ea755653ed6f24b56372757180b58da88630b76f967a516d5",
+    "docs/TESTNET_BENCHMARK.md": "d2ac8f8b7db596aa8469d067b7719ec67bdb1537160d6bc9e3d85116689eb6e2",
+    "experiments/local-gas.config.json": "e2ea50eebfced0cc5e19abcf668fcf3dd9e9d9df1ac6a1404ff3cb08f6309bad",
+    "experiments/scheduler-evaluation.config.json": "1dbbb9f2c15994b4fa0cbba3ee19394b0029fe805c82fe47c2db77596627122a",
+    "experiments/testnet-benchmark.config.json": "a25e1646895a03f0b30e695bef8b11843e619d8fdc8f970b2500310bd510b81e",
+    "frontend/verification/research-data.json": "b6fc22d035a6abae075f86844e62ceaa39b8f608378b704cc04ac740be8b4161",
+    "hardhat.config.ts": "b93b9f508c559021ae00854d1c35a262518f7563fd2b076225e5ea7e0574d201",
+    "package-lock.json": "31355969a3eba0368bfb013d7d6bec8b135648f58d11e6d1097fbd594211bdcb",
+    "paper/REFERENCE_VERIFICATION.md": "87208f6c766d428d0a31796cb97afbbe25cd58165dc2ce62a96231e570813316",
+    "paper/references.bib": "89dade05288df931ebeb1d048e4b1e5bb60ba4461ba4f26ee39cbe2493c2c88a",
+    "results/local-gas/metadata.json": "4179af2e3f5ca3449be94ffb689a358824e893d142269a61f80988395ddcc952",
+    "results/local-gas/runs.csv": "385eb8ce4020e4993581dba65d715b1a8bcf4cb6baa6099f9c49ca2092528181",
+    "results/local-gas/summary.csv": "b24f4b095bd8b11a3a0295b818faa0ea5c2de676853087e78206a6e7fb5963ed",
+    "results/local-gas/transactions.csv": "435ab27edae56b1e3d90ae107eb318b0d86787c3121a7314b2792d306870c3e7",
+    "results/scheduler-baseline/manual.json": "5e74f23081928576867154ae9f508e0771981af1427da7e51cc3332534844275",
+    "results/scheduler-baseline/synthetic.json": "57939f0768b871e0f7a034955218cac7731576e7c27056d53565b81efe25b8c6",
+    "results/scheduler-calibration/analysis.json": "52aa355008496966e9fa57b77ad30849a119e4253637b8230d1af6035cd2d532",
+    "results/scheduler-dcab-audited/counterexample.json": "169ccb5b19096f46eac0ae3e473e1c16778308a20c8dfd96d4fb8d224ed36f54",
+    "results/scheduler-dcab/fixtures.json": "1f82d372c3089bac6c518f29ea608747c47a25d18a38a0eeda7014e42a6fa63c",
+    "results/scheduler-dcab/summary.json": "3bec86f5e49824c845de2d0a255999e9956e02926136627214dbe2c60378ded5",
+    "results/scheduler-evaluation/full/ablation_paired.csv": "92bf88d4a8757181de9d1cb259427d9cbc2c84b3f54170f9da7854c8195e7600",
+    "results/scheduler-evaluation/full/analysis.json": "56079320f705d94e00febea785d2df1c0facd751ab5baa8b427a1652d7d8008e",
+    "results/scheduler-evaluation/full/calibration.json": "e368d056f54f115f3314796a798ba3ed19f0e351d0007ae509766c4538437804",
+    "results/scheduler-evaluation/full/manifest.json": "372f372a6cb8fa18508df9b9bd46ae57edbba4695ef1d1c6e2e772d1be0297da",
+    "results/scheduler-evaluation/full/paired_comparison.csv": "9d0cce913fb10a9169b8779946ed1c5d54fe60f0287bfa1e49847a18b40cbfdf",
+    "results/scheduler-evaluation/full/scenario_summary.csv": "54ce510329c23f9cd68bd240f4e8d91204b4ceedd2da1b8ec6c78b13535a9591",
+    "results/testnet-analysis/acceptance.json": "d37e6b33b10ed59615d2c73a104f8b90e2ceaa97e8ce2bfc6312b3ebc6b0a05e",
+    "results/testnet-analysis/analysis.json": "c4f4f0532828dffc275c333430a66916bcab52a812394d78c52e843a475ae1dd",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/journal.json": "511521eb98153152098f46fcee1ba4d7263accfa906ccc02e52208fbfc376828",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/metadata.json": "3c1c56d1bcb65e628f916caedc5ea670f541f95987d18666b0d333b84b619983",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-atomic_batch-0.json": "b93f09ca43a5eeab10ecb6a065a971b84dbc9444e64bbc11728dbaf6db32225a",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-atomic_batch-1.json": "24016475e5aa854a14c74698a0a0a4a8648d09314f0736ebcee54d73c2f0a963",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-individual-0.json": "eab237bf2ae044ee31f2b2e4b89d2b4ad8b058caffa9fb3c86a5947601f2ced8",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-1-1-individual-1.json": "0d0ba6b8f1abef299bcd4254095004bbc361f405c270c4e2aeeb2f1a2b8a4320",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-atomic_batch-0.json": "b8a7b07c794431e77de0876e4934df085521de66ec4ce664699d30931a4e3518",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-atomic_batch-1.json": "acfad2314e42d4d3548ebb2e5198049e7c08d1d8646bee4fb1c6a67d867cfcc1",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-individual-0.json": "f9e9567c24ed6eee5725253394af8cca0f0f1bb356a38851e0262820ae4fd655",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-individual-1.json": "c5e0daef62117805d89abb57aa3ca4072cd79a4805fd74d7d7c68991b265f808",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/base-sepolia/transactions/fresh-2-1-individual-2.json": "6764ef9de092a19ec65c4a52b031051692b536cc5e34d5c878dd547b80cd2cef",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/journal.json": "e8a8f0c2147a77b5569607020552230ace011f8576cf8d698b22b6faac35906c",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/metadata.json": "90653b20a851bd6c5f9e032f2b3a7df78d56749eacba166f94be12dbd51065f8",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-atomic_batch-0.json": "d79cc02865d5beed1a26569cccb93ec016c7b82c3c438a35489adfa5f51b99a9",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-atomic_batch-1.json": "ea40dd80b2b559181dc006ecba1e147a45f7e420c480f5ebbdfd189d0fb33775",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-individual-0.json": "421776f20b910de56572013a5e4e951250dc376fb4c92129dec58b1d1adda5bf",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-1-1-individual-1.json": "d06e9ace03092ce54403552431a0c9dfabb6314e6665e72bb3d9c295b4fe37c4",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-atomic_batch-0.json": "5551a9e9a89de67338613c520f11cc28487ddf0dd943a6dae4a0bcab1483e1e8",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-atomic_batch-1.json": "b5b2954846312958b2b7b08511613ba2fd6a15fd74d760b41d6e0aa2aab9f944",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-individual-0.json": "185c4e7a0832011d11d0e9037c0e9316cef969cfef7fb7b0007c657915ec9802",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-individual-1.json": "2002df79632e13b587175c1ad82fa552ab5586ecc3d42538beb35e39bc9672e8",
+    "results/testnet-benchmark/adaptivepay-benchmark-001/sepolia/transactions/fresh-2-1-individual-2.json": "257eca66931f9d3a3621f47a6bc4b14583b221a245d12bf905bc1d22aa64fbd5",
+    "scripts/benchmark-local.ts": "37dfd5421089e63b67d9e80f9983bacb4416c1fc23f1e45b2306e0dcd99beebe",
+    "scripts/lib/benchmark-testnet/runner.ts": "50947dd9f344b7f8f60c72b9f67281ef091fe1964ef8b44080ed0f48db35adb2",
+    "src/scheduler/cost-model.ts": "6a30724e579d21838af373a85a44353e270610aa1664809b0eb91b0a4c0531d4",
+    "src/scheduler/simulation-engine.ts": "ee1031688197c5debf59486ac3fdab6c98307ec266dacd0fc86c5fd52fdd518b",
+    "src/scheduler/strategies/dcab.ts": "b66005a7157aa1fab6e8e21336948d5ab3624293d3337cf8697a50d85f3872c7"
+  },
+  "storageRuleReferences": [
+    "https://eips.ethereum.org/EIPS/eip-2200",
+    "https://eips.ethereum.org/EIPS/eip-2929"
+  ]
+}

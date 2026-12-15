@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490"><rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="45.00" fill="#172832" font-size="25" text-anchor="start" font-family="Arial,sans-serif">Deadline miss rate</text>
+<text x="32.00" y="71.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Synthetic simulation · points are means · whiskers are 95% seed-bootstrap intervals · E1 equal-scenario macro-average</text>
+<path d="M95.00,398.00L1035.00,398.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="402.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M95.00,330.50L1035.00,330.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="334.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">7.03</text>
+<path d="M95.00,263.00L1035.00,263.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="267.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">14.1</text>
+<path d="M95.00,195.50L1035.00,195.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="199.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">21.1</text>
+<path d="M95.00,128.00L1035.00,128.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="132.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">28.1</text>
+<path d="M95.00,128.00L95.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M95.00,398.00L1035.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="95.00" y="116.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Deadline misses (% of arrivals)</text>
+<text x="212.50" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">Immediate</text>
+<path d="M184.00,175.74L184.00,156.93" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M180.00,175.74L188.00,175.74" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M180.00,156.93L188.00,156.93" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="184.00" cy="166.36" r="4" fill="#426594"/>
+<text x="447.50" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">Fixed-size</text>
+<path d="M438.00,259.33L438.00,246.69" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M434.00,259.33L442.00,259.33" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M434.00,246.69L442.00,246.69" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="438.00" cy="253.67" r="4" fill="#8a542a"/>
+<text x="682.50" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">Fixed-window</text>
+<path d="M692.00,249.24L692.00,240.93" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M688.00,249.24L696.00,249.24" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M688.00,240.93L696.00,240.93" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="692.00" cy="245.10" r="4" fill="#795986"/>
+<text x="917.50" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">DCAB</text>
+<path d="M946.00,373.68L946.00,363.77" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M942.00,373.68L950.00,373.68" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M942.00,363.77L950.00,363.77" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="946.00" cy="369.41" r="4" fill="#087d70"/>
+<circle cx="40.00" cy="463.00" r="4" fill="#426594"/>
+<text x="52.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Immediate</text>
+<circle cx="180.00" cy="463.00" r="4" fill="#8a542a"/>
+<text x="192.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Fixed-size</text>
+<circle cx="320.00" cy="463.00" r="4" fill="#795986"/>
+<text x="332.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Fixed-window</text>
+<circle cx="460.00" cy="463.00" r="4" fill="#087d70"/>
+<text x="472.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">DCAB</text>
+</svg>

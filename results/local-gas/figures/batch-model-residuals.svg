@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 892 726" width="892" height="726" role="img">
+<title>Empirical atomic batch gas model and residuals</title>
+<style>
+               text {font-family: "Helvetica Neue", Arial, sans-serif; fill:#191e25}
+               .title {font-size:23px;font-weight:700} .subtitle,.label {font-size:13px}
+               .panel {font-size:14px;font-weight:700} .tick,.legend {font-size:12px}
+               .grid {stroke:#e3e7ec;stroke-width:1} .axis {stroke:#647180;fill:none}
+               .zero {stroke:#adb8c3;stroke-width:1}
+             </style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="32" class="title" >Empirical atomic batch gas model and residuals</text>
+<text x="28" y="56" class="subtitle" >Ordinary least squares · one mean per measured size · in-sample residuals</text>
+<circle cx="40" cy="78" r="4" fill="#21639a"/>
+<text x="59" y="82" class="legend" >Fresh measurements</text>
+<circle cx="210" cy="78" r="4" fill="#a14c14"/>
+<text x="229" y="82" class="legend" >Existing measurements</text>
+<path d="M390,78h23" stroke="#343843" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="420" y="82" class="legend" >Linear fit</text>
+<text x="82" y="111" class="panel" >Fresh recipients</text>
+<path d="M82,132V346H413" class="axis"/>
+<path d="M82,346.00h331" class="zero"/>
+<text x="74" y="350.0" class="tick" text-anchor="end">0</text>
+<path d="M82,274.67h331" class="grid"/>
+<text x="74" y="278.66666666666663" class="tick" text-anchor="end">2M</text>
+<path d="M82,203.33h331" class="grid"/>
+<text x="74" y="207.33333333333331" class="tick" text-anchor="end">4M</text>
+<path d="M82,132.00h331" class="grid"/>
+<text x="74" y="136.0" class="tick" text-anchor="end">6M</text>
+<path d="M82.00,346v5" class="axis"/>
+<text x="82.0" y="366" class="tick" text-anchor="middle">1</text>
+<path d="M145.53,346v5" class="axis"/>
+<text x="145.52525252525254" y="366" class="tick" text-anchor="middle">20</text>
+<path d="M212.39,346v5" class="axis"/>
+<text x="212.3939393939394" y="366" class="tick" text-anchor="middle">40</text>
+<path d="M279.26,346v5" class="axis"/>
+<text x="279.26262626262627" y="366" class="tick" text-anchor="middle">60</text>
+<path d="M346.13,346v5" class="axis"/>
+<text x="346.1313131313131" y="366" class="tick" text-anchor="middle">80</text>
+<path d="M413.00,346v5" class="axis"/>
+<text x="413.0" y="366" class="tick" text-anchor="middle">100</text>
+<polyline points="82.00,342.68 85.34,340.73 95.37,334.91 112.09,325.20 145.53,305.77 245.83,247.50 413.00,150.38" fill="none" stroke="#343843" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="82.00" cy="342.68" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="85.34" cy="340.74" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="95.37" cy="334.91" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="112.09" cy="325.20" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="145.53" cy="305.77" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="245.83" cy="247.50" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="413.00" cy="150.38" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<text x="247.5" y="387" class="label" text-anchor="middle">Payment count</text>
+<text x="31" y="239.0" class="label" text-anchor="middle" transform="rotate(-90 31 239.0)">Total gas (gas)</text>
+<text x="525" y="111" class="panel" >Existing recipients</text>
+<path d="M525,132V346H856" class="axis"/>
+<path d="M525,346.00h331" class="zero"/>
+<text x="517" y="350.0" class="tick" text-anchor="end">0</text>
+<path d="M525,274.67h331" class="grid"/>
+<text x="517" y="278.66666666666663" class="tick" text-anchor="end">2M</text>
+<path d="M525,203.33h331" class="grid"/>
+<text x="517" y="207.33333333333331" class="tick" text-anchor="end">4M</text>
+<path d="M525,132.00h331" class="grid"/>
+<text x="517" y="136.0" class="tick" text-anchor="end">6M</text>
+<path d="M525.00,346v5" class="axis"/>
+<text x="525.0" y="366" class="tick" text-anchor="middle">1</text>
+<path d="M588.53,346v5" class="axis"/>
+<text x="588.5252525252525" y="366" class="tick" text-anchor="middle">20</text>
+<path d="M655.39,346v5" class="axis"/>
+<text x="655.3939393939394" y="366" class="tick" text-anchor="middle">40</text>
+<path d="M722.26,346v5" class="axis"/>
+<text x="722.2626262626263" y="366" class="tick" text-anchor="middle">60</text>
+<path d="M789.13,346v5" class="axis"/>
+<text x="789.1313131313132" y="366" class="tick" text-anchor="middle">80</text>
+<path d="M856.00,346v5" class="axis"/>
+<text x="856.0" y="366" class="tick" text-anchor="middle">100</text>
+<polyline points="525.00,343.29 528.34,341.95 538.37,337.96 555.09,331.29 588.53,317.97 688.83,278.00 856.00,211.37" fill="none" stroke="#343843" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="525.00" cy="343.29" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="528.34" cy="341.95" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="538.37" cy="337.96" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="555.09" cy="331.29" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="588.53" cy="317.97" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="688.83" cy="278.00" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="856.00" cy="211.37" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<text x="690.5" y="387" class="label" text-anchor="middle">Payment count</text>
+<text x="474" y="239.0" class="label" text-anchor="middle" transform="rotate(-90 474 239.0)">Total gas (gas)</text>
+<text x="82" y="424" class="panel" >Fresh recipients residuals</text>
+<path d="M82,445V659H413" class="axis"/>
+<path d="M82,659.00h331" class="grid"/>
+<text x="74" y="663.0" class="tick" text-anchor="end">-20</text>
+<path d="M82,605.50h331" class="grid"/>
+<text x="74" y="609.5" class="tick" text-anchor="end">-10</text>
+<path d="M82,552.00h331" class="zero"/>
+<text x="74" y="556.0" class="tick" text-anchor="end">0</text>
+<path d="M82,498.50h331" class="grid"/>
+<text x="74" y="502.5" class="tick" text-anchor="end">10</text>
+<path d="M82,445.00h331" class="grid"/>
+<text x="74" y="449.0" class="tick" text-anchor="end">20</text>
+<path d="M82.00,659v5" class="axis"/>
+<text x="82.0" y="679" class="tick" text-anchor="middle">1</text>
+<path d="M131.82,659v5" class="axis"/>
+<text x="131.82046428238888" y="679" class="tick" text-anchor="middle">2</text>
+<path d="M197.68,659v5" class="axis"/>
+<text x="197.67953571761112" y="679" class="tick" text-anchor="middle">5</text>
+<path d="M247.50,659v5" class="axis"/>
+<text x="247.5" y="679" class="tick" text-anchor="middle">10</text>
+<path d="M297.32,659v5" class="axis"/>
+<text x="297.3204642823889" y="679" class="tick" text-anchor="middle">20</text>
+<path d="M363.18,659v5" class="axis"/>
+<text x="363.1795357176111" y="679" class="tick" text-anchor="middle">50</text>
+<path d="M413.00,659v5" class="axis"/>
+<text x="413.0" y="679" class="tick" text-anchor="middle">100</text>
+<circle cx="82.00" cy="568.33" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="131.82" cy="621.25" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="197.68" cy="587.44" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="247.50" cy="531.08" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="297.32" cy="482.55" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="363.18" cy="465.38" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="413.00" cy="607.97" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<text x="247.5" y="700" class="label" text-anchor="middle">Payment count (log scale)</text>
+<text x="31" y="552.0" class="label" text-anchor="middle" transform="rotate(-90 31 552.0)">Measured − fitted (gas)</text>
+<text x="525" y="424" class="panel" >Existing recipients residuals</text>
+<path d="M525,445V659H856" class="axis"/>
+<path d="M525,659.00h331" class="grid"/>
+<text x="517" y="663.0" class="tick" text-anchor="end">-20</text>
+<path d="M525,605.50h331" class="grid"/>
+<text x="517" y="609.5" class="tick" text-anchor="end">-10</text>
+<path d="M525,552.00h331" class="zero"/>
+<text x="517" y="556.0" class="tick" text-anchor="end">0</text>
+<path d="M525,498.50h331" class="grid"/>
+<text x="517" y="502.5" class="tick" text-anchor="end">10</text>
+<path d="M525,445.00h331" class="grid"/>
+<text x="517" y="449.0" class="tick" text-anchor="end">20</text>
+<path d="M525.00,659v5" class="axis"/>
+<text x="525.0" y="679" class="tick" text-anchor="middle">1</text>
+<path d="M574.82,659v5" class="axis"/>
+<text x="574.8204642823889" y="679" class="tick" text-anchor="middle">2</text>
+<path d="M640.68,659v5" class="axis"/>
+<text x="640.6795357176111" y="679" class="tick" text-anchor="middle">5</text>
+<path d="M690.50,659v5" class="axis"/>
+<text x="690.5" y="679" class="tick" text-anchor="middle">10</text>
+<path d="M740.32,659v5" class="axis"/>
+<text x="740.3204642823889" y="679" class="tick" text-anchor="middle">20</text>
+<path d="M806.18,659v5" class="axis"/>
+<text x="806.1795357176111" y="679" class="tick" text-anchor="middle">50</text>
+<path d="M856.00,659v5" class="axis"/>
+<text x="856.0" y="679" class="tick" text-anchor="middle">100</text>
+<circle cx="525.00" cy="568.33" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="574.82" cy="621.25" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="640.68" cy="587.44" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="690.50" cy="531.08" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="740.32" cy="482.55" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="806.18" cy="465.38" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="856.00" cy="607.97" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<text x="690.5" y="700" class="label" text-anchor="middle">Payment count (log scale)</text>
+<text x="474" y="552.0" class="label" text-anchor="middle" transform="rotate(-90 474 552.0)">Measured − fitted (gas)</text>
+</svg>

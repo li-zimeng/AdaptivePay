@@ -1,0 +1,43 @@
+{
+  "name": "adaptivepay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "compile": "hardhat build",
+    "typecheck": "tsc --noEmit",
+    "test": "hardhat test",
+    "node": "hardhat node --hostname 127.0.0.1",
+    "clean": "hardhat clean",
+    "benchmark:local": "hardhat run scripts/benchmark-local.ts --network hardhat",
+    "analyze:local": "python3 experiments/analyze_local_gas.py",
+    "reproduce:local": "npm run benchmark:local && npm run analyze:local",
+    "preflight:sepolia": "hardhat run --no-compile scripts/preflight-testnet.ts --network sepolia",
+    "preflight:base": "hardhat run --no-compile scripts/preflight-testnet.ts --network baseSepolia",
+    "deploy:local": "hardhat run --no-compile scripts/deploy.ts --network hardhat",
+    "deploy:sepolia": "hardhat run --no-compile scripts/deploy.ts --network sepolia",
+    "deploy:base": "hardhat run --no-compile scripts/deploy.ts --network baseSepolia",
+    "verify:sepolia": "hardhat run --no-compile scripts/verify-deployment.ts --network sepolia",
+    "verify:base": "hardhat run --no-compile scripts/verify-deployment.ts --network baseSepolia",
+    "smoke:sepolia": "hardhat run --no-compile scripts/smoke-test-testnet.ts --network sepolia",
+    "smoke:base": "hardhat run --no-compile scripts/smoke-test-testnet.ts --network baseSepolia",
+    "benchmark:preflight:sepolia": "hardhat run --no-compile scripts/preflight-benchmark-testnet.ts --network sepolia",
+    "benchmark:preflight:base": "hardhat run --no-compile scripts/preflight-benchmark-testnet.ts --network baseSepolia",
+    "benchmark:sepolia": "hardhat run --no-compile scripts/benchmark-testnet.ts --network sepolia",
+    "benchmark:base": "hardhat run --no-compile scripts/benchmark-testnet.ts --network baseSepolia",
+    "benchmark:testnet:local": "hardhat run --no-compile scripts/benchmark-testnet.ts --network hardhat",
+    "benchmark:testnet:analyze": "python3 scripts/analyze_testnet_benchmark.py"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "4.2.2",
+    "@nomicfoundation/hardhat-node-test-runner": "3.1.2",
+    "@openzeppelin/contracts": "5.6.1",
+    "@types/node": "22.7.5",
+    "ethers": "6.17.0",
+    "hardhat": "3.21.2",
+    "typescript": "5.6.2"
+  }
+}

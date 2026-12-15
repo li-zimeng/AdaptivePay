@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdaptivePay | Research Dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a href="#overview" class="brand"><svg viewBox="0 0 38 38" width="38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#14665e"/><path d="M9 26l6-9 5 4 8-10M22 11h6v6" fill="none" stroke="#b8f3df" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="26" r="2" fill="#fff"/></svg><span>AdaptivePay<small>Research dashboard</small></span></a>
+  <nav aria-label="Research pages">
+    <a href="#overview" data-page="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Overview</a>
+    <a href="#simulation" data-page="simulation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l3-7 4 12 3-5h4"/></svg>Live Simulation</a>
+    <a href="#benchmarks" data-page="benchmarks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M9 16v-4m5 4V7m5 9V9"/></svg>Benchmarks</a>
+    <a href="#experiments" data-page="experiments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5 9a1 1 0 001 2h12a1 1 0 001-2l-5-9V3M8 15h8"/></svg>Experiments</a>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Local research workspace</div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><span>AdaptivePay <span class="crumb">/</span> <strong id="current-page">Overview</strong></span><button id="sources" type="button" class="secondary small">Data sources</button></header>
+  <main id="main" aria-live="off"><p class="loading" role="status">Loading research data…</p></main>
+</div>
+</div>
+<dialog id="provenance"><div class="dialog-head"><div><h2>Data sources</h2><p>Fingerprints and evidence used by this dashboard.</p></div><form method="dialog"><button class="secondary" aria-label="Close sources">Close</button></form></div><div id="source-content"></div></dialog>
+</body></html>

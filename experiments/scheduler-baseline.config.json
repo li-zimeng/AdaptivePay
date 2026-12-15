@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "measurementSource": "discrete_event_simulation",
+  "startTimeMs": 0,
+  "fixedSize": {"targetBatchSize": 2, "maxWaitMs": 6, "maxBatchSize": 100},
+  "fixedWindow": {"windowMs": 10, "maxBatchSize": 100},
+  "syntheticWorkload": {
+    "seed": "adaptivepay-step6-arrival-v1", "count": 30, "startTimeMs": 0,
+    "minGapMs": 0, "maxGapMs": 7, "minDeadlineOffsetMs": 3, "maxDeadlineOffsetMs": 25, "closeDelayMs": 11
+  },
+  "syntheticFees": [
+    {"timeMs": 0, "effectiveGasPriceWei": "2000000000"},
+    {"timeMs": 25, "effectiveGasPriceWei": "5000000000"},
+    {"timeMs": 50, "effectiveGasPriceWei": "1000000000"},
+    {"timeMs": 75, "effectiveGasPriceWei": "3000000000"}
+  ],
+  "syntheticExecution": {
+    "capacity": 2, "minReceiptDelayMs": 2, "maxReceiptDelayMs": 7,
+    "failurePerMillion": 25000, "seed": "adaptivepay-step6-execution-v1"
+  }
+}

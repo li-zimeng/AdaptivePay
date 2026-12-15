@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "measurement_source": "local_hardhat_receipt",
+  "network_chain_id": 31337,
+  "unit": "gas",
+  "compiler": {
+    "build_id": "solc-0_8_28-cd4b024f5105ebd20ee211c46423d2bf7130e0f0",
+    "solidity_version": "0.8.28",
+    "solidity_long_version": "0.8.28+commit.7893614a",
+    "evm_target": "cancun",
+    "optimizer_enabled": false,
+    "optimizer_runs": null,
+    "optimizer_input": null
+  },
+  "local_network_hardfork": "osaka",
+  "supported_measured_batch_sizes": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "recipient_states": {
+    "fresh": {
+      "initial_recipient_balance_base_units": "0",
+      "individual": {
+        "measured_total_gas_by_payment_count": {
+          "1": 90090,
+          "2": 180168,
+          "5": 450438,
+          "10": 900888,
+          "20": 1801776,
+          "50": 4504416,
+          "100": 9008784
+        },
+        "measured_single_payment_gas": 90090,
+        "observed_receipt_gas_min": 90066,
+        "observed_receipt_gas_max": 90090,
+        "linear_through_origin_using_measured_single_payment": {
+          "beta_gas_per_payment": 90090,
+          "evaluation": {
+            "sample_count": 6,
+            "r_squared": 0.9999999990636664,
+            "mae_gas": 60,
+            "rmse_gas": 95.49869109050658,
+            "max_absolute_error_gas": 216,
+            "max_relative_error_pct": 0.006660450246436659
+          }
+        }
+      },
+      "atomic_batch": {
+        "measured_total_gas_by_payment_count": {
+          "1": 93163,
+          "2": 147612,
+          "5": 310995,
+          "10": 583300,
+          "20": 1127898,
+          "50": 2761668,
+          "100": 5484586
+        },
+        "linear_model": {
+          "alpha_gas": 38707.15862957807,
+          "beta_gas_per_payment": 54458.89302974976,
+          "in_sample": {
+            "sample_count": 7,
+            "r_squared": 0.9999999999672106,
+            "mae_gas": 9.451923224540744,
+            "rmse_gas": 10.529594624281309,
+            "max_absolute_error_gas": 16.189882934093475,
+            "max_relative_error_pct": 0.008769401591731769
+          },
+          "residuals_gas_by_batch_size": {
+            "1": -3.0516593278298387,
+            "2": -12.9446890775871,
+            "5": -6.623778326844331,
+            "10": 3.911072924383916,
+            "20": 12.98077542684041,
+            "50": 16.189882934093475,
+            "100": -10.461604554206133
+          },
+          "held_out": {
+            "train_batch_sizes": [
+              1,
+              2,
+              10,
+              20,
+              100
+            ],
+            "validation_batch_sizes": [
+              5,
+              50
+            ],
+            "alpha_gas": 38707.23802962457,
+            "beta_gas_per_payment": 54458.818119187046,
+            "sample_count": 2,
+            "r_squared": 0.9999999998553689,
+            "mae_gas": 13.092318291310221,
+            "rmse_gas": 14.736225351397422,
+            "max_absolute_error_gas": 19.856011022813618,
+            "max_relative_error_pct": 0.0020349605491428555
+          }
+        },
+        "observed_break_even_size_vs_individual": 2
+      }
+    },
+    "existing": {
+      "initial_recipient_balance_base_units": "1000000",
+      "individual": {
+        "measured_total_gas_by_payment_count": {
+          "1": 72990,
+          "2": 145968,
+          "5": 364938,
+          "10": 729888,
+          "20": 1459776,
+          "50": 3649416,
+          "100": 7298784
+        },
+        "measured_single_payment_gas": 72990,
+        "observed_receipt_gas_min": 72966,
+        "observed_receipt_gas_max": 72990,
+        "linear_through_origin_using_measured_single_payment": {
+          "beta_gas_per_payment": 72990,
+          "evaluation": {
+            "sample_count": 6,
+            "r_squared": 0.9999999985735327,
+            "mae_gas": 60,
+            "rmse_gas": 95.49869109050658,
+            "max_absolute_error_gas": 216,
+            "max_relative_error_pct": 0.008220979940808944
+          }
+        }
+      },
+      "atomic_batch": {
+        "measured_total_gas_by_payment_count": {
+          "1": 76063,
+          "2": 113412,
+          "5": 225495,
+          "10": 412300,
+          "20": 785898,
+          "50": 1906668,
+          "100": 3774586
+        },
+        "linear_model": {
+          "alpha_gas": 38707.15862957772,
+          "beta_gas_per_payment": 37358.893029749765,
+          "in_sample": {
+            "sample_count": 7,
+            "r_squared": 0.999999999930324,
+            "mae_gas": 9.451923224453433,
+            "rmse_gas": 10.529594624215374,
+            "max_absolute_error_gas": 16.189882934093475,
+            "max_relative_error_pct": 0.011413861916950945
+          },
+          "residuals_gas_by_batch_size": {
+            "1": -3.0516593274951447,
+            "2": -12.944689077252406,
+            "5": -6.623778326553293,
+            "10": 3.9110729246167466,
+            "20": 12.980775426956825,
+            "50": 16.189882934093475,
+            "100": -10.461604554206133
+          },
+          "held_out": {
+            "train_batch_sizes": [
+              1,
+              2,
+              10,
+              20,
+              100
+            ],
+            "validation_batch_sizes": [
+              5,
+              50
+            ],
+            "alpha_gas": 38707.23802962457,
+            "beta_gas_per_payment": 37358.818119187046,
+            "sample_count": 2,
+            "r_squared": 0.9999999996926681,
+            "mae_gas": 13.092318291426636,
+            "rmse_gas": 14.736225351554284,
+            "max_absolute_error_gas": 19.85601102304645,
+            "max_relative_error_pct": 0.0028065480652816354
+          }
+        },
+        "observed_break_even_size_vs_individual": 2
+      }
+    }
+  },
+  "estimation_rules": {
+    "atomic_batch_at_measured_size": "Use the measured mean lookup value.",
+    "atomic_batch_between_measured_sizes": "Piecewise linear interpolation between adjacent measured sizes. Round up to whole gas units and label as an estimate.",
+    "atomic_batch_outside_measured_range": "Unsupported. Do not extrapolate.",
+    "individual_at_unmeasured_size": "Estimate as measured single-payment gas multiplied by the payment count. Measured totals may differ with calldata.",
+    "mixed_recipient_state": "Unsupported by this profile."
+  },
+  "assumptions": [
+    "One in-process EDR L1 chain. Restore a state snapshot after every run; mint the existing recipient balances after all fresh runs. Both executors approved before either snapshot. Recipient seeding is minting, so payer balance is unchanged.",
+    "Each executor receives the same finite allowance, maximal workload total plus one base unit. The extra unit prevents a full-spend storage clearing refund. Direct transfer consumes neither allowance.",
+    "Distinct recipients, fixed payment amount and deterministic calldata prefixes.",
+    "Source hashes and workload parameters are recorded in results/local-gas/metadata.json."
+  ],
+  "limitations": [
+    "Local gas prices are not representative of public networks.",
+    "No L2 data fees are measured.",
+    "Snapshot replays can share local transaction hashes and block numbers. Use run_id and transaction_index as the row key.",
+    "Identical deterministic repetitions are consistency checks.",
+    "Gas estimates can change with calldata and state; observed model errors are not upper bounds."
+  ]
+}

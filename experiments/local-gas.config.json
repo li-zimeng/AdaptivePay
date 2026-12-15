@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "network": "hardhat",
+  "chain_id": 31337,
+  "methods": ["direct", "individual", "atomic_batch"],
+  "recipient_states": ["fresh", "existing"],
+  "batch_sizes": [1, 2, 5, 10, 20, 50, 100],
+  "repetitions": 3,
+  "token_decimals": 6,
+  "amount_per_payment": "10",
+  "existing_recipient_balance": "1",
+  "workload_namespace": "AdaptivePay/Step3/local-gas/v1",
+  "payment_transaction_gas_limit": "10000000"
+}

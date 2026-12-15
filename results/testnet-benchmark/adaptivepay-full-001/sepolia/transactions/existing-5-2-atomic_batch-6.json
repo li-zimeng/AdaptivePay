@@ -1,0 +1,101 @@
+{
+  "transaction_hash": "0x104e6c4ad0250962ecf4720219db34d68ad18466468570599eb092323441618b",
+  "block_number": "12343380",
+  "block_hash": "0x7d1d13f80fd75685641d9dddf4dac4297329a1ca2c16dba94ea8d8ebf5ff3c75",
+  "status": "success",
+  "gas_used": "710395",
+  "effective_gas_price_wei": "990541",
+  "execution_fee_wei": "703675373695",
+  "l1_data_fee_wei": null,
+  "operator_fee_wei": null,
+  "operator_fee_historical_estimate_wei": null,
+  "known_fee_subtotal_wei": "703675373695",
+  "total_fee_wei": "703675373695",
+  "raw_rpc_fee_fields": {},
+  "explorer_transaction_url": "https://sepolia.etherscan.io/tx/0x104e6c4ad0250962ecf4720219db34d68ad18466468570599eb092323441618b",
+  "run_id": "adaptivepay-full-001",
+  "network": "sepolia",
+  "chain_id": 11155111,
+  "sender": "0x7b83de0D90Acb19541Abf0b1E844502f6d417C87",
+  "experiment_id": "existing-5-2-atomic_batch",
+  "method": "atomic_batch",
+  "batch_size": 5,
+  "recipient_state": "existing",
+  "repetition": 2,
+  "step_index": 6,
+  "transaction_type": "payment",
+  "operation": "payment-batch",
+  "nonce": 187,
+  "recipient_addresses": [
+    "0x7c8fc354bBBe91c157ee7C4A1Ac73f002c45D13b",
+    "0xA8881b7823De5b28Daf822132f4079B2748CB538",
+    "0x1835fC3436D64F601A71503114B1aF17B6C3Ab51",
+    "0x7F961385adc05e10fb27e22bc2814237699f1362",
+    "0x44AEE450Fa62c8Be7eEF9a345E173f46BE546db2"
+  ],
+  "payment_ids": [
+    "0x45d204b2f30fa3a32929e0db81e50f76bc87aeb803f144d13b29410ab7828b3b",
+    "0xe385a290495383ae7c662217b00d71f4516ec2f668c77462b974a5f896d90f41",
+    "0x3d703a20c5bb2eb04d0ac7c0c62339c63289224636835a3c52cd8a8d3c5a48b9",
+    "0x2876f6bc73d6ada7bf40802e14716337b0c1809625b2059291e881bec797632e",
+    "0x839cbbe0c8dbf9dc601a87dd0d34ac2dcb8ee21890f114b32f757725f71de3df"
+  ],
+  "logical_payment_count": 5,
+  "amount_base_units": "10000000",
+  "gas_limit": "946690",
+  "quote_at_utc": "2026-12-15T14:28:46.047Z",
+  "fee_estimate": {
+    "name": "payment-batch",
+    "nonce": 187,
+    "predicted_contract_address": null,
+    "estimated_gas": "728223",
+    "gas_estimate_source": "rpc",
+    "gas_limit": "946690",
+    "execution_budget_wei": "1805246947760",
+    "l1_data_estimate_wei": null,
+    "operator_estimate_wei": null,
+    "total_budget_wei": "1805246947760"
+  },
+  "submission_started_at_utc": "2026-12-15T14:28:46.757Z",
+  "broadcast_acknowledgement_at_utc": "2026-12-15T14:28:47.151Z",
+  "receipt_observed_at_utc": "2026-12-15T14:28:52.943Z",
+  "receipt_observation_latency_ms": 6186,
+  "receipt_recovered": false,
+  "initial_state": {
+    "payer": "998526000000",
+    "allowance": "50000001",
+    "recipients": {
+      "0x7c8fc354bBBe91c157ee7C4A1Ac73f002c45D13b": "1000000",
+      "0xA8881b7823De5b28Daf822132f4079B2748CB538": "1000000",
+      "0x1835fC3436D64F601A71503114B1aF17B6C3Ab51": "1000000",
+      "0x7F961385adc05e10fb27e22bc2814237699f1362": "1000000",
+      "0x44AEE450Fa62c8Be7eEF9a345E173f46BE546db2": "1000000"
+    },
+    "processed": {
+      "0x45d204b2f30fa3a32929e0db81e50f76bc87aeb803f144d13b29410ab7828b3b": false,
+      "0xe385a290495383ae7c662217b00d71f4516ec2f668c77462b974a5f896d90f41": false,
+      "0x3d703a20c5bb2eb04d0ac7c0c62339c63289224636835a3c52cd8a8d3c5a48b9": false,
+      "0x2876f6bc73d6ada7bf40802e14716337b0c1809625b2059291e881bec797632e": false,
+      "0x839cbbe0c8dbf9dc601a87dd0d34ac2dcb8ee21890f114b32f757725f71de3df": false
+    }
+  },
+  "final_state": {
+    "payer": "998476000000",
+    "allowance": "1",
+    "recipients": {
+      "0x7c8fc354bBBe91c157ee7C4A1Ac73f002c45D13b": "11000000",
+      "0xA8881b7823De5b28Daf822132f4079B2748CB538": "11000000",
+      "0x1835fC3436D64F601A71503114B1aF17B6C3Ab51": "11000000",
+      "0x7F961385adc05e10fb27e22bc2814237699f1362": "11000000",
+      "0x44AEE450Fa62c8Be7eEF9a345E173f46BE546db2": "11000000"
+    },
+    "processed": {
+      "0x45d204b2f30fa3a32929e0db81e50f76bc87aeb803f144d13b29410ab7828b3b": true,
+      "0xe385a290495383ae7c662217b00d71f4516ec2f668c77462b974a5f896d90f41": true,
+      "0x3d703a20c5bb2eb04d0ac7c0c62339c63289224636835a3c52cd8a8d3c5a48b9": true,
+      "0x2876f6bc73d6ada7bf40802e14716337b0c1809625b2059291e881bec797632e": true,
+      "0x839cbbe0c8dbf9dc601a87dd0d34ac2dcb8ee21890f114b32f757725f71de3df": true
+    }
+  },
+  "measurement_source": "public_testnet_receipt"
+}

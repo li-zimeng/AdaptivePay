@@ -1,0 +1,16 @@
+{
+  "source": "scheduler-tests/dcab.test.ts",
+  "measurement_source": "discrete_event_simulation",
+  "executor_capacity": 1,
+  "modeled_receipt_delay_ms": 8,
+  "max_wait_ms": 8,
+  "requests": [
+    {"id": 3, "arrives_ms": 0, "deadline_ms": 0},
+    {"id": 1, "arrives_ms": 0, "deadline_ms": 100},
+    {"id": 2, "arrives_ms": 8, "deadline_ms": 17}
+  ],
+  "pre_fix_dispatch_order": [[0, 3], [8, 1], [16, 2]],
+  "audited_dispatch_order": [[0, 3], [8, 2], [16, 1]],
+  "urgent_receipt_ms_pre_fix": 24,
+  "urgent_receipt_ms_audited": 16
+}

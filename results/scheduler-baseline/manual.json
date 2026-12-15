@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "measurementSource": "discrete_event_simulation",
+  "profile": {
+    "path": "data/gas-profiles/local-gas-profile.json",
+    "sha256": "6740586c62254caf50c5f620d6f6f813a42fe1d98fc40f1e017e7f3d83628721"
+  },
+  "configuration": {
+    "schemaVersion": 1,
+    "measurementSource": "discrete_event_simulation",
+    "startTimeMs": 0,
+    "fixedSize": {
+      "targetBatchSize": 2,
+      "maxWaitMs": 6,
+      "maxBatchSize": 100
+    },
+    "fixedWindow": {
+      "windowMs": 10,
+      "maxBatchSize": 100
+    },
+    "syntheticWorkload": {
+      "seed": "adaptivepay-step6-arrival-v1",
+      "count": 30,
+      "startTimeMs": 0,
+      "minGapMs": 0,
+      "maxGapMs": 7,
+      "minDeadlineOffsetMs": 3,
+      "maxDeadlineOffsetMs": 25,
+      "closeDelayMs": 11
+    },
+    "syntheticFees": [
+      {
+        "timeMs": 0,
+        "effectiveGasPriceWei": "2000000000"
+      },
+      {
+        "timeMs": 25,
+        "effectiveGasPriceWei": "5000000000"
+      },
+      {
+        "timeMs": 50,
+        "effectiveGasPriceWei": "1000000000"
+      },
+      {
+        "timeMs": 75,
+        "effectiveGasPriceWei": "3000000000"
+      }
+    ],
+    "syntheticExecution": {
+      "capacity": 2,
+      "minReceiptDelayMs": 2,
+      "maxReceiptDelayMs": 7,
+      "failurePerMillion": 25000,
+      "seed": "adaptivepay-step6-execution-v1"
+    }
+  },
+  "input": {
+    "workload": {
+      "source": "handcrafted_fixture",
+      "inputClosedAtMs": 14,
+      "requests": [
+        {
+          "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "payer": "0x00000000000000000000000000000000000000ab",
+          "recipient": "0x500cf163bb4c065c14c31a96400593d6342999d9",
+          "amountBaseUnits": "10000000",
+          "arrivalTimeMs": 0,
+          "deadlineTimeMs": 7,
+          "recipientState": "fresh"
+        },
+        {
+          "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+          "payer": "0x00000000000000000000000000000000000000ab",
+          "recipient": "0x936ba609f580264a7299bc5570ec938fe71a0a01",
+          "amountBaseUnits": "10000000",
+          "arrivalTimeMs": 3,
+          "deadlineTimeMs": 11,
+          "recipientState": "fresh"
+        },
+        {
+          "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "payer": "0x00000000000000000000000000000000000000ab",
+          "recipient": "0xf93c85d16c4bef492dbdf6941192c0602ccf0e45",
+          "amountBaseUnits": "10000000",
+          "arrivalTimeMs": 10,
+          "deadlineTimeMs": 14,
+          "recipientState": "fresh"
+        }
+      ]
+    },
+    "fees": {
+      "source": "synthetic_fee_trace",
+      "points": [
+        {
+          "timeMs": 0,
+          "effectiveGasPriceWei": "2"
+        },
+        {
+          "timeMs": 10,
+          "effectiveGasPriceWei": "5"
+        }
+      ]
+    },
+    "execution": {
+      "capacity": 2,
+      "minReceiptDelayMs": 2,
+      "maxReceiptDelayMs": 2,
+      "failurePerMillion": 0,
+      "seed": "manual"
+    }
+  },
+  "runs": [
+    {
+      "measurementSource": "discrete_event_simulation",
+      "workloadSource": "handcrafted_fixture",
+      "feeSource": "synthetic_fee_trace",
+      "strategy": "immediate",
+      "payments": [
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0x500cf163bb4c065c14c31a96400593d6342999d9",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 0,
+            "deadlineTimeMs": 7,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 0,
+              "state": "queued"
+            },
+            {
+              "timeMs": 0,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 2,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 2,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-1",
+          "submittedAtMs": 0,
+          "receiptObservedAtMs": 2,
+          "queueWaitMs": 0,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 0,
+          "receiptDelayMs": 2,
+          "endToEndMs": 2,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": false,
+          "deadlineMiss": false
+        },
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0x936ba609f580264a7299bc5570ec938fe71a0a01",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 3,
+            "deadlineTimeMs": 11,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 3,
+              "state": "queued"
+            },
+            {
+              "timeMs": 3,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 5,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 5,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-2",
+          "submittedAtMs": 3,
+          "receiptObservedAtMs": 5,
+          "queueWaitMs": 0,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 0,
+          "receiptDelayMs": 2,
+          "endToEndMs": 2,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": false,
+          "deadlineMiss": false
+        },
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0xf93c85d16c4bef492dbdf6941192c0602ccf0e45",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 10,
+            "deadlineTimeMs": 14,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 10,
+              "state": "queued"
+            },
+            {
+              "timeMs": 10,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 12,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 12,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-3",
+          "submittedAtMs": 10,
+          "receiptObservedAtMs": 12,
+          "queueWaitMs": 0,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 0,
+          "receiptDelayMs": 2,
+          "endToEndMs": 2,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": false,
+          "deadlineMiss": false
+        }
+      ],
+      "transactions": [
+        {
+          "transactionId": "tx-1",
+          "route": "individual",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "submittedAtMs": 0,
+          "receiptObservedAtMs": 2,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "180180",
+          "modeledCost": {
+            "gasUsed": "90090",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "180180",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "2"
+        },
+        {
+          "transactionId": "tx-2",
+          "route": "individual",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000002"
+          ],
+          "submittedAtMs": 3,
+          "receiptObservedAtMs": 5,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "180180",
+          "modeledCost": {
+            "gasUsed": "90090",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "180180",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "2"
+        },
+        {
+          "transactionId": "tx-3",
+          "route": "individual",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000003"
+          ],
+          "submittedAtMs": 10,
+          "receiptObservedAtMs": 12,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "450450",
+          "modeledCost": {
+            "gasUsed": "90090",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "450450",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "5"
+        }
+      ],
+      "finishedAtMs": 14,
+      "metrics": {
+        "totalRequests": 3,
+        "successfulPayments": 3,
+        "failedPayments": 0,
+        "pendingPayments": 0,
+        "transactionCount": 3,
+        "averageBatchSize": 1,
+        "totalExecutionGas": "270270",
+        "totalModeledExecutionFeeWei": "810810",
+        "costPerSuccessfulPayment": {
+          "numeratorWei": "810810",
+          "denominator": 3
+        },
+        "costPerArrivedRequest": {
+          "numeratorWei": "810810",
+          "denominator": 3
+        },
+        "meanQueueWaitMs": 0,
+        "medianQueueWaitMs": 0,
+        "p95QueueWaitMs": 0,
+        "meanCapacityWaitMs": 0,
+        "meanPolicyWaitMs": 0,
+        "meanReceiptObservationDelayMs": 2,
+        "meanEndToEndLatencyMs": 2,
+        "p95EndToEndLatencyMs": 2,
+        "submissionDeadlineMissCount": 0,
+        "receiptDeadlineMissCount": 0,
+        "deadlineMissCount": 0,
+        "deadlineMissRate": 0,
+        "samples": {
+          "queue": 3,
+          "receipt": 3,
+          "endToEnd": 3
+        }
+      }
+    },
+    {
+      "measurementSource": "discrete_event_simulation",
+      "workloadSource": "handcrafted_fixture",
+      "feeSource": "synthetic_fee_trace",
+      "strategy": "fixed_size",
+      "payments": [
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0x500cf163bb4c065c14c31a96400593d6342999d9",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 0,
+            "deadlineTimeMs": 7,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 0,
+              "state": "queued"
+            },
+            {
+              "timeMs": 3,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 5,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 5,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-1",
+          "submittedAtMs": 3,
+          "receiptObservedAtMs": 5,
+          "queueWaitMs": 3,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 3,
+          "receiptDelayMs": 2,
+          "endToEndMs": 5,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": false,
+          "deadlineMiss": false
+        },
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0x936ba609f580264a7299bc5570ec938fe71a0a01",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 3,
+            "deadlineTimeMs": 11,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 3,
+              "state": "queued"
+            },
+            {
+              "timeMs": 3,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 5,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 5,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-1",
+          "submittedAtMs": 3,
+          "receiptObservedAtMs": 5,
+          "queueWaitMs": 0,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 0,
+          "receiptDelayMs": 2,
+          "endToEndMs": 2,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": false,
+          "deadlineMiss": false
+        },
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0xf93c85d16c4bef492dbdf6941192c0602ccf0e45",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 10,
+            "deadlineTimeMs": 14,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 10,
+              "state": "queued"
+            },
+            {
+              "timeMs": 14,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 15,
+              "state": "deadline_exceeded"
+            },
+            {
+              "timeMs": 16,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 16,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-2",
+          "submittedAtMs": 14,
+          "receiptObservedAtMs": 16,
+          "queueWaitMs": 4,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 4,
+          "receiptDelayMs": 2,
+          "endToEndMs": 6,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": true,
+          "deadlineMiss": true
+        }
+      ],
+      "transactions": [
+        {
+          "transactionId": "tx-1",
+          "route": "atomic_batch",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000000000000000000000000000000000000000002"
+          ],
+          "submittedAtMs": 3,
+          "receiptObservedAtMs": 5,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "295224",
+          "modeledCost": {
+            "gasUsed": "147612",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "295224",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "2"
+        },
+        {
+          "transactionId": "tx-2",
+          "route": "atomic_batch",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000003"
+          ],
+          "submittedAtMs": 14,
+          "receiptObservedAtMs": 16,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "465815",
+          "modeledCost": {
+            "gasUsed": "93163",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "465815",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "5"
+        }
+      ],
+      "finishedAtMs": 16,
+      "metrics": {
+        "totalRequests": 3,
+        "successfulPayments": 3,
+        "failedPayments": 0,
+        "pendingPayments": 0,
+        "transactionCount": 2,
+        "averageBatchSize": 1.5,
+        "totalExecutionGas": "240775",
+        "totalModeledExecutionFeeWei": "761039",
+        "costPerSuccessfulPayment": {
+          "numeratorWei": "761039",
+          "denominator": 3
+        },
+        "costPerArrivedRequest": {
+          "numeratorWei": "761039",
+          "denominator": 3
+        },
+        "meanQueueWaitMs": 2.3333333333333335,
+        "medianQueueWaitMs": 3,
+        "p95QueueWaitMs": 4,
+        "meanCapacityWaitMs": 0,
+        "meanPolicyWaitMs": 2.3333333333333335,
+        "meanReceiptObservationDelayMs": 2,
+        "meanEndToEndLatencyMs": 4.333333333333333,
+        "p95EndToEndLatencyMs": 6,
+        "submissionDeadlineMissCount": 0,
+        "receiptDeadlineMissCount": 1,
+        "deadlineMissCount": 1,
+        "deadlineMissRate": 0.3333333333333333,
+        "samples": {
+          "queue": 3,
+          "receipt": 3,
+          "endToEnd": 3
+        }
+      }
+    },
+    {
+      "measurementSource": "discrete_event_simulation",
+      "workloadSource": "handcrafted_fixture",
+      "feeSource": "synthetic_fee_trace",
+      "strategy": "fixed_window",
+      "payments": [
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0x500cf163bb4c065c14c31a96400593d6342999d9",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 0,
+            "deadlineTimeMs": 7,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 0,
+              "state": "queued"
+            },
+            {
+              "timeMs": 8,
+              "state": "deadline_exceeded"
+            },
+            {
+              "timeMs": 10,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 12,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 12,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-1",
+          "submittedAtMs": 10,
+          "receiptObservedAtMs": 12,
+          "queueWaitMs": 10,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 10,
+          "receiptDelayMs": 2,
+          "endToEndMs": 12,
+          "submissionDeadlineMiss": true,
+          "receiptDeadlineMiss": true,
+          "deadlineMiss": true
+        },
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0x936ba609f580264a7299bc5570ec938fe71a0a01",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 3,
+            "deadlineTimeMs": 11,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 3,
+              "state": "queued"
+            },
+            {
+              "timeMs": 10,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 12,
+              "state": "deadline_exceeded"
+            },
+            {
+              "timeMs": 12,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 12,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-1",
+          "submittedAtMs": 10,
+          "receiptObservedAtMs": 12,
+          "queueWaitMs": 7,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 7,
+          "receiptDelayMs": 2,
+          "endToEndMs": 9,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": true,
+          "deadlineMiss": true
+        },
+        {
+          "request": {
+            "paymentId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+            "payer": "0x00000000000000000000000000000000000000ab",
+            "recipient": "0xf93c85d16c4bef492dbdf6941192c0602ccf0e45",
+            "amountBaseUnits": "10000000",
+            "arrivalTimeMs": 10,
+            "deadlineTimeMs": 14,
+            "recipientState": "fresh"
+          },
+          "lifecycle": [
+            {
+              "timeMs": 10,
+              "state": "queued"
+            },
+            {
+              "timeMs": 14,
+              "state": "submitted"
+            },
+            {
+              "timeMs": 15,
+              "state": "deadline_exceeded"
+            },
+            {
+              "timeMs": 16,
+              "state": "receipt_observed"
+            },
+            {
+              "timeMs": 16,
+              "state": "completed"
+            }
+          ],
+          "status": "completed",
+          "transactionId": "tx-2",
+          "submittedAtMs": 14,
+          "receiptObservedAtMs": 16,
+          "queueWaitMs": 4,
+          "capacityWaitMs": 0,
+          "policyWaitMs": 4,
+          "receiptDelayMs": 2,
+          "endToEndMs": 6,
+          "submissionDeadlineMiss": false,
+          "receiptDeadlineMiss": true,
+          "deadlineMiss": true
+        }
+      ],
+      "transactions": [
+        {
+          "transactionId": "tx-1",
+          "route": "atomic_batch",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000000000000000000000000000000000000000002"
+          ],
+          "submittedAtMs": 10,
+          "receiptObservedAtMs": 12,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "738060",
+          "modeledCost": {
+            "gasUsed": "147612",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "738060",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "5"
+        },
+        {
+          "transactionId": "tx-2",
+          "route": "atomic_batch",
+          "paymentIds": [
+            "0x0000000000000000000000000000000000000000000000000000000000000003"
+          ],
+          "submittedAtMs": 14,
+          "receiptObservedAtMs": 16,
+          "simulatedReceiptDelayMs": 2,
+          "successful": true,
+          "executionFeeWei": "465815",
+          "modeledCost": {
+            "gasUsed": "93163",
+            "gasSource": "measured_local_lookup",
+            "executionFeeWei": "465815",
+            "l1DataFeeWei": null,
+            "operatorFeeWei": null
+          },
+          "effectiveGasPriceWei": "5"
+        }
+      ],
+      "finishedAtMs": 16,
+      "metrics": {
+        "totalRequests": 3,
+        "successfulPayments": 3,
+        "failedPayments": 0,
+        "pendingPayments": 0,
+        "transactionCount": 2,
+        "averageBatchSize": 1.5,
+        "totalExecutionGas": "240775",
+        "totalModeledExecutionFeeWei": "1203875",
+        "costPerSuccessfulPayment": {
+          "numeratorWei": "1203875",
+          "denominator": 3
+        },
+        "costPerArrivedRequest": {
+          "numeratorWei": "1203875",
+          "denominator": 3
+        },
+        "meanQueueWaitMs": 7,
+        "medianQueueWaitMs": 7,
+        "p95QueueWaitMs": 10,
+        "meanCapacityWaitMs": 0,
+        "meanPolicyWaitMs": 7,
+        "meanReceiptObservationDelayMs": 2,
+        "meanEndToEndLatencyMs": 9,
+        "p95EndToEndLatencyMs": 12,
+        "submissionDeadlineMissCount": 1,
+        "receiptDeadlineMissCount": 3,
+        "deadlineMissCount": 3,
+        "deadlineMissRate": 1,
+        "samples": {
+          "queue": 3,
+          "receipt": 3,
+          "endToEnd": 3
+        }
+      }
+    }
+  ]
+}

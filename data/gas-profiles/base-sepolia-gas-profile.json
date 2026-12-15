@@ -1,0 +1,118 @@
+{
+  "network": "baseSepolia",
+  "measurement_source": "public_testnet_receipt",
+  "sizes": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "repetitions": 3,
+  "states": {
+    "fresh": {
+      "individual": {
+        "single": 90090,
+        "per_payment_by_size": {
+          "1": 90090.0,
+          "2": 90090.0,
+          "5": 90090.0,
+          "10": 90088.0
+        },
+        "fit_mae_per_payment": 0.75,
+        "held_out_mae_per_payment": 1.000000000003638
+      },
+      "atomic_batch": {
+        "lookup": {
+          "1": 93163,
+          "2": 147624,
+          "5": 310999,
+          "10": 583292
+        },
+        "alpha": 38705.46938775512,
+        "beta": 54458.67346938775,
+        "fit_mae": 0.6734693877660902,
+        "held_out": [
+          {
+            "size": 1,
+            "actual": 93163,
+            "prediction": 93165.28571428571,
+            "absolute_error": 2.285714285710128
+          },
+          {
+            "size": 2,
+            "actual": 147624,
+            "prediction": 147622.09836065574,
+            "absolute_error": 1.901639344258001
+          },
+          {
+            "size": 5,
+            "actual": 310999,
+            "prediction": 310998.7808219178,
+            "absolute_error": 0.21917808218859136
+          },
+          {
+            "size": 10,
+            "actual": 583292,
+            "prediction": 583293.5384615385,
+            "absolute_error": 1.5384615384973586
+          }
+        ],
+        "held_out_mae": 1.4862483126635198
+      }
+    },
+    "existing": {
+      "individual": {
+        "single": 72983,
+        "per_payment_by_size": {
+          "1": 72970.0,
+          "2": 72988.0,
+          "5": 72988.4,
+          "10": 72985.6
+        },
+        "fit_mae_per_payment": 6.5,
+        "held_out_mae_per_payment": 8.66666666666788
+      },
+      "atomic_batch": {
+        "lookup": {
+          "1": 76059,
+          "2": 113420,
+          "5": 225487,
+          "10": 412296
+        },
+        "alpha": 38697.79591836737,
+        "beta": 37359.489795918365,
+        "fit_mae": 4.122448979589535,
+        "held_out": [
+          {
+            "size": 1,
+            "actual": 76059,
+            "prediction": 76055.57142857142,
+            "absolute_error": 3.428571428579744
+          },
+          {
+            "size": 2,
+            "actual": 113420,
+            "prediction": 113414.81967213117,
+            "absolute_error": 5.1803278688312275
+          },
+          {
+            "size": 5,
+            "actual": 225487,
+            "prediction": 225498.06849315067,
+            "absolute_error": 11.068493150669383
+          },
+          {
+            "size": 10,
+            "actual": 412296,
+            "prediction": 412271.07692307694,
+            "absolute_error": 24.92307692306349
+          }
+        ],
+        "held_out_mae": 11.150117342785961
+      }
+    }
+  },
+  "extrapolation": "not implemented in E5",
+  "mixed_recipient_states": "approximate count-weighted homogeneous lookup",
+  "dataset_sha256": "b0c8ce24b6c58f48c0b48dddd8764c4537ae803963519b01bc1326090a69ad22"
+}

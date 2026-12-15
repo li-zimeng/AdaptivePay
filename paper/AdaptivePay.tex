@@ -1,0 +1,247 @@
+\documentclass[conference]{IEEEtran}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,url,placeins}
+\usepackage[hidelinks]{hyperref}
+\input{values}
+\input{results_table}
+\pagestyle{plain}
+\newcounter{dcabalgorithm}
+\title{AdaptivePay: A Cost-Aware and Latency-Constrained Stablecoin Payment Scheduling Framework on Ethereum Layer 2}
+\author{\IEEEauthorblockN{Ming Kiu Ng (mn3939), Zimeng Li (zl6655)}
+\IEEEauthorblockA{NYU Tandon School of Engineering\\
+Intro to Blockchain and Distributed Ledger Technology}}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Batching amortizes transaction-level execution overhead but can cause deadline misses. AdaptivePay combines ERC-20 payment contracts with Deadline- and Cost-Aware Adaptive Batching (DCAB), which uses deadline, fee, arrival, delay and capacity observations to schedule payments. Across \LocalRuns{} local runs and \PublicRuns{} public testnet groups (\PublicReceipts{} receipts), atomic batches first saved gas at two payments. Base Sepolia used less gas than Ethereum Sepolia but incurred \FeeRatio{} times the aggregate payment execution fee in the sampled price environment. In \CoreRuns{} core runs across 27 scenarios and 20 seeds, DCAB lowered the paired mean modeled execution fee versus Immediate by \ImmediatePairedSaving\% (95\% bootstrap CI \ImmediatePairedLow\%--\ImmediatePairedHigh\%) and reduced mean deadline misses from \ImmMiss\% to \DCABMiss\%. The original evaluation comprised \TotalRuns{} runs. E5 added \EfiveRuns{} runs (\CombinedRuns{} combined), with Base-calibrated paired modeled fee savings versus Immediate from near zero to \VolatileSaving\%. Fixed policies retained advantages in some cost and tail-latency comparisons.
+\end{abstract}
+\begin{IEEEkeywords}
+ERC-20 payments, rollups, transaction batching, online scheduling, deadline miss rate
+\end{IEEEkeywords}
+
+\section{Introduction}
+A stablecoin payment service chooses when to submit queued transfers and whether to batch them. Immediate dispatch avoids deliberate waiting but incurs per-transaction overhead and occupies executor slots. Fixed batch targets can amortize that overhead while holding urgent payments or settling at unfavorable fees. We study payer-authorized ERC-20 transfers on one network at a time, using deadlines at client receipt observation as service targets. Late requests remain eligible for execution.
+
+First, we measure payment batching on a local chain and two public testnets, separating gas units, observed fee components and client receipt delays. Second, we design DCAB to dispatch or defer payer-authorized transfers under changing load and deadlines. Third, we compare DCAB with fixed and immediate baselines on shared synthetic inputs and test sensitivity to measured Base Sepolia gas and delay using an independent calibration experiment.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/architecture.pdf}
+\caption{Synthetic scheduling and independent contract benchmarking. Local gas profiles inform modeled costs. E5 uses the Base Sepolia gas profile and an empirical receipt-delay sampler. Simulation outputs and measured receipt analysis feed the research results and dashboard.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Background and Related Work}
+\subsection{Token execution and rollup fees}
+ERC-20 defines token transfers and an allowance interface that lets an approved spender transfer on behalf of a token holder~\cite{erc20}. For the two AdaptivePay execution paths, that spender is a payment contract and the transfer moves balances directly from the transaction sender to the recipient. Gas used measures EVM work in units. Multiplying receipt gas used by the effective gas price yields the execution component in wei.
+
+Ethereum rollups can publish data using blobs with separate pricing~\cite{eip4844}. Application-level batching changes individual transactions submitted to the rollup. Base documents execution and L1 data fees, and the OP Stack specifies a configurable operator fee~\cite{basefees,opfees}. The simulator estimates execution fees only.
+
+\subsection{Batching and deadline scheduling}
+iBatch amortizes the cost of smart-contract invocations through an off-chain relay and on-chain validation. The journal extension evaluates batching policies, including workload-adaptive configurations, as well as their fee and delay trade-offs~\cite{ibatch,ibatchtse}. Wang and Tang examine how to switch among execution modes, including request batching and off-chain state, as workloads change~\cite{adaptivepreprint}. AdaptivePay focuses on scheduling payer-authorized stablecoin transfers. Its policy jointly uses payment deadlines, online fee and arrival-rate forecasts, observed execution delays, and executor capacity to decide when and how to dispatch the queue.
+
+Earliest-deadline-first ordering draws on classical dynamic deadline scheduling~\cite{edf}. The assumptions supporting real-time guarantees in that work do not carry over to nonpreemptive, externally served blockchain transactions with heterogeneous batch costs. Dynamic batching also occurs outside blockchains. Clipper balances batching throughput against inference latency objectives~\cite{clipper}. Here the main gain is fee amortization, and an atomic revert couples the outcomes of transfers within a batch. These precedents motivate evaluating throughput and deadline outcomes alongside fees.
+
+\section{AdaptivePay System Design}
+
+\subsection{Payment execution}
+Figure~\ref{fig:architecture} separates the policy from the contracts. MockUSDC implements a six-decimal test token. IndividualPayment and AtomicBatchPayment share invalid-address, nonzero-amount and payment-ID checks. A caller first approves the relevant execution contract. Each valid request then uses \texttt{safeTransferFrom} from the caller to its recipient. There is no intermediate balance held by the executor. Reentrancy protection surrounds the entry points. Each payment emits its own event, and the atomic path also emits a batch summary. Direct ERC-20 transfer provides a gas reference with fewer contract-level features, including the absence of payment-ID tracking and executor events.
+
+An atomic batch accepts at most 100 requests from one sender. The implementation validates and records every ID before the transfer loop. If a validation or transfer fails, the transaction reverts, including token balances, allowances, ID writes and events. An executed ID is unique within a payer's namespace in the particular executor instance. The two independent contracts can both accept the same logical ID. A client facing an unknown outcome must retain the original hash and nonce and reconcile before considering a retry. Automatic fallback from one executor to the other would defeat that local duplicate protection.
+
+\subsection{Queue and observations}
+A request is $(i,p,r,a,t_i,d_i,s_i)$, where $i$ is its ID, $p$ the payer, $r$ the recipient, $a$ the integer token amount, $t_i$ the arrival time, $d_i$ the absolute deadline, and $s_i$ the modeled recipient state. The off-chain queue admits only arrived requests, normalizes IDs, rejects duplicates, and exposes FIFO and deadline order. A dispatch moves the selected requests from queued to submitted. A receipt records one terminal outcome per constituent. A late request remains eligible, and a failed atomic batch contributes no successful constituents. An offline validation case with 326 requests checked conservation, single-payer grouping, the batch cap and drain after a long idle gap. That simulator test concerns logical outcome propagation. Contract rollback evidence comes from the existing contract tests.
+
+The simulator advances to events, without stepping through every millisecond. At the same time it publishes fees, observes due receipts, admits arrivals, processes input closure, and then evaluates decisions. An in-flight transaction occupies a slot until receipt observation. A strategy sees the current queue, published fees, observed receipts and available slots. Future inputs and outstanding receipt times remain private to the simulator. An explicit input-close event releases the tail without revealing in advance which request will be last. The dashboard consumes accepted aggregate results and invokes the same simulator and policy for offline replay. It is an inspection tool rather than part of payment execution.
+
+\section{Deadline- and Cost-Aware Adaptive Batching}
+\subsection{Estimators and slack}
+At decision time $t$, DCAB computes the estimated deadline slack of request $i$ as
+\begin{equation}
+S_i(t) = d_i-t-\widehat D(t)-Q(t)-M.
+\label{eq:slack}
+\end{equation}
+$\widehat D$ is the nearest-rank quantile of already observed receipt delays plus an estimator margin, or the configured cold-start estimate plus that margin. The quantile pools routes. $Q$ is zero if a slot is free and one estimated service interval otherwise. $M$ is an additional deadline margin. $Q$ is a coarse congestion proxy since one slot release may still leave many requests ahead. The wait allowance of request $i$ is $W_i(t)=W_{\max}-(t-t_i)$.
+
+For the anchor payer, arrival intensity $\lambda$ is measured in payments per millisecond. With time constant $\tau$, an elapsed gap $\Delta$ and $k$ arrivals at the new time, the update is
+\begin{equation}
+\lambda \leftarrow \lambda e^{-\Delta/\tau}+k/\tau .
+\end{equation}
+The estimate decays between the latest arrival and the current decision. Simultaneous arrivals add one contribution each. The implementation replays the observed prefix from a cold prior, so reevaluation does not double-count arrivals. No projected arrival enters the queue.
+
+The price estimator uses a bounded window of published samples. Let $p_t$ be the current price, $E$ its sample-weighted EWMA and $q$ its historical nearest-rank quantile. DCAB forecasts
+\begin{equation}
+\widehat p=\operatorname{clip}\!\left(
+\left\lfloor\frac{2p_t+E+q}{4}\right\rfloor,
+p_t-\delta,p_t+\delta\right),
+\end{equation}
+where $\delta$ is the configured fraction of $p_t$ rounded down in integer wei. Until enough samples are visible, $\widehat p=p_t$. The EWMA uses integer arithmetic. The forecast dampens deviations at current-price scale but has no predictive-accuracy guarantee. Clustered fee publications also receive more weight than equally long intervals with fewer updates.
+
+\subsection{Anchor, legal prefixes and price comparison}
+Audited DCAB first selects a request with $S_i\leq 0$ in EDF order. If none is urgent, it selects the oldest request whose maximum wait has elapsed, if one exists. Otherwise it anchors on the first EDF request. EDF ties use arrival time then normalized payment ID. Among already aged requests with equal arrival times, the existing priority order breaks the tie. In an audit case, an older loose-deadline payment formerly took the only free slot ahead of an urgent request from another payer. With the audited order, the urgent receipt moved from 24 to 16 ms against a 17 ms deadline in that deterministic counterexample. Old-policy artifacts are excluded from formal evaluation.
+
+The immediate candidates are the anchor alone on the individual path and bounded atomic prefixes of the same payer, with the anchor first and peers in priority order. For a prefix $P$ at fee $p_t$, define
+\begin{align}
+I(P) &= p_t \sum_{i\in P}G_{\rm ind}(s_i),\\
+B(P) &= p_tG_{\rm batch}(P).
+\end{align}
+The batch is eligible only if $B(P)<I(P)$. Among those batches and the anchor's individual path, choose the least fee per payment, $u=C(P)/|P|$. Compare fees by BigInt cross multiplication. A tie prefers the individual path and then the larger prefix among tied atomic batches. The one-payer constraint applies before quotation. This procedure examines a bounded prefix set rather than searching all possible subsets.
+
+\subsection{Bounded waiting and capacity}
+An urgent anchor, elapsed maximum wait or closed input forces release if capacity exists. Otherwise the voluntary horizon is
+\begin{equation}
+h=\min\!\left(H,\min_i W_i(t),\min_i S_i(t)\right).
+\end{equation}
+Only a positive $h$ allows a waiting candidate. A price forecast can reprice the immediate choice using $\widehat p$. An arrival forecast can extend the current same-payer prefix by $\lfloor\lambda h\rfloor$ slots capped by the remaining batch limit and quote that prefix using $\widehat p$. Projected slots default to the anchor's recipient state. The policy compares forecast and immediate fees per payment, even when their batch sizes differ. Waiting requires a strict improvement meeting the configured relative threshold. The strongest forecast wins, with a tie favoring fee waiting. A fee, arrival, receipt or closure event may wake the policy before $t+h$. At zero current price no strictly cheaper waiting forecast is possible.
+
+If all slots are occupied, the action is wait even if the queue contains an urgent request. The simulator attributes capacity wait to dispatch-ready groups by shadow evaluation without mutating the real queue. Queue delay includes policy and capacity waiting. A deadline or maximum wait constrains voluntary delay but does not create a service slot. This distinction matters under overload, where the policy cannot promise a bounded service time.
+
+\par\smallskip
+\noindent\begin{minipage}{\columnwidth}
+\refstepcounter{dcabalgorithm}\label{alg:dcab}
+\textbf{Algorithm \thedcabalgorithm. DCAB decision at an observable event}\par\smallskip
+\begin{tabularx}{\columnwidth}{@{}rX@{}}
+\toprule
+1 & Update arrival, fee and delay estimates from visible observations. \\
+2 & Anchor by urgent EDF, oldest expired wait, then EDF. \\
+3 & Quote one individual path and legal same-payer atomic prefixes. Choose by unit cost. \\
+4 & Unless release is forced, test the two bounded waiting forecasts against the best immediate unit cost. \\
+5 & When busy, mark eligible capacity-blocked groups and wait. Otherwise await the improving forecast or dispatch the selected path. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\smallskip
+
+Algorithm~\ref{alg:dcab} orders a $Q_n$-request queue in $O(Q_n\log Q_n)$ time and evaluates up to $B\leq100$ prefixes in $O(B^2)$ with the current uncached quote interface. A decision replays visible arrival history and scans receipt and fee histories. Quantile sorting is bounded by the configured windows. A busy event can repeat selection for multiple shadow groups. These costs avoid combinatorial subset search at the expense of missing alternatives outside the prefix set.
+
+\section{Experimental Methodology}
+\subsection{Local gas and public execution evidence}
+The benchmark metadata records Node.js 26.7.0 and Hardhat 3.21.2 on an in-process EDR L1 chain (ID 31337), resolved to the Osaka hardfork. The dependency lock pins EDR 0.25.0 and OpenZeppelin Contracts 5.6.1. Solc 0.8.28 compiled for the Cancun EVM target with the optimizer disabled. It crosses three methods, seven workload sizes, two recipient states and three deterministic repetitions for \LocalRuns{} validated runs. Local snapshots restore payer balance, allowances and payment IDs before each trial. Fresh accounts start with zero tokens and existing accounts with 1~mUSDC. Each order pays 10~mUSDC to distinct recipients. Each executor receives the same finite allowance with a one-base-unit surplus at maximum size to avoid a full-spend refund effect. Setup and minting are excluded from primary execution gas. There are \LocalReceipts{} payment receipt records and \LocalPayments{} successful logical payments. Snapshot replay can repeat a transaction hash, so receipt rows represent observations rather than unique public transactions.
+
+The public experiment used Ethereum Sepolia (11155111) and Base Sepolia (84532). Each network crossed both execution paths, sizes 1, 2, 5 and 10, and two recipient states, with three repetitions per cell. The \PublicRuns{} groups yielded 264 payment and 312 setup receipts, with \PublicPayments{} successful logical transfers of 10~mUSDC each. The executor bytecode was identical across deployments. The runner validated transfer events, balances, allowances and payment IDs. We separated mint and approval costs from payment costs, multiplied each receipt's gas used by its effective price, and retained unavailable fee fields as missing. Transaction delay spans submission to client receipt observation. Group elapsed time spans the first payment submission to the last receipt observation in the serial benchmark.
+ 
+For calibration we built size-specific gas lookups for each chain and recipient state. Linear fits for atomic batches were validated by holding out each size in turn. E5 compares gas and service calibration against a local-model control across four workload conditions and ten independent seeds, with the same synthetic fee trace and cap of ten for all policies. The Base variant samples uniformly with replacement from a pooled empirical distribution of 132 observed payment receipt delays. A seeded draw per five-second epoch supplies all policies submitting within that epoch. This short sample captures client observation under the measured conditions. The control retains the local gas lookup and synthetic delay distribution. Both arms use the same policy parameters and batch cap.
+
+\begin{table}[t]
+\centering
+\caption{Core Simulation and Baseline Settings}
+\label{tab:config}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Factor & Setting \\
+\midrule
+Workload & 500 requests, 10 mUSDC each, one payer, 50\% fresh probability \\
+Arrivals & 0.1, 1, or 5 payments/s \\
+Deadline & 5, 30, or 120 s from arrival \\
+Prices & Constant, periodic, or spike \\
+Capacity & Four in-flight slots \\
+Reference policies & Immediate, size 5 with 15 s maxWait, window 5 s \\
+DCAB & maxWait 15 s, lookahead 3 s, slack margin 1 s, arrival time constant 30 s, minimum predicted saving 5\% \\
+Estimator windows & 24 samples each, fee EWMA weight 25\%, fee P25, delay P95, delay margin 250 ms \\
+Evaluation & Seeds 1--20, 27 scenarios \\
+Calibration & Seeds 101--105, four separate scenario conditions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.94\textwidth]{figures/local-gas.pdf}
+\caption{Measured local gas per successful payment. Each cell has three matching repetitions. Direct transfers have fewer contract-level features. Atomic breaks even against Individual at two payments and continues to amortize fixed gas toward 100.}
+\label{fig:gas}
+\end{figure*}
+
+\subsection{Synthetic workloads and pairing}
+Table~\ref{tab:config} summarizes the core configuration. Seeded exponential interarrival gaps are accumulated then rounded to integer milliseconds. The three synthetic fee profiles start from a 2 gwei/gas reference. Nonconstant environments publish every five seconds, with periodic values spanning half to twice the reference price and spikes reaching five times the reference. The last publication stays effective after the trace ends. Input closure occurs after a fixed 60-second grace period following the last arrival. Neither the final arrival nor the scheduled closure time is supplied before the close event.
+
+The simulator draws a shared exogenous delay for each five-second service epoch. The distribution is a shifted exponential with a 1,000 ms shift, 1,443 ms scale and a 10,000 ms cap, plus 5 ms per extra constituent in a batch. Its untruncated median and P95 are about 2 and 5.32 s before size charges. Strategies using the same epoch and seed see the same base delay. Different submission times and batch sizes can experience different delays. This pairs service conditions without forcing unrelated transactions to share an observation. The formal experiment uses zero injected failures to isolate scheduling effects. Separate reliability tests exercise failure and duplicate outcomes.
+
+
+\subsection{Baseline tuning, sample accounting and metrics}
+Fixed-size submits at its target, after the oldest wait cap, or on closure. Fixed-window releases half-open arrival cohorts at the boundary and keeps cohorts separate if service is delayed. Both enforce same-payer grouping and the batch limit. Calibration compares 12 fixed-size combinations and four windows on four workloads with five seeds disjoint from evaluation. Each family selects the cheapest configuration with at most 10\% deadline misses. If none qualifies, the rule first minimizes misses and then cost. Fixed-size selected target 20 with a 5 s cap as a fallback at 23.53\% misses. Fixed-window selected 2 s at 9.35\%. The chosen configuration for each family stays fixed across evaluation. DCAB was frozen without a calibration search.
+
+The 27 core scenarios contain 540 shared workloads and 540 runs per main strategy. Table~\ref{tab:config}'s grid yields \CoreRuns{} core runs. The total \TotalRuns{} includes 320 calibration, 1,080 tuned comparisons, 720 workload sensitivity, 320 ablation and 180 parameter sensitivity runs. The archives retain \RetainedRecords{} simulated per-payment records outside calibration. The \CalibrationRecords{} calibration payment evaluations are represented by run summaries, giving \AllRecords{} simulated payment evaluations in total. Reuse of a workload across policies is an experimental control rather than additional independent payment data.
+
+Modeled fee per arrival is the execution component divided by all requests, so failures cannot disappear from its denominator. Deadline misses include unsuccessful, unresolved and late requests. Receipt observation at the exact deadline counts as on time. The run's end-to-end P95 is a nearest-rank percentile over observed payment delays. The reported P95 statistic is the average of the run-level P95s, with no pooling across policies or seeds. Equal-scenario macro means average scenario estimates with the same weight. Relative savings are computed on each paired workload before averaging across scenarios and then seeds. A 1,000-replicate percentile bootstrap resamples seed units with scenarios retained together. These intervals describe seed variability conditional on the frozen scenario design. They do not establish broad significance across multiple comparisons.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=\textwidth]{figures/testnet-full.pdf}
+\caption{Top: measured atomic batch gas per payment versus batch size, by recipient state. Markers show means of three repeats; vertical whiskers show testnet minima and maxima. The Base and local curves nearly coincide. Bottom left: observed payment execution fees for ten fresh recipients, averaged over three repeats. Bottom right: bars show median client receipt observation delay; upper ticks show P95 (108 Individual and 24 Atomic observations per network). Setup is excluded. Base operator fees are unavailable.}
+\label{fig:testnet}
+\end{figure*}
+
+\section{Results and Analysis}
+\subsection{Measured batching gas and model choice}
+Figure~\ref{fig:gas} shows the measured state interaction. Individual uses 90,090 gas for a fresh single payment and 72,990 for an existing recipient. The batch path uses 3,073 extra gas at size one in either state. At size two, savings reach 18.07\% for fresh recipients and 22.30\% for existing recipients. The 100-payment savings are \FreshSaving\% and \ExistingSaving\%. Fresh recipients add 17,100 gas per payment in the matched local runs for all three paths. The executors call \texttt{safeTransferFrom} on MockUSDC, whose inherited OpenZeppelin ERC-20 update reads and then writes the recipient's balance slot. With distinct recipients, the first read of each slot is cold in either state. Under the applicable storage rules, the subsequent warm write of a clean slot costs 20,000 gas for zero-to-nonzero and $5{,}000-2{,}100=2{,}900$ gas for nonzero-to-different-nonzero~\cite{eip2200,eip2929}. The common read cost cancels in the matched comparison, accounting for the measured 17,100-gas difference in this setup. The larger per-transfer base cost makes the percentage saving from batching smaller for fresh recipients.
+
+For representative diagnostic fits, $G_{\rm batch}(n)=\alpha+\beta n$ gives $\alpha\approx38{,}707$ gas in both states and $\beta\approx54{,}459$ fresh or $37{,}359$ existing gas per added payment. The maximum in-sample absolute error was 16.19 gas. Holding out sizes 5 and 50 yielded 13.09 gas mean absolute error and 19.86 gas maximum absolute error. Those workloads share deterministic input construction with the fit samples. Reported E1 results use measured values at sampled sizes and upward-rounded piecewise-linear interpolation between them. Mixed batches use an upward-rounded count-weighted blend of the state-specific totals at the same size. Neither the fitted line nor this mixed-state approximation establishes a gas bound for unseen calldata or contracts.
+
+\subsection{Measured testnet gas, fees and delay}
+Ethereum Sepolia ran Glamsterdam during the sampled December blocks. Its October 6 activation introduced state creation and access repricing~\cite{glamsterdam,statecreate,stateaccess}. The benchmark also ran after Base Sepolia's Denim activation~\cite{basedenim}. Receipt gas used is the chargeable gas for the transaction, including intrinsic gas and applicable state costs. At size ten with fresh recipients, mean batch gas was \SepGas{} on Ethereum Sepolia and \BaseGas{} on Base Sepolia, savings of \SepSaving\% and \BaseSaving\% against their respective individual paths (Fig.~\ref{fig:testnet}). The fresh-state premium for this batch was about 97,920 gas per payment on Ethereum Sepolia, versus 17,100 on Base Sepolia. This is consistent with the cost of initializing a new balance slot after repricing. Payment-ID storage also creates state on both recipient paths. Receipt aggregates do not isolate opcode contributions.
+
+Base Sepolia's lower gas did not translate to lower fees in this window. Median payment gas prices were \SepPrice{} and \BasePrice{} million wei per gas on Ethereum and Base Sepolia, respectively. Across the matched payment workload, Base execution fees were \FeeRatio{} times Ethereum Sepolia's. Base receipts reported L1 data fees in 288 of 288 cases and independently confirmed operator fees in zero of 288. The known subtotal includes execution and L1 data fees. Atomic batching first saved gas at size two in both recipient states on both networks. At size ten, batching reduced payment transaction count by 90\%.
+
+Median receipt observations took 15.62 s (Individual) and 14.23 s (Atomic) on Ethereum Sepolia, versus 1.79 and 1.78 s on Base Sepolia. They include communication, polling and block inclusion. Serial payment group duration answers a separate question from per-request latency in the simulator.
+
+
+
+\subsection{Scheduling costs and deadlines}
+\begin{table}[t]
+\centering
+\caption{Synthetic E1 Policy Means with Equal Scenario Weight}
+\label{tab:results}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Fee & Miss (\%) & P95 (s) \\
+\midrule
+\EoneRows
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize Modeled execution fee in gwei per arrival. P95 averages simulated run P95s.}
+\end{table}
+
+Table~\ref{tab:results} summarizes all six comparisons. Against Immediate Payment, DCAB's paired mean modeled execution fee reduction is \ImmediatePairedSaving\% (95\% seed-bootstrap CI \ImmediatePairedLow\%--\ImmediatePairedHigh\%). The deadline miss rate decreased from \ImmMiss\% to \DCABMiss\%, a paired reduction of \ImmediateMissReductionPP{} percentage points. The ratio of macro-average modeled fees gives a \ImmediateMacroReduction\% reduction against Immediate Payment. The paired result weights each relative reduction equally, avoiding a large absolute-cost scenario implicitly setting the headline ratio.
+
+DCAB is not the cheapest policy on the macro table. Representative Fixed-size uses 142,261 gwei/arrival compared with 143,190 for DCAB, while its miss rate is 15.03\% against 2.98\%. Tuned Fixed-window attains a 6.57 s average run P95, compared with 10.23 s for DCAB, but costs 163,363 gwei/arrival and misses 4.67\%. On paired workloads, DCAB's modeled execution fee is \TunedWindowPairedSaving\% lower than Tuned Fixed-window and \TunedSizePairedIncrease\% higher than Tuned Fixed-size on average. These differences demonstrate that tail latency, deadline misses, and execution cost can favor different policies. A single tail statistic cannot tell whether latency fell for the subset of requests with tight deadlines.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/cost-deadline.pdf}
+\caption{Macro-average modeled execution fee and deadline miss rate for the six synthetic E1 policy configurations. Lower values on both axes are preferable. The line connects nondominated points among the six policies for these two metrics.}
+\label{fig:pareto}
+\end{figure}
+
+
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=0.86\textwidth]{figures/ablation.pdf}
+\caption{Selected synthetic E3 single-component contrasts. Each panel averages 20 paired seeds. Removing the arrival estimator shortens the dense workload's tail but increases its modeled fee.}
+\label{fig:ablation}
+\end{figure*}
+
+The cost--deadline trade-off in Fig.~\ref{fig:pareto} places representative Fixed-size and DCAB at different points on the frontier. Tuned Fixed-window is valuable on the latency dimension omitted by that figure. Immediate's relatively long E1 tail is possible despite its lack of deliberate waiting because single submissions occupy slots and build a backlog. Under the high-rate one-factor-at-a-time case, Immediate missed 78.40\% while all three batching paths finished that specific case without a deadline miss. Under the low-rate case, Fixed-size is cheaper than DCAB with zero misses for both. These single-factor findings do not imply a common strategy ranking across all three-way interactions.
+
+\subsection{Sensitivity and ablation}
+In the E2 high-rate, one-slot, mixed-deadline condition, miss rates are 94.26\% for Immediate, 55.60\% for Fixed-size, 15.84\% for Fixed-window, and 5.84\% for DCAB. This shows a benefit for explicit urgency within that modeled bottleneck. By contrast, three batching policies have zero misses in the one-slot reference condition with moderate deadlines. Fixed policies were cheaper in parts of the workload and fee sweeps.
+
+Figure~\ref{fig:ablation} shows that the components contribute through different failure modes. In the congested mixed-deadline condition, removing deadline awareness changes misses from 7.00\% to 21.20\%. In volatile/loose conditions, removing fee awareness raises modeled fee from 126,432 to 178,245 gwei per arrival, with zero misses in both. In dense/constant conditions, disabling arrival adaptation reduces mean run P95 from 10.76 to 6.59 s but raises modeled fee from 99,623 to 119,993 gwei per arrival. Arrival adaptation can therefore trade extra queue delay for more complete batches. It is not uniformly beneficial.
+
+The E4 reference sweep gives another operating-point comparison. Increasing maxWait from 5 to 30 s reduces execution fee from 121,442 to 94,763 gwei per arrival while increasing mean run P95 from 8.19 to 21.75 s. At 60 s the reference result matches 30 s. In this particular reference workload, varying the safety margin does not change the outcome. That observation is not evidence of deadline-margin insensitivity in tight or congested workloads. The primary evaluation uses the prespecified 15 s setting.
+
+\subsection{Network-calibrated scheduling}
+The matched local profile had mean absolute error (MAE) of 9 gas on Base Sepolia and 634,529 gas on Ethereum Sepolia across configuration totals (mean absolute percentage error, MAPE, 0.0043\% and 65.65\%). Atomic linear-fit MAE was below five gas in sample on both networks. Leave-one-size-out MAE was 1.49 gas for fresh and 11.15 for existing recipients on each network. These errors describe the measured design with homogeneous recipient groups. E5 uses the Base lookup, interpolates between measured sizes and blends homogeneous estimates for mixed batches.
+
+Across \EfiveRuns{} E5 runs (\Efivesamples{} simulated payment evaluations), Base calibration yielded DCAB paired savings versus Immediate of \DenseSaving\% in the dense condition, \VolatileSaving\% with volatile fees and loose deadlines, and \CongestedSaving\% under mixed deadlines and congestion. Savings were near zero on the sparse, tight workload. In the dense case, the paired miss-rate improvement fell from 83.12 to 77.48 percentage points after calibration, while Fixed-window had a lower modeled execution fee than DCAB with zero misses for both. Under mixed deadlines and congestion, DCAB missed 0.22\% versus 32.42\% for Fixed-window, whose mean run P95 was shorter. This comparison establishes sensitivity to measured service inputs and retains the same synthetic fee environment.
+
+\FloatBarrier
+\section{Limitations and Conclusion}
+Workloads, future fees and the original service model are synthetic. The Base-calibrated delay distribution pools a short testnet sample and cannot represent long-term congestion or protocol finality. Gas models approximate mixed recipient state; testnet fits cover sizes 1--10. The absent Base operator fee prevents exact total-fee comparisons. Price and capacity estimates can err, and DCAB offers neither a global optimum nor an overload deadline guarantee. The two execution contracts maintain separate processed-ID namespaces. The system lacks production exactly-once recovery and a production security audit.
+
+Batching reduced measured gas on both testnets, while sampled prices reversed the cross-chain execution fee ranking. Against Immediate, DCAB improved the modeled cost--deadline trade-off in the core study. The calibrated comparison shows that these gains vary by workload, with fixed policies sometimes cheaper or faster. These observations describe the sampled testnets and simulator conditions.
+
+\FloatBarrier
+\section*{Code and Data Availability}
+The accompanying repository at \url{https://github.com/li-zimeng/AdaptivePay} contains the implementation, public receipts, experiment configurations, aggregate results, and dashboard. Per-payment simulation checkpoints and inputs are archived separately. The documented deterministic runner regenerates them from the frozen configurations and seeds.
+
+\IEEEtriggeratref{6}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

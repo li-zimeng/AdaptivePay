@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "network": "sepolia",
+  "chain_id": 11155111,
+  "payer": "0x7b83de0D90Acb19541Abf0b1E844502f6d417C87",
+  "run_id": "adaptivepay-full-001",
+  "config": {
+    "schema_version": 1,
+    "name": "benchmark",
+    "batch_sizes": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "recipient_states": [
+      "fresh",
+      "existing"
+    ],
+    "repetitions": 3,
+    "amount_base_units": "10000000",
+    "existing_balance_base_units": "1000000",
+    "order_seed": "AdaptivePay/Step5/order/v1",
+    "minimum_remaining_wei": "10000000000000",
+    "execution_reference_multipliers": {
+      "sepolia": 7,
+      "baseSepolia": 2,
+      "hardhat": 1
+    }
+  },
+  "budget_wei": "10000000000000000",
+  "reserve_wei": "1000000000000000",
+  "compiler": {
+    "build_id": "solc-0_8_28-cd4b024f5105ebd20ee211c46423d2bf7130e0f0",
+    "solidity_version": "0.8.28",
+    "solidity_long_version": "0.8.28+commit.7893614a",
+    "evm_target": "cancun",
+    "optimizer_input": null,
+    "optimizer_enabled": false,
+    "source_sha256": {
+      "contracts/MockUSDC.sol": "90258a3801485df348e1d8d91b9d68320de7f714d83726805d21695c2bcd8780",
+      "contracts/IndividualPayment.sol": "20977b789b3e1cfbdefb57583aaa310a42316bb24813a351516baf8613499683",
+      "contracts/AtomicBatchPayment.sol": "c30375581ab55635eb1314ae54e3e7dd686b2600e1a8390076f1811e7a3afe81",
+      "contracts/PaymentExecution.sol": "08748599cb25a11b54e99b34c77a6a5411f10136ff4f883a5233aaf5a110066f"
+    },
+    "artifacts": {
+      "MockUSDC": {
+        "creation_bytecode_keccak256": "0x1afe85a5a293a3798ed089ccc4b39407374562e89f38b8ec95cbed09bd99cf49",
+        "runtime_template_keccak256": "0xaa51074a4635cae9c55e07929cc26540d8f1438dcdae470a870a14fae9fe2dab"
+      },
+      "IndividualPayment": {
+        "creation_bytecode_keccak256": "0x4fe0ebe9dc9da50c5d46bd2a398f27565efd21825647d6a291ba8ea8388117a8",
+        "runtime_template_keccak256": "0x5a9c7ed90ca2ffc0cb0471d277a10430e67cf3633832bf5c58c1dca3d9f31acb"
+      },
+      "AtomicBatchPayment": {
+        "creation_bytecode_keccak256": "0xfc5f0ac51a93190d9df82cbc01ad67ea1a67635c6c2796fa484fb795cab8df1b",
+        "runtime_template_keccak256": "0xf3103d2ef03d9f9f85b9e924d256a93aa5b16729a0362dc1bb7bb328fbb23569"
+      }
+    }
+  },
+  "addresses": {
+    "t": "0x5f86e121a0aBE26367c76575e1023547f92A2caB",
+    "i": "0xb73471f728a35D55ed33DCFf465d4DA1F3e0e90C",
+    "b": "0x649545a80dAC8adEEbE6E20A8939f5c726007495"
+  },
+  "measurement_source": "public_testnet_receipt"
+}

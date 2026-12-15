@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "counts": {
+    "expected_runs": 126,
+    "actual_runs": 126,
+    "valid_runs": 126,
+    "invalid_runs": 0,
+    "expected_payment_transactions": 2298,
+    "actual_payment_transactions": 2298,
+    "successful_payments": 3384,
+    "setup_transactions": 105
+  },
+  "all_repeated_receipt_gas_sequences_equal": true,
+  "setup_gas_by_operation": {
+    "deploy_mock_usdc": 1148778,
+    "deploy_individual": 527936,
+    "deploy_atomic_batch": 671366,
+    "approve_individual": 46904,
+    "approve_atomic_batch": 46904
+  },
+  "recipient_seeding_gas": {
+    "receipt_count": 100,
+    "total_gas": 5415840,
+    "gas_per_recipient_mean": 54158.4
+  },
+  "first_use_assuming_existing_executor": "Add one method-specific approval to total execution gas if the payer needs to approve. Direct transfers require no approval.",
+  "independent_repetition": {
+    "verified": true,
+    "payment_receipts_compared": 2298,
+    "setup_receipts_compared": 105,
+    "second_run_started_at_utc": "2026-12-12T08:58:24.061Z",
+    "comparison": "Matched source hashes, configuration, tool versions, validated run matrix and ordered gas per receipt."
+  }
+}

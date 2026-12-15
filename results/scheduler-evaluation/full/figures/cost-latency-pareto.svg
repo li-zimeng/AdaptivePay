@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490"><rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="45.00" fill="#172832" font-size="25" text-anchor="start" font-family="Arial,sans-serif">Cost–latency Pareto comparison</text>
+<text x="32.00" y="71.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Synthetic E1 · equal-scenario means · frontier among four representative strategies</text>
+<path d="M95.00,398.00L1035.00,398.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="402.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M95.00,330.50L1035.00,330.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="334.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">5.68e+04</text>
+<path d="M95.00,263.00L1035.00,263.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="267.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.14e+05</text>
+<path d="M95.00,195.50L1035.00,195.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="199.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.71e+05</text>
+<path d="M95.00,128.00L1035.00,128.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="47.00" y="132.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">2.27e+05</text>
+<path d="M95.00,128.00L95.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M95.00,398.00L1035.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="95.00" y="116.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="95.00" y="416.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">0</text>
+<text x="330.00" y="416.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">14</text>
+<text x="565.00" y="416.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">29</text>
+<text x="800.00" y="416.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">43</text>
+<text x="1035.00" y="416.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">58</text>
+<text x="560.00" y="438.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Mean run-level P95 end-to-end latency (s)</text>
+<circle cx="233.93" cy="218.99" r="6" fill="#795986"/>
+<path d="M233.93,218.99L260.89,227.95" fill="none" stroke="#172832" stroke-width="1.4"/>
+<circle cx="260.89" cy="227.95" r="6" fill="#087d70"/>
+<path d="M260.89,227.95L283.29,229.05" fill="none" stroke="#172832" stroke-width="1.4"/>
+<circle cx="283.29" cy="229.05" r="6" fill="#8a542a"/>
+<circle cx="934.29" cy="156.93" r="6" fill="#426594"/>
+<circle cx="40.00" cy="463.00" r="4" fill="#426594"/>
+<text x="52.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Immediate</text>
+<circle cx="180.00" cy="463.00" r="4" fill="#8a542a"/>
+<text x="192.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Fixed-size</text>
+<circle cx="320.00" cy="463.00" r="4" fill="#795986"/>
+<text x="332.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Fixed-window</text>
+<circle cx="460.00" cy="463.00" r="4" fill="#087d70"/>
+<text x="472.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">DCAB</text>
+</svg>

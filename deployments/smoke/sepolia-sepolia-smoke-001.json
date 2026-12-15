@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "network": "sepolia",
+  "chain_id": 11155111,
+  "run_id": "sepolia-smoke-001",
+  "payer": "0x7b83de0D90Acb19541Abf0b1E844502f6d417C87",
+  "token": "0x5f86e121a0aBE26367c76575e1023547f92A2caB",
+  "individual": "0xb73471f728a35D55ed33DCFf465d4DA1F3e0e90C",
+  "atomic_batch": "0x649545a80dAC8adEEbE6E20A8939f5c726007495",
+  "recipients": [
+    "0x0bA1a20369CF78790811Cb6f8232B86118792453",
+    "0x4A872194E3b0AfdFf7CE1fa6A9ea3F4B7Db6A3c4"
+  ],
+  "payment_ids": [
+    "0x47aa62b1bccafb57dde1b8d57824bfff02f176177fbe8361e525a9c889835504",
+    "0xa13e6440473cd294e58d3d8babb27b3b6b82a230c80744025acac8c16cace910",
+    "0x9c6b9830d699c0f8981db4679b1641b7f4d26f25a768c302641fc2eb86d056fb"
+  ],
+  "amounts_base_units": [
+    "1000000",
+    "1000000",
+    "2000000"
+  ],
+  "created_at_utc": "2026-12-12T14:56:15.832Z",
+  "completed_at_utc": "2026-12-12T14:57:03.205Z",
+  "initial_balances_base_units": [
+    "1000000000000",
+    "0",
+    "0"
+  ],
+  "final_balances_base_units": [
+    "999996000000",
+    "2000000",
+    "2000000"
+  ],
+  "steps": [
+    {
+      "name": "approve_individual",
+      "nonce": 3,
+      "to": "0x5f86e121a0aBE26367c76575e1023547f92A2caB",
+      "data_hash": "0xbc736a8df1a425e53744fec712d744df351c9fb62e23a13768a60571f774b23c",
+      "transaction_hash": "0x6a3362ca6d201603fa3ba4329cffe0998f0fdee25da61ad1035f839c27e2980d",
+      "receipt": {
+        "transaction_hash": "0x6a3362ca6d201603fa3ba4329cffe0998f0fdee25da61ad1035f839c27e2980d",
+        "block_number": "12322995",
+        "block_hash": "0x6a3290b6d9ee3728baed8e130726d126db52ecddd77b573509921d20cc639d76",
+        "status": "success",
+        "gas_used": "128812",
+        "effective_gas_price_wei": "12",
+        "execution_fee_wei": "1545744",
+        "l1_data_fee_wei": null,
+        "operator_fee_wei": null,
+        "operator_fee_historical_estimate_wei": null,
+        "known_fee_subtotal_wei": "1545744",
+        "total_fee_wei": "1545744",
+        "raw_rpc_fee_fields": {},
+        "explorer_transaction_url": "https://sepolia.etherscan.io/tx/0x6a3362ca6d201603fa3ba4329cffe0998f0fdee25da61ad1035f839c27e2980d"
+      },
+      "submission_started_at_utc": "2026-12-12T14:56:16.680Z",
+      "receipt_observed_at_utc": "2026-12-12T14:56:29.273Z"
+    },
+    {
+      "name": "individual_payment",
+      "nonce": 4,
+      "to": "0xb73471f728a35D55ed33DCFf465d4DA1F3e0e90C",
+      "data_hash": "0xb48902e2f440a36946e376affd3d636fdfe5e89ba86c7c83e656a29e2a701f06",
+      "transaction_hash": "0x40c691aaa90947771a24324d44f5b600efa0545047dd5c43d1f9dbdaca238ad6",
+      "receipt": {
+        "transaction_hash": "0x40c691aaa90947771a24324d44f5b600efa0545047dd5c43d1f9dbdaca238ad6",
+        "block_number": "12322996",
+        "block_hash": "0x36219c0a0b52c5700eca3212369896daf75695f01a464e395d6f6eccb59703a1",
+        "status": "success",
+        "gas_used": "263314",
+        "effective_gas_price_wei": "13",
+        "execution_fee_wei": "3423082",
+        "l1_data_fee_wei": null,
+        "operator_fee_wei": null,
+        "operator_fee_historical_estimate_wei": null,
+        "known_fee_subtotal_wei": "3423082",
+        "total_fee_wei": "3423082",
+        "raw_rpc_fee_fields": {},
+        "explorer_transaction_url": "https://sepolia.etherscan.io/tx/0x40c691aaa90947771a24324d44f5b600efa0545047dd5c43d1f9dbdaca238ad6"
+      },
+      "submission_started_at_utc": "2026-12-12T14:56:30.313Z",
+      "receipt_observed_at_utc": "2026-12-12T14:56:38.862Z"
+    },
+    {
+      "name": "approve_atomic_batch",
+      "nonce": 5,
+      "to": "0x5f86e121a0aBE26367c76575e1023547f92A2caB",
+      "data_hash": "0x66acc45a344f809b65ba621624cf2f7ff1d79cb6aed77319fffdda5df849638f",
+      "transaction_hash": "0x502f94f67bfcb0481d4633d6a9c595d3cb035d63e9ff046d657ba3f8901cd2e4",
+      "receipt": {
+        "transaction_hash": "0x502f94f67bfcb0481d4633d6a9c595d3cb035d63e9ff046d657ba3f8901cd2e4",
+        "block_number": "12322997",
+        "block_hash": "0x18ab35fb59cf5abf4e02fda57c2da622a3f749a6c10406f64fe02c1be3875005",
+        "status": "success",
+        "gas_used": "128800",
+        "effective_gas_price_wei": "13",
+        "execution_fee_wei": "1674400",
+        "l1_data_fee_wei": null,
+        "operator_fee_wei": null,
+        "operator_fee_historical_estimate_wei": null,
+        "known_fee_subtotal_wei": "1674400",
+        "total_fee_wei": "1674400",
+        "raw_rpc_fee_fields": {},
+        "explorer_transaction_url": "https://sepolia.etherscan.io/tx/0x502f94f67bfcb0481d4633d6a9c595d3cb035d63e9ff046d657ba3f8901cd2e4"
+      },
+      "submission_started_at_utc": "2026-12-12T14:56:39.906Z",
+      "receipt_observed_at_utc": "2026-12-12T14:56:52.543Z"
+    },
+    {
+      "name": "atomic_batch_payment",
+      "nonce": 6,
+      "to": "0x649545a80dAC8adEEbE6E20A8939f5c726007495",
+      "data_hash": "0x519321b3f7b650276204f245362795bbe2954232d38b515726e875c563ed9fd7",
+      "transaction_hash": "0xbacf7b8ee3ca9b6fb53027bdade27fe6fb1c4e49902c5650ceb82b7c344000d8",
+      "receipt": {
+        "transaction_hash": "0xbacf7b8ee3ca9b6fb53027bdade27fe6fb1c4e49902c5650ceb82b7c344000d8",
+        "block_number": "12322998",
+        "block_hash": "0xffa5c5d31ed79c1668d20b672578685d641c148f8d8cd018508ffdb562b2841d",
+        "status": "success",
+        "gas_used": "398968",
+        "effective_gas_price_wei": "13",
+        "execution_fee_wei": "5186584",
+        "l1_data_fee_wei": null,
+        "operator_fee_wei": null,
+        "operator_fee_historical_estimate_wei": null,
+        "known_fee_subtotal_wei": "5186584",
+        "total_fee_wei": "5186584",
+        "raw_rpc_fee_fields": {},
+        "explorer_transaction_url": "https://sepolia.etherscan.io/tx/0xbacf7b8ee3ca9b6fb53027bdade27fe6fb1c4e49902c5650ceb82b7c344000d8"
+      },
+      "submission_started_at_utc": "2026-12-12T14:56:53.652Z",
+      "receipt_observed_at_utc": "2026-12-12T14:57:02.183Z"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "measurementSource": "discrete_event_simulation",
+  "maxBatchSize": 100,
+  "maxWaitMs": 24,
+  "lookaheadMs": 6,
+  "deadlineSafetyMs": 2,
+  "minSavingsBps": 500,
+  "deadlineAware": true,
+  "feeAware": true,
+  "arrivalAdaptive": true,
+  "assumedRecipientState": "anchor",
+  "arrival": { "timeConstantMs": 12, "coldPaymentsPerMs": 0.025 },
+  "fee": { "historySize": 24, "minSamples": 2, "ewmaWeightBps": 2500, "quantileBps": 2500, "maxPredictionMoveBps": 2500 },
+  "delay": { "historySize": 24, "minSamples": 3, "initialMs": 7, "quantileBps": 9500, "marginMs": 1 }
+}

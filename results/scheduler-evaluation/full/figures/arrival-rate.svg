@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490"><rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="45.00" fill="#172832" font-size="25" text-anchor="start" font-family="Arial,sans-serif">Arrival-rate sensitivity</text>
+<text x="32.00" y="71.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Synthetic simulation · points are means · whiskers are 95% seed-bootstrap intervals · E2 one factor at a time</text>
+<path d="M92.00,398.00L482.00,398.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="44.00" y="402.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M92.00,330.50L482.00,330.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="44.00" y="334.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">5.1e+04</text>
+<path d="M92.00,263.00L482.00,263.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="44.00" y="267.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.02e+05</text>
+<path d="M92.00,195.50L482.00,195.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="44.00" y="199.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.53e+05</text>
+<path d="M92.00,128.00L482.00,128.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="44.00" y="132.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">2.04e+05</text>
+<path d="M92.00,128.00L92.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M92.00,398.00L482.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="92.00" y="116.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="157.00" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">0.1</text>
+<path d="M128.50,161.21L128.50,156.93" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M124.50,161.21L132.50,161.21" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M124.50,156.93L132.50,156.93" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="128.50" cy="158.97" r="4" fill="#426594"/>
+<path d="M147.50,222.97L147.50,215.45" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M143.50,222.97L151.50,222.97" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M143.50,215.45L151.50,215.45" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="147.50" cy="219.03" r="4" fill="#8a542a"/>
+<path d="M166.50,179.01L166.50,174.34" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M162.50,179.01L170.50,179.01" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M162.50,174.34L170.50,174.34" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="166.50" cy="176.65" r="4" fill="#795986"/>
+<path d="M185.50,220.16L185.50,215.35" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M181.50,220.16L189.50,220.16" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M181.50,215.35L189.50,215.35" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="185.50" cy="217.78" r="4" fill="#087d70"/>
+<text x="287.00" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">1</text>
+<path d="M258.50,162.42L258.50,157.07" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M254.50,162.42L262.50,162.42" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M254.50,157.07L262.50,157.07" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="258.50" cy="159.59" r="4" fill="#426594"/>
+<path d="M277.50,242.07L277.50,237.60" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M273.50,242.07L281.50,242.07" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M273.50,237.60L281.50,237.60" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="277.50" cy="239.76" r="4" fill="#8a542a"/>
+<path d="M296.50,241.87L296.50,237.31" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M292.50,241.87L300.50,241.87" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M292.50,237.31L300.50,237.31" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="296.50" cy="239.43" r="4" fill="#795986"/>
+<path d="M315.50,246.56L315.50,240.33" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M311.50,246.56L319.50,246.56" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M311.50,240.33L319.50,240.33" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="315.50" cy="243.31" r="4" fill="#087d70"/>
+<text x="417.00" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">5</text>
+<path d="M388.50,195.67L388.50,170.46" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M384.50,195.67L392.50,195.67" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M384.50,170.46L392.50,170.46" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="388.50" cy="185.26" r="4" fill="#426594"/>
+<path d="M407.50,247.78L407.50,241.02" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M403.50,247.78L411.50,247.78" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M403.50,241.02L411.50,241.02" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="407.50" cy="244.10" r="4" fill="#8a542a"/>
+<path d="M426.50,258.45L426.50,251.24" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M422.50,258.45L430.50,258.45" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M422.50,251.24L430.50,251.24" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="426.50" cy="254.43" r="4" fill="#795986"/>
+<path d="M445.50,259.23L445.50,251.37" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M441.50,259.23L449.50,259.23" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M441.50,251.37L449.50,251.37" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="445.50" cy="254.92" r="4" fill="#087d70"/>
+<text x="287.00" y="444.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Payments / s</text>
+<path d="M645.00,398.00L1035.00,398.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="597.00" y="402.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M645.00,330.50L1035.00,330.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="597.00" y="334.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">23</text>
+<path d="M645.00,263.00L1035.00,263.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="597.00" y="267.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">46</text>
+<path d="M645.00,195.50L1035.00,195.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="597.00" y="199.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">69</text>
+<path d="M645.00,128.00L1035.00,128.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="597.00" y="132.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">92</text>
+<path d="M645.00,128.00L645.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M645.00,398.00L1035.00,398.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="645.00" y="116.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Deadline misses (%)</text>
+<text x="710.00" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">0.1</text>
+<path d="M681.50,398.00L681.50,398.00" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M677.50,398.00L685.50,398.00" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M677.50,398.00L685.50,398.00" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="681.50" cy="398.00" r="4" fill="#426594"/>
+<path d="M700.50,398.00L700.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M696.50,398.00L704.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M696.50,398.00L704.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="700.50" cy="398.00" r="4" fill="#8a542a"/>
+<path d="M719.50,398.00L719.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M715.50,398.00L723.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M715.50,398.00L723.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="719.50" cy="398.00" r="4" fill="#795986"/>
+<path d="M738.50,398.00L738.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M734.50,398.00L742.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M734.50,398.00L742.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="738.50" cy="398.00" r="4" fill="#087d70"/>
+<text x="840.00" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">1</text>
+<path d="M811.50,398.00L811.50,398.00" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M807.50,398.00L815.50,398.00" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M807.50,398.00L815.50,398.00" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="811.50" cy="398.00" r="4" fill="#426594"/>
+<path d="M830.50,398.00L830.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M826.50,398.00L834.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M826.50,398.00L834.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="830.50" cy="398.00" r="4" fill="#8a542a"/>
+<path d="M849.50,398.00L849.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M845.50,398.00L853.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M845.50,398.00L853.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="849.50" cy="398.00" r="4" fill="#795986"/>
+<path d="M868.50,398.00L868.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M864.50,398.00L872.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M864.50,398.00L872.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="868.50" cy="398.00" r="4" fill="#087d70"/>
+<text x="970.00" y="421.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">5</text>
+<path d="M941.50,179.81L941.50,156.93" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M937.50,179.81L945.50,179.81" fill="none" stroke="#426594" stroke-width="1.2"/>
+<path d="M937.50,156.93L945.50,156.93" fill="none" stroke="#426594" stroke-width="1.2"/>
+<circle cx="941.50" cy="168.02" r="4" fill="#426594"/>
+<path d="M960.50,398.00L960.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M956.50,398.00L964.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<path d="M956.50,398.00L964.50,398.00" fill="none" stroke="#8a542a" stroke-width="1.2"/>
+<circle cx="960.50" cy="398.00" r="4" fill="#8a542a"/>
+<path d="M979.50,398.00L979.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M975.50,398.00L983.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<path d="M975.50,398.00L983.50,398.00" fill="none" stroke="#795986" stroke-width="1.2"/>
+<circle cx="979.50" cy="398.00" r="4" fill="#795986"/>
+<path d="M998.50,398.00L998.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M994.50,398.00L1002.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M994.50,398.00L1002.50,398.00" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="998.50" cy="398.00" r="4" fill="#087d70"/>
+<text x="840.00" y="444.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Payments / s</text>
+<circle cx="40.00" cy="463.00" r="4" fill="#426594"/>
+<text x="52.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Immediate</text>
+<circle cx="180.00" cy="463.00" r="4" fill="#8a542a"/>
+<text x="192.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Fixed-size</text>
+<circle cx="320.00" cy="463.00" r="4" fill="#795986"/>
+<text x="332.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">Fixed-window</text>
+<circle cx="460.00" cy="463.00" r="4" fill="#087d70"/>
+<text x="472.00" y="467.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">DCAB</text>
+</svg>

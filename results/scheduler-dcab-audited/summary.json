@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "measurementSource": "discrete_event_simulation",
+  "profile": {
+    "path": "data/gas-profiles/local-gas-profile.json",
+    "sha256": "6740586c62254caf50c5f620d6f6f813a42fe1d98fc40f1e017e7f3d83628721"
+  },
+  "configuration": {
+    "schemaVersion": 1,
+    "measurementSource": "discrete_event_simulation",
+    "maxBatchSize": 100,
+    "maxWaitMs": 24,
+    "lookaheadMs": 6,
+    "deadlineSafetyMs": 2,
+    "minSavingsBps": 500,
+    "deadlineAware": true,
+    "feeAware": true,
+    "arrivalAdaptive": true,
+    "assumedRecipientState": "anchor",
+    "arrival": {
+      "timeConstantMs": 12,
+      "coldPaymentsPerMs": 0.025
+    },
+    "fee": {
+      "historySize": 24,
+      "minSamples": 2,
+      "ewmaWeightBps": 2500,
+      "quantileBps": 2500,
+      "maxPredictionMoveBps": 2500
+    },
+    "delay": {
+      "historySize": 24,
+      "minSamples": 3,
+      "initialMs": 7,
+      "quantileBps": 9500,
+      "marginMs": 1
+    }
+  },
+  "baselines": {
+    "fixedSize": {
+      "targetBatchSize": 2,
+      "maxWaitMs": 6,
+      "maxBatchSize": 100
+    },
+    "fixedWindow": {
+      "originMs": 0,
+      "windowMs": 10,
+      "maxBatchSize": 100
+    }
+  },
+  "scenarios": [
+    {
+      "id": "A",
+      "description": "High-frequency arrivals, constant price",
+      "runs": [
+        {
+          "strategy": "immediate",
+          "metrics": {
+            "totalRequests": 12,
+            "successfulPayments": 12,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 12,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "1012680",
+            "totalModeledExecutionFeeWei": "2025360",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "2025360",
+              "denominator": 12
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "2025360",
+              "denominator": 12
+            },
+            "meanQueueWaitMs": 11,
+            "medianQueueWaitMs": 10.5,
+            "p95QueueWaitMs": 23,
+            "meanCapacityWaitMs": 11,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 5.416666666666667,
+            "meanEndToEndLatencyMs": 16.416666666666668,
+            "p95EndToEndLatencyMs": 28,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 12,
+              "receipt": 12,
+              "endToEnd": 12
+            }
+          }
+        },
+        {
+          "strategy": "fixed_size",
+          "metrics": {
+            "totalRequests": 12,
+            "successfulPayments": 12,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 6,
+            "averageBatchSize": 2,
+            "totalExecutionGas": "817272",
+            "totalModeledExecutionFeeWei": "1634544",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1634544",
+              "denominator": 12
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1634544",
+              "denominator": 12
+            },
+            "meanQueueWaitMs": 4.166666666666667,
+            "medianQueueWaitMs": 4,
+            "p95QueueWaitMs": 9,
+            "meanCapacityWaitMs": 4.166666666666667,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 6.5,
+            "meanEndToEndLatencyMs": 10.666666666666666,
+            "p95EndToEndLatencyMs": 16,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 12,
+              "receipt": 12,
+              "endToEnd": 12
+            }
+          }
+        },
+        {
+          "strategy": "fixed_window",
+          "metrics": {
+            "totalRequests": 12,
+            "successfulPayments": 12,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 1,
+            "averageBatchSize": 12,
+            "totalExecutionGas": "623820",
+            "totalModeledExecutionFeeWei": "1247640",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1247640",
+              "denominator": 12
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1247640",
+              "denominator": 12
+            },
+            "meanQueueWaitMs": 7.5,
+            "medianQueueWaitMs": 7.5,
+            "p95QueueWaitMs": 10,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 7.5,
+            "meanReceiptObservationDelayMs": 7,
+            "meanEndToEndLatencyMs": 14.5,
+            "p95EndToEndLatencyMs": 17,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 12,
+              "receipt": 12,
+              "endToEnd": 12
+            }
+          }
+        },
+        {
+          "strategy": "dcab",
+          "metrics": {
+            "totalRequests": 12,
+            "successfulPayments": 12,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 2,
+            "averageBatchSize": 6,
+            "totalExecutionGas": "662512",
+            "totalModeledExecutionFeeWei": "1325024",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1325024",
+              "denominator": 12
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1325024",
+              "denominator": 12
+            },
+            "meanQueueWaitMs": 9.666666666666666,
+            "medianQueueWaitMs": 9.5,
+            "p95QueueWaitMs": 13,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 9.666666666666666,
+            "meanReceiptObservationDelayMs": 7,
+            "meanEndToEndLatencyMs": 16.666666666666668,
+            "p95EndToEndLatencyMs": 20,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 12,
+              "receipt": 12,
+              "endToEnd": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "description": "Low-frequency arrivals, strict deadlines",
+      "runs": [
+        {
+          "strategy": "immediate",
+          "metrics": {
+            "totalRequests": 4,
+            "successfulPayments": 4,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 4,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "326160",
+            "totalModeledExecutionFeeWei": "652320",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "652320",
+              "denominator": 4
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "652320",
+              "denominator": 4
+            },
+            "meanQueueWaitMs": 0,
+            "medianQueueWaitMs": 0,
+            "p95QueueWaitMs": 0,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 5.25,
+            "meanEndToEndLatencyMs": 5.25,
+            "p95EndToEndLatencyMs": 7,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 3,
+            "deadlineMissCount": 3,
+            "deadlineMissRate": 0.75,
+            "samples": {
+              "queue": 4,
+              "receipt": 4,
+              "endToEnd": 4
+            }
+          }
+        },
+        {
+          "strategy": "fixed_size",
+          "metrics": {
+            "totalRequests": 4,
+            "successfulPayments": 4,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 4,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "338452",
+            "totalModeledExecutionFeeWei": "676904",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "676904",
+              "denominator": 4
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "676904",
+              "denominator": 4
+            },
+            "meanQueueWaitMs": 5.75,
+            "medianQueueWaitMs": 6,
+            "p95QueueWaitMs": 6,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 5.75,
+            "meanReceiptObservationDelayMs": 5.25,
+            "meanEndToEndLatencyMs": 11,
+            "p95EndToEndLatencyMs": 13,
+            "submissionDeadlineMissCount": 4,
+            "receiptDeadlineMissCount": 4,
+            "deadlineMissCount": 4,
+            "deadlineMissRate": 1,
+            "samples": {
+              "queue": 4,
+              "receipt": 4,
+              "endToEnd": 4
+            }
+          }
+        },
+        {
+          "strategy": "fixed_window",
+          "metrics": {
+            "totalRequests": 4,
+            "successfulPayments": 4,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 4,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "338452",
+            "totalModeledExecutionFeeWei": "676904",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "676904",
+              "denominator": 4
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "676904",
+              "denominator": 4
+            },
+            "meanQueueWaitMs": 6,
+            "medianQueueWaitMs": 5.5,
+            "p95QueueWaitMs": 10,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 6,
+            "meanReceiptObservationDelayMs": 5.25,
+            "meanEndToEndLatencyMs": 11.25,
+            "p95EndToEndLatencyMs": 16,
+            "submissionDeadlineMissCount": 3,
+            "receiptDeadlineMissCount": 4,
+            "deadlineMissCount": 4,
+            "deadlineMissRate": 1,
+            "samples": {
+              "queue": 4,
+              "receipt": 4,
+              "endToEnd": 4
+            }
+          }
+        },
+        {
+          "strategy": "dcab",
+          "metrics": {
+            "totalRequests": 4,
+            "successfulPayments": 4,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 4,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "326160",
+            "totalModeledExecutionFeeWei": "652320",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "652320",
+              "denominator": 4
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "652320",
+              "denominator": 4
+            },
+            "meanQueueWaitMs": 0,
+            "medianQueueWaitMs": 0,
+            "p95QueueWaitMs": 0,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 5.25,
+            "meanEndToEndLatencyMs": 5.25,
+            "p95EndToEndLatencyMs": 7,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 3,
+            "deadlineMissCount": 3,
+            "deadlineMissRate": 0.75,
+            "samples": {
+              "queue": 4,
+              "receipt": 4,
+              "endToEnd": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "description": "Volatile prices, loose deadlines",
+      "runs": [
+        {
+          "strategy": "immediate",
+          "metrics": {
+            "totalRequests": 6,
+            "successfulPayments": 6,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 6,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "506340",
+            "totalModeledExecutionFeeWei": "3870540",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "3870540",
+              "denominator": 6
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "3870540",
+              "denominator": 6
+            },
+            "meanQueueWaitMs": 0,
+            "medianQueueWaitMs": 0,
+            "p95QueueWaitMs": 0,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 5.5,
+            "meanEndToEndLatencyMs": 5.5,
+            "p95EndToEndLatencyMs": 7,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 6,
+              "receipt": 6,
+              "endToEnd": 6
+            }
+          }
+        },
+        {
+          "strategy": "fixed_size",
+          "metrics": {
+            "totalRequests": 6,
+            "successfulPayments": 6,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 4,
+            "averageBatchSize": 1.5,
+            "totalExecutionGas": "447350",
+            "totalModeledExecutionFeeWei": "3206148",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "3206148",
+              "denominator": 6
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "3206148",
+              "denominator": 6
+            },
+            "meanQueueWaitMs": 3.1666666666666665,
+            "medianQueueWaitMs": 3.5,
+            "p95QueueWaitMs": 6,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 3.1666666666666665,
+            "meanReceiptObservationDelayMs": 6,
+            "meanEndToEndLatencyMs": 9.166666666666666,
+            "p95EndToEndLatencyMs": 13,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 6,
+              "receipt": 6,
+              "endToEnd": 6
+            }
+          }
+        },
+        {
+          "strategy": "fixed_window",
+          "metrics": {
+            "totalRequests": 6,
+            "successfulPayments": 6,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 4,
+            "averageBatchSize": 1.5,
+            "totalExecutionGas": "447350",
+            "totalModeledExecutionFeeWei": "3206148",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "3206148",
+              "denominator": 6
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "3206148",
+              "denominator": 6
+            },
+            "meanQueueWaitMs": 6,
+            "medianQueueWaitMs": 6,
+            "p95QueueWaitMs": 10,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 6,
+            "meanReceiptObservationDelayMs": 6,
+            "meanEndToEndLatencyMs": 12,
+            "p95EndToEndLatencyMs": 16,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 6,
+              "receipt": 6,
+              "endToEnd": 6
+            }
+          }
+        },
+        {
+          "strategy": "dcab",
+          "metrics": {
+            "totalRequests": 6,
+            "successfulPayments": 6,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 2,
+            "averageBatchSize": 3,
+            "totalExecutionGas": "369946",
+            "totalModeledExecutionFeeWei": "630970",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "630970",
+              "denominator": 6
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "630970",
+              "denominator": 6
+            },
+            "meanQueueWaitMs": 10.333333333333334,
+            "medianQueueWaitMs": 10,
+            "p95QueueWaitMs": 20,
+            "meanCapacityWaitMs": 0,
+            "meanPolicyWaitMs": 10.333333333333334,
+            "meanReceiptObservationDelayMs": 7,
+            "meanEndToEndLatencyMs": 17.333333333333332,
+            "p95EndToEndLatencyMs": 27,
+            "submissionDeadlineMissCount": 0,
+            "receiptDeadlineMissCount": 0,
+            "deadlineMissCount": 0,
+            "deadlineMissRate": 0,
+            "samples": {
+              "queue": 6,
+              "receipt": 6,
+              "endToEnd": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "description": "Executor congestion, mixed deadlines",
+      "runs": [
+        {
+          "strategy": "immediate",
+          "metrics": {
+            "totalRequests": 9,
+            "successfulPayments": 9,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 9,
+            "averageBatchSize": 1,
+            "totalExecutionGas": "759510",
+            "totalModeledExecutionFeeWei": "1519020",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1519020",
+              "denominator": 9
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1519020",
+              "denominator": 9
+            },
+            "meanQueueWaitMs": 30.333333333333332,
+            "medianQueueWaitMs": 30,
+            "p95QueueWaitMs": 56,
+            "meanCapacityWaitMs": 30.333333333333332,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 8.444444444444445,
+            "meanEndToEndLatencyMs": 38.77777777777778,
+            "p95EndToEndLatencyMs": 66,
+            "submissionDeadlineMissCount": 7,
+            "receiptDeadlineMissCount": 8,
+            "deadlineMissCount": 8,
+            "deadlineMissRate": 0.8888888888888888,
+            "samples": {
+              "queue": 9,
+              "receipt": 9,
+              "endToEnd": 9
+            }
+          }
+        },
+        {
+          "strategy": "fixed_size",
+          "metrics": {
+            "totalRequests": 9,
+            "successfulPayments": 9,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 5,
+            "averageBatchSize": 1.8,
+            "totalExecutionGas": "632311",
+            "totalModeledExecutionFeeWei": "1264622",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1264622",
+              "denominator": 9
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1264622",
+              "denominator": 9
+            },
+            "meanQueueWaitMs": 12.88888888888889,
+            "medianQueueWaitMs": 14,
+            "p95QueueWaitMs": 27,
+            "meanCapacityWaitMs": 12.333333333333334,
+            "meanPolicyWaitMs": 0.5555555555555556,
+            "meanReceiptObservationDelayMs": 9.333333333333334,
+            "meanEndToEndLatencyMs": 22.22222222222222,
+            "p95EndToEndLatencyMs": 37,
+            "submissionDeadlineMissCount": 4,
+            "receiptDeadlineMissCount": 5,
+            "deadlineMissCount": 5,
+            "deadlineMissRate": 0.5555555555555556,
+            "samples": {
+              "queue": 9,
+              "receipt": 9,
+              "endToEnd": 9
+            }
+          }
+        },
+        {
+          "strategy": "fixed_window",
+          "metrics": {
+            "totalRequests": 9,
+            "successfulPayments": 9,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 2,
+            "averageBatchSize": 4.5,
+            "totalExecutionGas": "516241",
+            "totalModeledExecutionFeeWei": "1032482",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1032482",
+              "denominator": 9
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1032482",
+              "denominator": 9
+            },
+            "meanQueueWaitMs": 7.444444444444445,
+            "medianQueueWaitMs": 8,
+            "p95QueueWaitMs": 10,
+            "meanCapacityWaitMs": 0.8888888888888888,
+            "meanPolicyWaitMs": 6.555555555555555,
+            "meanReceiptObservationDelayMs": 10,
+            "meanEndToEndLatencyMs": 17.444444444444443,
+            "p95EndToEndLatencyMs": 20,
+            "submissionDeadlineMissCount": 3,
+            "receiptDeadlineMissCount": 4,
+            "deadlineMissCount": 4,
+            "deadlineMissRate": 0.4444444444444444,
+            "samples": {
+              "queue": 9,
+              "receipt": 9,
+              "endToEnd": 9
+            }
+          }
+        },
+        {
+          "strategy": "dcab",
+          "metrics": {
+            "totalRequests": 9,
+            "successfulPayments": 9,
+            "failedPayments": 0,
+            "pendingPayments": 0,
+            "transactionCount": 2,
+            "averageBatchSize": 4.5,
+            "totalExecutionGas": "516229",
+            "totalModeledExecutionFeeWei": "1032458",
+            "costPerSuccessfulPayment": {
+              "numeratorWei": "1032458",
+              "denominator": 9
+            },
+            "costPerArrivedRequest": {
+              "numeratorWei": "1032458",
+              "denominator": 9
+            },
+            "meanQueueWaitMs": 4.111111111111111,
+            "medianQueueWaitMs": 4,
+            "p95QueueWaitMs": 9,
+            "meanCapacityWaitMs": 4.111111111111111,
+            "meanPolicyWaitMs": 0,
+            "meanReceiptObservationDelayMs": 10,
+            "meanEndToEndLatencyMs": 14.11111111111111,
+            "p95EndToEndLatencyMs": 19,
+            "submissionDeadlineMissCount": 1,
+            "receiptDeadlineMissCount": 4,
+            "deadlineMissCount": 4,
+            "deadlineMissRate": 0.4444444444444444,
+            "samples": {
+              "queue": 9,
+              "receipt": 9,
+              "endToEnd": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

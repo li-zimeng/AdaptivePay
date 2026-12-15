@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790"><rect width="100%" height="100%" fill="white"/>
+<text x="32.00" y="45.00" fill="#172832" font-size="25" text-anchor="start" font-family="Arial,sans-serif">DCAB parameter sensitivity</text>
+<text x="32.00" y="71.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Synthetic simulation · points are means · whiskers are 95% seed-bootstrap intervals · E4 reference workload, one parameter at a time</text>
+<path d="M82.00,344.00L347.00,344.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="348.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M82.00,292.25L347.00,292.25" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="296.25" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">3.43e+04</text>
+<path d="M82.00,240.50L347.00,240.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="244.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">6.86e+04</text>
+<path d="M82.00,188.75L347.00,188.75" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="192.75" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.03e+05</text>
+<path d="M82.00,137.00L347.00,137.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="141.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.37e+05</text>
+<path d="M82.00,137.00L82.00,344.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M82.00,344.00L347.00,344.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="82.00" y="125.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="115.12" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">5</text>
+<path d="M115.12,162.56L115.12,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M111.12,162.56L119.12,162.56" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M111.12,159.18L119.12,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="115.12" cy="160.89" r="4" fill="#087d70"/>
+<text x="181.38" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">15</text>
+<path d="M181.38,171.35L181.38,164.25" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M177.38,171.35L185.38,171.35" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M177.38,164.25L185.38,164.25" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="181.38" cy="167.64" r="4" fill="#087d70"/>
+<text x="247.62" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">30</text>
+<path d="M247.62,205.12L247.62,196.85" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M243.62,205.12L251.62,205.12" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M243.62,196.85L251.62,196.85" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="247.62" cy="201.12" r="4" fill="#087d70"/>
+<text x="313.88" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">60</text>
+<path d="M313.88,205.12L313.88,196.85" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M309.88,205.12L317.88,205.12" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M309.88,196.85L317.88,196.85" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="313.88" cy="201.12" r="4" fill="#087d70"/>
+<text x="214.00" y="392.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Maximum wait (s)</text>
+<path d="M452.00,344.00L717.00,344.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="348.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M452.00,292.25L717.00,292.25" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="296.25" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">3.45e+04</text>
+<path d="M452.00,240.50L717.00,240.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="244.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">6.89e+04</text>
+<path d="M452.00,188.75L717.00,188.75" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="192.75" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.03e+05</text>
+<path d="M452.00,137.00L717.00,137.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="141.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.38e+05</text>
+<path d="M452.00,137.00L452.00,344.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M452.00,344.00L717.00,344.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="452.00" y="125.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="496.17" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">1</text>
+<path d="M496.17,163.62L496.17,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M492.17,163.62L500.17,163.62" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M492.17,159.18L500.17,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="496.17" cy="161.25" r="4" fill="#087d70"/>
+<text x="584.50" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">3</text>
+<path d="M584.50,172.01L584.50,164.93" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M580.50,172.01L588.50,172.01" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M580.50,164.93L588.50,164.93" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="584.50" cy="168.31" r="4" fill="#087d70"/>
+<text x="672.83" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">6</text>
+<path d="M672.83,172.61L672.83,167.09" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M668.83,172.61L676.83,172.61" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M668.83,167.09L676.83,167.09" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="672.83" cy="169.90" r="4" fill="#087d70"/>
+<text x="584.00" y="392.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Lookahead (s)</text>
+<path d="M822.00,344.00L1087.00,344.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="774.00" y="348.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M822.00,292.25L1087.00,292.25" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="774.00" y="296.25" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">3.34e+04</text>
+<path d="M822.00,240.50L1087.00,240.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="774.00" y="244.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">6.68e+04</text>
+<path d="M822.00,188.75L1087.00,188.75" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="774.00" y="192.75" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1e+05</text>
+<path d="M822.00,137.00L1087.00,137.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="774.00" y="141.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.34e+05</text>
+<path d="M822.00,137.00L822.00,344.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M822.00,344.00L1087.00,344.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="822.00" y="125.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="855.12" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">0</text>
+<path d="M855.12,166.48L855.12,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M851.12,166.48L859.12,166.48" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M851.12,159.18L859.12,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="855.12" cy="162.66" r="4" fill="#087d70"/>
+<text x="921.38" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">0.5</text>
+<path d="M921.38,166.48L921.38,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M917.38,166.48L925.38,166.48" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M917.38,159.18L925.38,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="921.38" cy="162.66" r="4" fill="#087d70"/>
+<text x="987.62" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">1</text>
+<path d="M987.62,166.48L987.62,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M983.62,166.48L991.62,166.48" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M983.62,159.18L991.62,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="987.62" cy="162.66" r="4" fill="#087d70"/>
+<text x="1053.88" y="367.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">2</text>
+<path d="M1053.88,166.48L1053.88,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M1049.88,166.48L1057.88,166.48" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M1049.88,159.18L1057.88,159.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="1053.88" cy="162.66" r="4" fill="#087d70"/>
+<text x="954.00" y="392.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Safety margin (s)</text>
+<path d="M82.00,653.00L347.00,653.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="657.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M82.00,601.25L347.00,601.25" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="605.25" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">3.34e+04</text>
+<path d="M82.00,549.50L347.00,549.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="553.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">6.68e+04</text>
+<path d="M82.00,497.75L347.00,497.75" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="501.75" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1e+05</text>
+<path d="M82.00,446.00L347.00,446.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="34.00" y="450.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.34e+05</text>
+<path d="M82.00,446.00L82.00,653.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M82.00,653.00L347.00,653.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="82.00" y="434.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="115.12" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">0</text>
+<path d="M115.12,483.13L115.12,479.98" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M111.12,483.13L119.12,483.13" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M111.12,479.98L119.12,479.98" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="115.12" cy="481.45" r="4" fill="#087d70"/>
+<text x="181.38" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">2</text>
+<path d="M181.38,475.39L181.38,470.50" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M177.38,475.39L185.38,475.39" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M177.38,470.50L185.38,470.50" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="181.38" cy="472.80" r="4" fill="#087d70"/>
+<text x="247.62" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">5</text>
+<path d="M247.62,475.48L247.62,468.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M243.62,475.48L251.62,475.48" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M243.62,468.18L251.62,468.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="247.62" cy="471.66" r="4" fill="#087d70"/>
+<text x="313.88" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">10</text>
+<path d="M313.88,474.32L313.88,469.24" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M309.88,474.32L317.88,474.32" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M309.88,469.24L317.88,469.24" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="313.88" cy="471.78" r="4" fill="#087d70"/>
+<text x="214.00" y="701.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Savings threshold (%)</text>
+<path d="M452.00,653.00L717.00,653.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="657.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">0</text>
+<path d="M452.00,601.25L717.00,601.25" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="605.25" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">3.37e+04</text>
+<path d="M452.00,549.50L717.00,549.50" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="553.50" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">6.73e+04</text>
+<path d="M452.00,497.75L717.00,497.75" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="501.75" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.01e+05</text>
+<path d="M452.00,446.00L717.00,446.00" fill="none" stroke="#dae2e8" stroke-width="1"/>
+<text x="404.00" y="450.00" fill="#172832" font-size="11" text-anchor="start" font-family="Arial,sans-serif">1.35e+05</text>
+<path d="M452.00,446.00L452.00,653.00" fill="none" stroke="#172832" stroke-width="1"/>
+<path d="M452.00,653.00L717.00,653.00" fill="none" stroke="#172832" stroke-width="1"/>
+<text x="452.00" y="434.00" fill="#172832" font-size="13" text-anchor="start" font-family="Arial,sans-serif">Execution fee (gwei / arrival)</text>
+<text x="496.17" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">10</text>
+<path d="M496.17,477.15L496.17,469.88" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M492.17,477.15L500.17,477.15" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M492.17,469.88L500.17,469.88" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="496.17" cy="473.64" r="4" fill="#087d70"/>
+<text x="584.50" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">30</text>
+<path d="M584.50,477.02L584.50,469.78" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M580.50,477.02L588.50,477.02" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M580.50,469.78L588.50,469.78" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="584.50" cy="473.24" r="4" fill="#087d70"/>
+<text x="672.83" y="676.00" fill="#172832" font-size="11" text-anchor="middle" font-family="Arial,sans-serif">60</text>
+<path d="M672.83,476.25L672.83,468.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M668.83,476.25L676.83,476.25" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<path d="M668.83,468.18L676.83,468.18" fill="none" stroke="#087d70" stroke-width="1.2"/>
+<circle cx="672.83" cy="471.97" r="4" fill="#087d70"/>
+<text x="584.00" y="701.00" fill="#172832" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">Arrival time constant (s)</text>
+<circle cx="40.00" cy="763.00" r="4" fill="#087d70"/>
+<text x="52.00" y="767.00" fill="#172832" font-size="12" text-anchor="start" font-family="Arial,sans-serif">DCAB</text>
+</svg>

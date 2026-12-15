@@ -1,0 +1,75 @@
+{
+  "transaction_hash": "0x09a70079f909a52895d1ca036bca8d0798dca649b87707a847f5ef9ad24e8aa0",
+  "block_number": "12343274",
+  "block_hash": "0x5eb5f4060d5e210f1e8b2104f3ed856907d6314c66d01c66fa575dbd4a8ecfea",
+  "status": "success",
+  "gas_used": "30892",
+  "effective_gas_price_wei": "852418",
+  "execution_fee_wei": "26332896856",
+  "l1_data_fee_wei": null,
+  "operator_fee_wei": null,
+  "operator_fee_historical_estimate_wei": null,
+  "known_fee_subtotal_wei": "26332896856",
+  "total_fee_wei": "26332896856",
+  "raw_rpc_fee_fields": {},
+  "explorer_transaction_url": "https://sepolia.etherscan.io/tx/0x09a70079f909a52895d1ca036bca8d0798dca649b87707a847f5ef9ad24e8aa0",
+  "run_id": "adaptivepay-full-001",
+  "network": "sepolia",
+  "chain_id": 11155111,
+  "sender": "0x7b83de0D90Acb19541Abf0b1E844502f6d417C87",
+  "experiment_id": "existing-1-1-individual",
+  "method": "individual",
+  "batch_size": 1,
+  "recipient_state": "existing",
+  "repetition": 1,
+  "step_index": 1,
+  "transaction_type": "setup",
+  "operation": "approve",
+  "nonce": 108,
+  "recipient_addresses": [
+    "0xb73471f728a35D55ed33DCFf465d4DA1F3e0e90C"
+  ],
+  "payment_ids": [],
+  "logical_payment_count": 0,
+  "amount_base_units": "10000001",
+  "gas_limit": "40618",
+  "quote_at_utc": "2026-12-15T14:06:31.657Z",
+  "fee_estimate": {
+    "name": "approve",
+    "nonce": 108,
+    "predicted_contract_address": null,
+    "estimated_gas": "31244",
+    "gas_estimate_source": "rpc",
+    "gas_limit": "40618",
+    "execution_budget_wei": "76551201116",
+    "l1_data_estimate_wei": null,
+    "operator_estimate_wei": null,
+    "total_budget_wei": "76551201116"
+  },
+  "submission_started_at_utc": "2026-12-15T14:06:32.405Z",
+  "broadcast_acknowledgement_at_utc": "2026-12-15T14:06:32.758Z",
+  "receipt_observed_at_utc": "2026-12-15T14:06:52.535Z",
+  "receipt_observation_latency_ms": 20130,
+  "receipt_recovered": false,
+  "initial_state": {
+    "payer": "998856000000",
+    "allowance": "1",
+    "recipients": {
+      "0x3Dbe4FDF2f521cf979Af032c749ECBD5fb71e0fc": "1000000"
+    },
+    "processed": {
+      "0x9bf2c76a0c5f8fe62d2d3a00f59c36023daea2f5a4ce4d02d80cb4fcd6d1d0c1": false
+    }
+  },
+  "final_state": {
+    "payer": "998856000000",
+    "allowance": "10000001",
+    "recipients": {
+      "0x3Dbe4FDF2f521cf979Af032c749ECBD5fb71e0fc": "1000000"
+    },
+    "processed": {
+      "0x9bf2c76a0c5f8fe62d2d3a00f59c36023daea2f5a4ce4d02d80cb4fcd6d1d0c1": false
+    }
+  },
+  "measurement_source": "public_testnet_receipt"
+}

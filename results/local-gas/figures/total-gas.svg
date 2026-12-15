@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 892 414" width="892" height="414" role="img">
+<title>Total gas used vs. payment count</title>
+<style>
+               text {font-family: "Helvetica Neue", Arial, sans-serif; fill:#191e25}
+               .title {font-size:23px;font-weight:700} .subtitle,.label {font-size:13px}
+               .panel {font-size:14px;font-weight:700} .tick,.legend {font-size:12px}
+               .grid {stroke:#e3e7ec;stroke-width:1} .axis {stroke:#647180;fill:none}
+               .zero {stroke:#adb8c3;stroke-width:1}
+             </style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="32" class="title" >Total gas used vs. payment count</text>
+<text x="28" y="56" class="subtitle" >Hardhat local chain · means of 3 deterministic repetitions · payment receipts only</text>
+<path d="M29,78h23" stroke="#21639a" stroke-width="2"/>
+<text x="59" y="82" class="legend" >Direct ERC-20</text>
+<path d="M164,78h23" stroke="#a14c14" stroke-width="2"/>
+<text x="194" y="82" class="legend" >Individual payment</text>
+<path d="M334,78h23" stroke="#147060" stroke-width="2"/>
+<text x="364" y="82" class="legend" >Atomic batch</text>
+<text x="82" y="111" class="panel" >Fresh recipients</text>
+<path d="M82,132V346H413" class="axis"/>
+<path d="M82,346.00h331" class="zero"/>
+<text x="74" y="350.0" class="tick" text-anchor="end">0</text>
+<path d="M82,303.20h331" class="grid"/>
+<text x="74" y="307.2" class="tick" text-anchor="end">2M</text>
+<path d="M82,260.40h331" class="grid"/>
+<text x="74" y="264.4" class="tick" text-anchor="end">4M</text>
+<path d="M82,217.60h331" class="grid"/>
+<text x="74" y="221.6" class="tick" text-anchor="end">6M</text>
+<path d="M82,174.80h331" class="grid"/>
+<text x="74" y="178.8" class="tick" text-anchor="end">8M</text>
+<path d="M82,132.00h331" class="grid"/>
+<text x="74" y="136.0" class="tick" text-anchor="end">10M</text>
+<path d="M82.00,346v5" class="axis"/>
+<text x="82.0" y="366" class="tick" text-anchor="middle">1</text>
+<path d="M145.53,346v5" class="axis"/>
+<text x="145.52525252525254" y="366" class="tick" text-anchor="middle">20</text>
+<path d="M212.39,346v5" class="axis"/>
+<text x="212.3939393939394" y="366" class="tick" text-anchor="middle">40</text>
+<path d="M279.26,346v5" class="axis"/>
+<text x="279.26262626262627" y="366" class="tick" text-anchor="middle">60</text>
+<path d="M346.13,346v5" class="axis"/>
+<text x="346.1313131313131" y="366" class="tick" text-anchor="middle">80</text>
+<path d="M413.00,346v5" class="axis"/>
+<text x="413.0" y="366" class="tick" text-anchor="middle">100</text>
+<polyline points="82.00,344.88 85.34,343.77 95.37,340.42 112.09,334.85 145.53,323.69 245.83,290.23 413.00,234.47" fill="none" stroke="#21639a" stroke-width="2"/>
+<circle cx="82.00" cy="344.88" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="85.34" cy="343.77" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="95.37" cy="340.42" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="112.09" cy="334.85" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="145.53" cy="323.69" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="245.83" cy="290.23" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="413.00" cy="234.47" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<polyline points="82.00,344.07 85.34,342.14 95.37,336.36 112.09,326.72 145.53,307.44 245.83,249.61 413.00,153.21" fill="none" stroke="#a14c14" stroke-width="2"/>
+<circle cx="82.00" cy="344.07" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="85.34" cy="342.14" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="95.37" cy="336.36" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="112.09" cy="326.72" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="145.53" cy="307.44" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="245.83" cy="249.61" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="413.00" cy="153.21" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<polyline points="82.00,344.01 85.34,342.84 95.37,339.34 112.09,333.52 145.53,321.86 245.83,286.90 413.00,228.63" fill="none" stroke="#147060" stroke-width="2"/>
+<circle cx="82.00" cy="344.01" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="85.34" cy="342.84" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="95.37" cy="339.34" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="112.09" cy="333.52" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="145.53" cy="321.86" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="245.83" cy="286.90" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="413.00" cy="228.63" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<text x="247.5" y="387" class="label" text-anchor="middle">Payment count</text>
+<text x="31" y="239.0" class="label" text-anchor="middle" transform="rotate(-90 31 239.0)">Total gas (gas)</text>
+<text x="525" y="111" class="panel" >Existing recipients</text>
+<path d="M525,132V346H856" class="axis"/>
+<path d="M525,346.00h331" class="zero"/>
+<text x="517" y="350.0" class="tick" text-anchor="end">0</text>
+<path d="M525,303.20h331" class="grid"/>
+<text x="517" y="307.2" class="tick" text-anchor="end">2M</text>
+<path d="M525,260.40h331" class="grid"/>
+<text x="517" y="264.4" class="tick" text-anchor="end">4M</text>
+<path d="M525,217.60h331" class="grid"/>
+<text x="517" y="221.6" class="tick" text-anchor="end">6M</text>
+<path d="M525,174.80h331" class="grid"/>
+<text x="517" y="178.8" class="tick" text-anchor="end">8M</text>
+<path d="M525,132.00h331" class="grid"/>
+<text x="517" y="136.0" class="tick" text-anchor="end">10M</text>
+<path d="M525.00,346v5" class="axis"/>
+<text x="525.0" y="366" class="tick" text-anchor="middle">1</text>
+<path d="M588.53,346v5" class="axis"/>
+<text x="588.5252525252525" y="366" class="tick" text-anchor="middle">20</text>
+<path d="M655.39,346v5" class="axis"/>
+<text x="655.3939393939394" y="366" class="tick" text-anchor="middle">40</text>
+<path d="M722.26,346v5" class="axis"/>
+<text x="722.2626262626263" y="366" class="tick" text-anchor="middle">60</text>
+<path d="M789.13,346v5" class="axis"/>
+<text x="789.1313131313132" y="366" class="tick" text-anchor="middle">80</text>
+<path d="M856.00,346v5" class="axis"/>
+<text x="856.0" y="366" class="tick" text-anchor="middle">100</text>
+<polyline points="525.00,345.25 528.34,344.50 538.37,342.25 555.09,338.51 588.53,331.01 688.83,308.53 856.00,271.06" fill="none" stroke="#21639a" stroke-width="2"/>
+<circle cx="525.00" cy="345.25" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="528.34" cy="344.50" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="538.37" cy="342.25" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="555.09" cy="338.51" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="588.53" cy="331.01" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="688.83" cy="308.53" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<circle cx="856.00" cy="271.06" r="3.2" fill="#21639a" stroke="white" stroke-width="0.6"/>
+<polyline points="525.00,344.44 528.34,342.88 538.37,338.19 555.09,330.38 588.53,314.76 688.83,267.90 856.00,189.81" fill="none" stroke="#a14c14" stroke-width="2"/>
+<circle cx="525.00" cy="344.44" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="528.34" cy="342.88" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="538.37" cy="338.19" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="555.09" cy="330.38" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="588.53" cy="314.76" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="688.83" cy="267.90" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<circle cx="856.00" cy="189.81" r="3.2" fill="#a14c14" stroke="white" stroke-width="0.6"/>
+<polyline points="525.00,344.37 528.34,343.57 538.37,341.17 555.09,337.18 588.53,329.18 688.83,305.20 856.00,265.22" fill="none" stroke="#147060" stroke-width="2"/>
+<circle cx="525.00" cy="344.37" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="528.34" cy="343.57" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="538.37" cy="341.17" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="555.09" cy="337.18" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="588.53" cy="329.18" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="688.83" cy="305.20" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="856.00" cy="265.22" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<text x="690.5" y="387" class="label" text-anchor="middle">Payment count</text>
+<text x="474" y="239.0" class="label" text-anchor="middle" transform="rotate(-90 474 239.0)">Total gas (gas)</text>
+</svg>

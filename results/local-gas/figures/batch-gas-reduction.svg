@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 892 414" width="892" height="414" role="img">
+<title>Batch gas reduction relative to individual payment</title>
+<style>
+               text {font-family: "Helvetica Neue", Arial, sans-serif; fill:#191e25}
+               .title {font-size:23px;font-weight:700} .subtitle,.label {font-size:13px}
+               .panel {font-size:14px;font-weight:700} .tick,.legend {font-size:12px}
+               .grid {stroke:#e3e7ec;stroke-width:1} .axis {stroke:#647180;fill:none}
+               .zero {stroke:#adb8c3;stroke-width:1}
+             </style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="32" class="title" >Batch gas reduction relative to individual payment</text>
+<text x="28" y="56" class="subtitle" >Hardhat local chain · means of 3 deterministic repetitions · payment receipts only</text>
+<path d="M29,78h23" stroke="#147060" stroke-width="2"/>
+<text x="59" y="82" class="legend" >Atomic batch vs. individual</text>
+<text x="82" y="111" class="panel" >Fresh recipients</text>
+<path d="M82,132V346H413" class="axis"/>
+<path d="M82,346.00h331" class="grid"/>
+<text x="74" y="350.0" class="tick" text-anchor="end">-20</text>
+<path d="M82,292.50h331" class="zero"/>
+<text x="74" y="296.5" class="tick" text-anchor="end">0</text>
+<path d="M82,239.00h331" class="grid"/>
+<text x="74" y="243.0" class="tick" text-anchor="end">20</text>
+<path d="M82,185.50h331" class="grid"/>
+<text x="74" y="189.5" class="tick" text-anchor="end">40</text>
+<path d="M82,132.00h331" class="grid"/>
+<text x="74" y="136.0" class="tick" text-anchor="end">60</text>
+<path d="M82.00,346v5" class="axis"/>
+<text x="82.0" y="366" class="tick" text-anchor="middle">1</text>
+<path d="M131.82,346v5" class="axis"/>
+<text x="131.82046428238888" y="366" class="tick" text-anchor="middle">2</text>
+<path d="M197.68,346v5" class="axis"/>
+<text x="197.67953571761112" y="366" class="tick" text-anchor="middle">5</text>
+<path d="M247.50,346v5" class="axis"/>
+<text x="247.5" y="366" class="tick" text-anchor="middle">10</text>
+<path d="M297.32,346v5" class="axis"/>
+<text x="297.3204642823889" y="366" class="tick" text-anchor="middle">20</text>
+<path d="M363.18,346v5" class="axis"/>
+<text x="363.1795357176111" y="366" class="tick" text-anchor="middle">50</text>
+<path d="M413.00,346v5" class="axis"/>
+<text x="413.0" y="366" class="tick" text-anchor="middle">100</text>
+<polyline points="82.00,301.62 131.82,244.16 197.68,209.69 247.50,198.20 297.32,192.45 363.18,189.00 413.00,187.86" fill="none" stroke="#147060" stroke-width="2"/>
+<circle cx="82.00" cy="301.62" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="131.82" cy="244.16" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="197.68" cy="209.69" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="247.50" cy="198.20" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="297.32" cy="192.45" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="363.18" cy="189.00" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="413.00" cy="187.86" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<text x="247.5" y="387" class="label" text-anchor="middle">Payment count (log scale)</text>
+<text x="31" y="239.0" class="label" text-anchor="middle" transform="rotate(-90 31 239.0)">Gas reduction (%)</text>
+<text x="525" y="111" class="panel" >Existing recipients</text>
+<path d="M525,132V346H856" class="axis"/>
+<path d="M525,346.00h331" class="grid"/>
+<text x="517" y="350.0" class="tick" text-anchor="end">-20</text>
+<path d="M525,292.50h331" class="zero"/>
+<text x="517" y="296.5" class="tick" text-anchor="end">0</text>
+<path d="M525,239.00h331" class="grid"/>
+<text x="517" y="243.0" class="tick" text-anchor="end">20</text>
+<path d="M525,185.50h331" class="grid"/>
+<text x="517" y="189.5" class="tick" text-anchor="end">40</text>
+<path d="M525,132.00h331" class="grid"/>
+<text x="517" y="136.0" class="tick" text-anchor="end">60</text>
+<path d="M525.00,346v5" class="axis"/>
+<text x="525.0" y="366" class="tick" text-anchor="middle">1</text>
+<path d="M574.82,346v5" class="axis"/>
+<text x="574.8204642823889" y="366" class="tick" text-anchor="middle">2</text>
+<path d="M640.68,346v5" class="axis"/>
+<text x="640.6795357176111" y="366" class="tick" text-anchor="middle">5</text>
+<path d="M690.50,346v5" class="axis"/>
+<text x="690.5" y="366" class="tick" text-anchor="middle">10</text>
+<path d="M740.32,346v5" class="axis"/>
+<text x="740.3204642823889" y="366" class="tick" text-anchor="middle">20</text>
+<path d="M806.18,346v5" class="axis"/>
+<text x="806.1795357176111" y="366" class="tick" text-anchor="middle">50</text>
+<path d="M856.00,346v5" class="axis"/>
+<text x="856.0" y="366" class="tick" text-anchor="middle">100</text>
+<polyline points="525.00,303.76 574.82,232.84 640.68,190.29 690.50,176.11 740.32,169.01 806.18,164.76 856.00,163.34" fill="none" stroke="#147060" stroke-width="2"/>
+<circle cx="525.00" cy="303.76" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="574.82" cy="232.84" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="640.68" cy="190.29" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="690.50" cy="176.11" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="740.32" cy="169.01" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="806.18" cy="164.76" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<circle cx="856.00" cy="163.34" r="3.2" fill="#147060" stroke="white" stroke-width="0.6"/>
+<text x="690.5" y="387" class="label" text-anchor="middle">Payment count (log scale)</text>
+<text x="474" y="239.0" class="label" text-anchor="middle" transform="rotate(-90 474 239.0)">Gas reduction (%)</text>
+</svg>

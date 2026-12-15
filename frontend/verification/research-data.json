@@ -1,0 +1,28 @@
+{
+  "calibrationPaymentEvaluations": 160000,
+  "e1RunsPerStrategy": {
+    "dcab": 540,
+    "fixed_size": 540,
+    "fixed_window": 540,
+    "immediate": 540
+  },
+  "historicalSha256": {
+    "results/scheduler-baseline/manual.json": "5e74f23081928576867154ae9f508e0771981af1427da7e51cc3332534844275",
+    "results/scheduler-baseline/synthetic.json": "57939f0768b871e0f7a034955218cac7731576e7c27056d53565b81efe25b8c6",
+    "results/scheduler-dcab/fixtures.json": "1f82d372c3089bac6c518f29ea608747c47a25d18a38a0eeda7014e42a6fa63c",
+    "results/scheduler-dcab/summary.json": "3bec86f5e49824c845de2d0a255999e9956e02926136627214dbe2c60378ded5"
+  },
+  "macroMissRate": {
+    "dcab": 0.02977037037037037,
+    "immediate": 0.24122222222222223
+  },
+  "macroRelativeFeeReduction": 0.2945950010540995,
+  "pairedFeeReduction": 0.27127149029152314,
+  "pairedFeeReductionCI95": [
+    0.2637229556943366,
+    0.2784082921507508
+  ],
+  "pairedMissReductionPercentagePoints": 21.145185185185188,
+  "retainedPaymentRecords": 2230000,
+  "uniqueRuns": 4780
+}

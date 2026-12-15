@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "measurement_source": "local_hardhat_receipt",
+  "chain_id": 31337,
+  "started_at_utc": "2026-12-12T08:58:18.143Z",
+  "finished_at_utc": "2026-12-12T08:58:21.025Z",
+  "node_version": "v26.7.0",
+  "hardhat_version": "3.21.2",
+  "ethers_version": "6.17.0",
+  "compiler": {
+    "build_id": "solc-0_8_28-cd4b024f5105ebd20ee211c46423d2bf7130e0f0",
+    "solidity_version": "0.8.28",
+    "solidity_long_version": "0.8.28+commit.7893614a",
+    "evm_target": "cancun",
+    "optimizer_enabled": false,
+    "optimizer_runs": null,
+    "optimizer_input": null
+  },
+  "configuration": {
+    "schema_version": 1,
+    "network": "hardhat",
+    "chain_id": 31337,
+    "methods": [
+      "direct",
+      "individual",
+      "atomic_batch"
+    ],
+    "recipient_states": [
+      "fresh",
+      "existing"
+    ],
+    "batch_sizes": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "repetitions": 3,
+    "token_decimals": 6,
+    "amount_per_payment": "10",
+    "existing_recipient_balance": "1",
+    "workload_namespace": "AdaptivePay/Step3/local-gas/v1",
+    "payment_transaction_gas_limit": "10000000"
+  },
+  "measured_state": {
+    "hardfork": "osaka",
+    "payer_initial_balance_base_units": "1000000000000",
+    "amount_per_payment_base_units": "10000000",
+    "maximum_contract_batch_size": "100"
+  },
+  "source_sha256": {
+    "contracts/AtomicBatchPayment.sol": "c30375581ab55635eb1314ae54e3e7dd686b2600e1a8390076f1811e7a3afe81",
+    "contracts/IndividualPayment.sol": "20977b789b3e1cfbdefb57583aaa310a42316bb24813a351516baf8613499683",
+    "contracts/MockUSDC.sol": "90258a3801485df348e1d8d91b9d68320de7f714d83726805d21695c2bcd8780",
+    "contracts/PaymentExecution.sol": "08748599cb25a11b54e99b34c77a6a5411f10136ff4f883a5233aaf5a110066f",
+    "hardhat.config.ts": "b93b9f508c559021ae00854d1c35a262518f7563fd2b076225e5ea7e0574d201",
+    "package-lock.json": "31355969a3eba0368bfb013d7d6bec8b135648f58d11e6d1097fbd594211bdcb",
+    "experiments/local-gas.config.json": "e2ea50eebfced0cc5e19abcf668fcf3dd9e9d9df1ac6a1404ff3cb08f6309bad",
+    "scripts/benchmark-local.ts": "37dfd5421089e63b67d9e80f9983bacb4416c1fc23f1e45b2306e0dcd99beebe"
+  },
+  "initial_state": "One in-process EDR L1 chain. Restore a state snapshot after every run; mint the existing recipient balances after all fresh runs. Both executors approved before either snapshot. Recipient seeding is minting, so payer balance is unchanged.",
+  "workload": "Keccak-256 of namespace/recipient/index (last 20 bytes) and namespace/payment/index (all 32 bytes). Each size uses a prefix of the same workload. No randomness.",
+  "allowance": {
+    "initial_base_units": "1000000001",
+    "policy": "Each executor receives the same finite allowance, maximal workload total plus one base unit. The extra unit prevents a full-spend storage clearing refund. Direct transfer consumes neither allowance."
+  },
+  "definitions": {
+    "gas_used": "Mined receipt gasUsed, including intrinsic gas; execution-only comparison excludes setup transactions.",
+    "transaction_fee_wei": "Mined receipt gasUsed multiplied by effective gas price",
+    "gas_per_successful_payment": "Run total gas divided by successful payments, rounded to nine decimal places",
+    "successful_payments": "Payments included in successful receipts; a run additionally needs balance, event and ID validation",
+    "payment_transaction_count": "Mined payment transactions, including reverts if present; unmined attempts have a separate error row"
+  },
+  "limitations": [
+    "Local gas prices are not representative of public networks.",
+    "No L2 data fees are measured.",
+    "Snapshot replays can share local transaction hashes and block numbers. Use run_id and transaction_index as the row key.",
+    "Identical deterministic repetitions are consistency checks."
+  ],
+  "counts": {
+    "expected_runs": 126,
+    "actual_runs": 126,
+    "valid_runs": 126,
+    "invalid_runs": 0,
+    "expected_payment_transactions": 2298,
+    "actual_payment_transactions": 2298,
+    "successful_payments": 3384,
+    "setup_transactions": 105
+  },
+  "complete": true,
+  "failures": []
+}

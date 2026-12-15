@@ -1,0 +1,52 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+keystore/
+keystores/
+secrets/
+private-key*
+private_key*
+seed-phrase*
+mnemonic*
+
+# Node and Hardhat outputs
+node_modules/
+artifacts/
+cache/
+coverage/
+typechain-types/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary files and OS metadata
+tmp/
+*.tmp
+*.swp
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Recreated per-run checkpoints and local working outputs
+/results/scheduler-evaluation/full/raw/
+/results/scheduler-evaluation/full/inputs/
+/results/scheduler-evaluation/smoke/
+evaluation.lock
+*.aux
+*.blg
+*.synctex.gz
+/paper/AdaptivePay.pdf

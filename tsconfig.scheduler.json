@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "allowImportingTsExtensions": true },
+  "include": ["src/scheduler/**/*.ts", "scheduler-tests/**/*.ts", "experiments/*scheduler*.ts"]
+}
