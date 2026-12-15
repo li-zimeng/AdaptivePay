@@ -34,7 +34,7 @@ The offline simulator compares DCAB, Immediate, Fixed-size and Fixed-window on s
 | `frontend/` | Local dashboard, simulation API, and tests |
 | `scripts/`, `experiments/` | Deployment, benchmarking, offline acceptance, and simulation analysis |
 | `deployments/`, `data/`, `results/` | Public receipts and metadata, gas profiles, formal analysis and reproducible figures |
-| `paper/`, `docs/`, `demo/` | Paper and sources, research methods, and demo guide |
+| `paper/`, `docs/` | Paper, source files, and research methods |
 
 ## Requirements and Quick Start
 
@@ -83,7 +83,7 @@ Optional public-network benchmark commands send transactions and require explici
 
 ## Research Paper
 
-[AdaptivePay_Final.pdf](paper/AdaptivePay_Final.pdf) · [Editable source and build instructions](paper/README.md) · [Demo recording guide](demo/RECORDING_GUIDE.md)
+[AdaptivePay_Final.pdf](paper/AdaptivePay_Final.pdf) · [Editable source and build instructions](paper/README.md)
 
 ## Limitations
 

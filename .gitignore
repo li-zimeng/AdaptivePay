@@ -50,3 +50,6 @@ evaluation.lock
 *.blg
 *.synctex.gz
 /paper/AdaptivePay.pdf
+
+# Local demo materials
+/demo/
