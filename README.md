@@ -88,3 +88,10 @@ Optional public-network benchmark commands send transactions and require explici
 ## Limitations
 
 Testnet costs reflect short sampling windows. Base Sepolia operator fees and exact total fees are unavailable in the archived receipts. The simulated costs are modeled execution fees, and client receipt observation is distinct from protocol finality. The system is a research prototype with per-contract payment-ID checks and no production security audit or cross-contract exactly-once recovery.
+
+
+## Demo Video
+
+[Watch the AdaptivePay Demo on YouTube](https://www.youtube.com/watch?v=lny0tE0zVek)
+
+The video introduces the project background, system architecture, and DCAB scheduling algorithm, followed by a live demonstration of the AdaptivePay dashboard, including Overview, Live Simulation, Benchmarks, and Experiments.
